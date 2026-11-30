@@ -94,11 +94,14 @@ export const installSelectMenus = (root) => {
         event.preventDefault();
         event.stopPropagation();
         const visible = entries.filter(entry => !entry.disabled && !entry.hidden);
+        if (!visible.length) {
+            return;
+        }
         const index = visible.indexOf(document.activeElement);
         let next = (index + (event.key === 'ArrowUp' ? -1 : 1) + visible.length) % visible.length;
         if (event.key === 'Home') {
             next = 0;
-        } else if (event.key === 'End') {
+        } else if (event.key === 'End' || (index < 0 && event.key === 'ArrowUp')) {
             next = visible.length - 1;
         }
         visible[next]?.focus();
@@ -146,8 +149,8 @@ export const installSelectMenus = (root) => {
             clear.innerHTML = clearIcon;
             const field = search;
             field.addEventListener('input', () => {
- clear.hidden = field.value === '';
-});
+                clear.hidden = field.value === '';
+            });
             clear.addEventListener('click', () => {
                 field.value = '';
                 field.dispatchEvent(new Event('input', {bubbles: true}));

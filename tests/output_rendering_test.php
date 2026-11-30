@@ -45,8 +45,9 @@ final class output_rendering_test extends \advanced_testcase {
         $smarturl = $this->getDataGenerator()->create_module('smarturl', [
             'course' => $course->id,
             'name' => 'Mustache Stage Demo',
-            'externalurl' => 'https://media.example.org/{{course_shortname}}?u={{user_username}}',
+            'externalurl' => 'https://media.example.org/{{course_shortname}}.pdf?u={{user_username}}',
             'display_mode' => 'EMBED',
+            'aspect_ratio' => '4:3',
         ]);
         metadata_repository::replace_for_instance((int)$smarturl->id, [
             ['key' => 'category', 'value' => 'campus-capitulo IA'],
@@ -62,10 +63,11 @@ final class output_rendering_test extends \advanced_testcase {
         $renderer = $PAGE->get_renderer('mod_smarturl');
 
         $html = $renderer->render(new resource_page($record, $course, $cm, $context, $user));
-        $this->assertStringContainsString('smu-resource-bar', $html);
-        $this->assertStringContainsString('smu-stage', $html);
-        $this->assertStringContainsString('https://media.example.org/DD-MUSTACHE?u=mstudent', $html);
+        $this->assertStringContainsString('data-region="resource-bar"', $html);
+        $this->assertStringContainsString('data-region="stage"', $html);
+        $this->assertStringContainsString('https://media.example.org/DD-MUSTACHE.pdf?u=mstudent', $html);
         $this->assertStringContainsString('Mustache Stage Demo', $html);
+        $this->assertStringContainsString('data-region="player" style="--smu-ratio: 4 / 3"', $html);
     }
 
     /**
@@ -88,7 +90,7 @@ final class output_rendering_test extends \advanced_testcase {
         $this->assertStringContainsString('No categories yet', $adminhtml);
 
         $builderhtml = $renderer->render(new \mod_smarturl\output\form_builder_widget('params', [], [], false, []));
-        $this->assertStringContainsString('smu-form-builder', $builderhtml);
+        $this->assertStringContainsString('data-region="builder"', $builderhtml);
         $this->assertStringContainsString('smu-builder-params', $builderhtml);
     }
 }
