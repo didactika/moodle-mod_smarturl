@@ -4,12 +4,6 @@
 // Pieces of the activity form and the viewer that have not moved to the design system yet. The catalogue and the extensions
 // pages are drawn by the design system layer (tokens, chrome, feedback, states, tabs and dialogs).
 .mod-smarturl {
-    .smu-row-actions {
-        display: flex;
-        justify-content: flex-end;
-        gap: .4rem;
-    }
-
     .smu-iconpill {
         display: inline-grid;
         place-items: center;
@@ -19,11 +13,23 @@
         border-radius: 50%;
     }
 
-    .smu-iconpill:hover {
-        background: var(--bs-tertiary-bg, var(--light));
-    }
 
     .smu-form-builder .smu-builder-row {
         align-items: start;
     }
+}
+
+// An icon button of the pages of a resource. On hover it keeps its icon in the primary colour on a light tint of it, never
+// the white of a filled outline button, which Moodle 4.5 paints on a dark grey.
+.btn.smu-iconpill:is(:hover, :focus-visible):not(:disabled) {
+    background-color: color-mix(in srgb, var(--bs-primary, var(--primary)) 18%, var(--bs-body-bg, var(--white)));
+    color: var(--bs-primary, var(--primary));
+}
+
+// A Moodle icon in a round icon button takes the size of the text of the button, as the glyph it replaced did.
+.smu-iconpill .icon {
+    width: auto;
+    height: auto;
+    margin: 0;
+    font-size: inherit;
 }

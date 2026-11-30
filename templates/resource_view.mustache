@@ -6,67 +6,76 @@
     the Free Software Foundation, either version 3 of the License, or
     (at your option) any later version.
 
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
     @template mod_smarturl/resource_view
+
+    The page of a resource, drawn with the Didactika design system: the stage, a card that holds its player or its cover with the
+    button that launches it, a bar with its duration and the link that opens it elsewhere, and its description.
+
+    @copyright  2026 Didactika.org
+    @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
 
     Example context (json):
     {
+      "uniqid": "a1",
       "intro": "<p>About this resource.</p>",
       "isdirect": true,
       "gourl": "/mod/smarturl/go.php?id=3",
       "primarylabel": "Open resource",
+      "ratio": "16 / 9",
       "strings": {
         "description": "Description"
       },
       "payloadjson": "{}"
     }
 }}
-<div class="dd-smarturl-app smu-resource-shell" id="smu-viewer-{{uniqid}}" data-payload="{{payloadjson}}">
-    <section class="smu-stage">
+<div class="d-grid gap-3" id="smu-viewer-{{uniqid}}" data-region="resource" data-payload="{{payloadjson}}">
+    <section class="card overflow-hidden" data-region="stage">
         {{#isembed}}
-        <div class="smu-player">{{{playerhtml}}}</div>
+        <div data-region="player" style="--smu-ratio: {{ratio}}">{{{playerhtml}}}</div>
         {{/isembed}}
-
         {{^isembed}}
-        <div class="{{#hasthumbnail}}smu-cover-stage{{/hasthumbnail}}{{^hasthumbnail}}smu-empty-stage{{/hasthumbnail}}">
-            {{#hasthumbnail}}<img class="smu-viewer-cover" src="{{thumbnailurl}}" alt="">{{/hasthumbnail}}
+        <div class="{{^hasthumbnail}}d-flex align-items-center justify-content-center bg-light py-5{{/hasthumbnail}}" data-region="cover">
+            {{#hasthumbnail}}<img src="{{thumbnailurl}}" alt="">{{/hasthumbnail}}
             {{#ismodal}}
-            <button type="button" class="btn btn-primary smu-launch-circle {{#hasthumbnail}}smu-play-overlay{{/hasthumbnail}}"
-                aria-label="{{strings.launchmodal}}" title="{{strings.launchmodal}}" data-action="open-modal">
-                <i class="fa {{#playable}}fa-play{{/playable}}{{^playable}}fa-external-link{{/playable}}" aria-hidden="true"></i>
-            </button>
+            <button type="button" class="btn btn-primary btn-icon btn-lg rounded-circle" data-region="launch" data-action="open-modal"
+                aria-label="{{strings.launchmodal}}" title="{{strings.launchmodal}}">{{> mod_smarturl/launch_icon }}</button>
             {{/ismodal}}
             {{#isinline}}
-            <button type="button" class="btn btn-primary smu-launch-circle {{#hasthumbnail}}smu-play-overlay{{/hasthumbnail}}"
-                aria-label="{{strings.launchiframe}}" title="{{strings.launchiframe}}" data-action="launch-inline">
-                <i class="fa {{#playable}}fa-play{{/playable}}{{^playable}}fa-external-link{{/playable}}" aria-hidden="true"></i>
-            </button>
+            <button type="button" class="btn btn-primary btn-icon btn-lg rounded-circle" data-region="launch" data-action="launch-inline"
+                aria-label="{{strings.launchiframe}}" title="{{strings.launchiframe}}">{{> mod_smarturl/launch_icon }}</button>
             {{/isinline}}
             {{#isdirect}}
-            <a class="btn btn-primary smu-launch-circle {{#hasthumbnail}}smu-play-overlay{{/hasthumbnail}}"
-                href="{{gourl}}" target="_blank" rel="noopener noreferrer" aria-label="{{primarylabel}}" title="{{primarylabel}}">
-                <i class="fa {{#playable}}fa-play{{/playable}}{{^playable}}fa-external-link{{/playable}}" aria-hidden="true"></i>
-            </a>
+            <a class="btn btn-primary btn-icon btn-lg rounded-circle" data-region="launch" href="{{gourl}}" target="_blank"
+                rel="noopener noreferrer" aria-label="{{primarylabel}}" title="{{primarylabel}}">{{> mod_smarturl/launch_icon }}</a>
             {{/isdirect}}
         </div>
         {{/isembed}}
     </section>
 
-    <div class="smu-resource-bar">
-        <div class="dd-tags">
-            {{#hasduration}}<span class="dd-tag">{{durationlabel}}</span>{{/hasduration}}
-        </div>
+    {{#hasbar}}
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3" data-region="resource-bar">
+        <div>{{#hasduration}}<span class="badge rounded-pill text-bg-secondary">{{durationlabel}}</span>{{/hasduration}}</div>
         {{#isembed}}
-        <a class="btn btn-outline-secondary btn-sm" href="{{gourl}}" target="_blank" rel="noopener noreferrer">{{strings.openresource}}</a>
+        <a class="btn btn-outline-secondary btn-sm" href="{{gourl}}" target="_blank" rel="noopener noreferrer">{{#pix}}i/externallink, core{{/pix}}{{strings.openresource}}</a>
         {{/isembed}}
     </div>
+    {{/hasbar}}
 
     {{#intro}}
-    <section class="smu-description">
-        <h2 class="h5">{{strings.description}}</h2>
+    <section class="d-grid gap-2" data-region="description">
+        <h2 class="h5 mb-0">{{strings.description}}</h2>
         <div class="description">{{{intro}}}</div>
     </section>
     {{/intro}}
-
 </div>
 {{#js}}
 require(['mod_smarturl/resource_view'], function(ResourceView) {

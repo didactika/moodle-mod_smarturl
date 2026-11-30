@@ -33,7 +33,7 @@ export const init = (id) => {
         const showCover = useCard || (!launch.startsWith('EXTERNAL') && (viewer !== 'AUTO' || !media) && viewer !== 'EMBED');
         const popup = ['VIEWERWINDOW', 'EXTERNALWINDOW'].includes(launch);
         ['popup_width', 'popup_height'].forEach(name => field(name)?.closest('.fitem')?.classList.toggle('d-none', !popup));
-        editor.querySelector('[data-smu-cover-heading]')?.classList.toggle('d-none', !showCover);
+        editor.querySelector('[data-region="cover-heading"]')?.classList.toggle('d-none', !showCover);
         ['smu_poster', 'thumbnail_url', 'poster_filemanager'].forEach(name => {
             field(name)?.closest('.fitem')?.classList.toggle('d-none', !showCover);
         });
@@ -90,10 +90,9 @@ export const init = (id) => {
         language.addEventListener('change', update);
         const viewportToggle = body.querySelector('[data-mobile]');
         viewportToggle.addEventListener('change', ({target}) => {
-            frame.classList.toggle('smu-preview-mobile', target.checked);
+            frame.dataset.viewport = target.checked ? 'mobile' : '';
         });
         modal.getRoot().on(ModalEvents.hidden, clear);
-        modal.getRoot().find('.modal-dialog').addClass('smu-fixed-modal');
         modal.getRoot().find('.modal-footer').addClass('d-none');
         modal.show();
         update();

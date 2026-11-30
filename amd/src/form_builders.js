@@ -22,6 +22,8 @@
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
+import Templates from 'core/templates';
+
 /**
  * Escapes HTML special characters safely.
  *
@@ -46,7 +48,7 @@ const emptyRow = () => ({key: '', varName: '', customKey: '', value: ''});
  *
  * @param {string} rootId Mount container ID.
  */
-export const init = (rootId) => {
+export const init = async(rootId) => {
     const root = document.getElementById(rootId);
     if (!root) {
         return;
@@ -82,6 +84,12 @@ export const init = (rootId) => {
         : [emptyRow()];
 
     let rows = initial;
+    // The icons of the actions of a row, as the theme draws them; with no title they are hidden from assistive technology, as the
+    // button that holds them is labelled.
+    const [addIcon, removeIcon] = await Promise.all([
+        Templates.renderPix('t/add', 'core'),
+        Templates.renderPix('t/delete', 'core'),
+    ]);
     const urlInput = document.getElementById('id_externalurl');
     const hidden = document.querySelector(`input[name="${kind === 'params' ? 'parameters_json' : 'metadata_json'}"]`);
 
@@ -165,14 +173,14 @@ export const init = (rootId) => {
                     `<option value="${esc(c.shortname)}"${row.varName === c.shortname ? ' selected' : ''}>` +
                     `${esc(c.name)} (${esc(c.shortname)})</option>`
                 ).join('');
-                fields = `<input type="text" class="form-control smu-builder-input" data-idx="${idx}" data-field="key" ` +
+                fields = `<input type="text" class="form-control" data-idx="${idx}" data-field="key" ` +
                     `placeholder="${esc(strings.paramqueryname || 'Parameter name')}" value="${esc(row.key)}"${dis}>` +
-                    `<select class="form-select smu-builder-select" data-idx="${idx}" data-field="varName"${dis}>` +
+                    `<select class="form-select custom-select" data-idx="${idx}" data-field="varName"${dis}>` +
                     `<option value="">${esc(strings.paramchoose || 'Choose variable...')}</option>${opts}` +
                     `<option value="__static__"${row.varName === '__static__' ? ' selected' : ''}>` +
                     `${esc(strings.paramstatic || 'Custom fixed value')}</option></select>`;
                 if (row.varName === '__static__') {
-                    fields += `<input type="text" class="form-control smu-builder-input" data-idx="${idx}" ` +
+                    fields += `<input type="text" class="form-control" data-idx="${idx}" ` +
                         `data-field="value" placeholder="${esc(strings.paramstatic || 'Fixed value')}" ` +
                         `value="${esc(row.value)}"${dis}>`;
                 }
@@ -185,33 +193,38 @@ export const init = (rootId) => {
                     ).join('') +
                     `</optgroup>`
                 ).join('');
-                fields = `<select class="form-select smu-builder-select" data-idx="${idx}" data-field="key"${dis}>` +
+                fields = `<select class="form-select custom-select" data-idx="${idx}" data-field="key"${dis}>` +
                     `<option value="">${esc(strings.choose || 'Choose...')}</option>${opts}` +
                     `<option value="__custom__"${row.key === '__custom__' ? ' selected' : ''}>` +
                     `${esc(strings.customkey || 'Custom key...')}</option></select>`;
                 if (row.key === '__custom__') {
-                    fields += `<input type="text" class="form-control smu-builder-input" data-idx="${idx}" ` +
+                    fields += `<input type="text" class="form-control" data-idx="${idx}" ` +
                         `data-field="customKey" placeholder="${esc(strings.customkey || 'custom_key')}" ` +
                         `value="${esc(row.customKey)}"${dis}>`;
                 }
-                fields += `<input type="text" class="form-control smu-builder-input smu-builder-val" data-idx="${idx}" ` +
-                    `data-field="value" placeholder="Enter value..." value="${esc(row.value)}"${dis}>`;
+                fields += `<input type="text" class="form-control" data-idx="${idx}" ` +
+                    `data-field="value" placeholder="${esc(strings.metavalue || 'Value')}" value="${esc(row.value)}"${dis}>`;
             }
 
-            return `<div class="smu-builder-row">${fields}` +
-                `<div class="smu-row-actions">` +
-                `<button type="button" class="btn btn-outline-secondary smu-iconpill tone-primary" data-add="${idx}" ` +
-                `title="${esc(strings.addrow || 'Add row')}"${dis}><i class="fa fa-plus" aria-hidden="true"></i></button>` +
-                `<button type="button" class="btn btn-outline-secondary smu-iconpill tone-danger" data-del="${idx}" ` +
-                `title="${esc(strings.removerow || 'Remove row')}"${dis}><i class="fa fa-trash" aria-hidden="true"></i></button>` +
+            // The actions of a row, as the quick actions of a list: an icon button in the colour of what it does.
+            const addLabel = esc(strings.addrow || 'Add row');
+            const removeLabel = esc(strings.removerow || 'Remove row');
+            return `<div class="d-flex flex-wrap align-items-center gap-2" data-region="row">${fields}` +
+                `<div class="d-flex align-items-center flex-shrink-0" data-region="row-actions">` +
+                `<button type="button" class="btn btn-link btn-icon text-primary" data-add="${idx}" ` +
+                `title="${addLabel}" aria-label="${addLabel}"${dis}>${addIcon}</button>` +
+                `<button type="button" class="btn btn-link btn-icon text-danger" data-del="${idx}" ` +
+                `title="${removeLabel}" aria-label="${removeLabel}"${dis}>${removeIcon}</button>` +
                 `</div></div>`;
         }).join('');
 
-        html += `<div class="smu-builder-rows">${rowsHtml}</div>`;
+        html += `<div class="d-grid gap-2" data-region="rows">${rowsHtml}</div>`;
+        // The address the variables resolve to. Shown and hidden with the hidden attribute, so its layout goes in a child.
         if (kind === 'params') {
-            html += `<div class="smu-live-preview" data-region="preview" hidden>` +
-                `<span class="smu-live-preview-label">${esc(strings.previewlabel || 'Resolved URL preview:')}</span>` +
-                `<code></code></div>`;
+            html += `<div data-region="preview" hidden>` +
+                `<div class="d-flex flex-wrap align-items-baseline gap-2 px-3 py-2 small bg-light border rounded">` +
+                `<span class="fw-bold font-weight-bold text-muted">${esc(strings.previewlabel || 'Resolved URL preview:')}</span>` +
+                `<code class="text-break"></code></div></div>`;
         }
         root.innerHTML = html;
         syncHidden();

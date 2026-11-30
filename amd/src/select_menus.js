@@ -5,6 +5,31 @@
  * @copyright  2026 Didactika.org
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+import {getStrings} from 'core/str';
+import Templates from 'core/templates';
+
+let resources = null;
+
+/**
+ * Loads once the words and the icons of the menus: the label of their search, of the button that clears it and of a search
+ * that finds nothing, and the icons of the search, of that button and of the chosen option.
+ *
+ * @returns {Promise<Array>}
+ */
+const loadResources = () => {
+    resources ??= Promise.all([
+        getStrings([
+            {key: 'search', component: 'core'},
+            {key: 'clearsearch', component: 'core'},
+            {key: 'noresults', component: 'core'},
+        ]),
+        Templates.renderPix('a/search', 'core'),
+        Templates.renderPix('e/cancel', 'core'),
+        Templates.renderPix('t/check', 'core'),
+    ]);
+    return resources;
+};
+
 /**
  * Adds the Didactika select menu to a plugin form. The original Moodle control
  * retains its label, validation, value and change events.
@@ -13,6 +38,7 @@
  * @returns The cleanup callback.
  */
 export const installSelectMenus = (root) => {
+    loadResources().catch(() => null);
     let menu;
     let control;
     let entries = [];
@@ -77,49 +103,47 @@ export const installSelectMenus = (root) => {
         }
         visible[next]?.focus();
     };
-    const open = (select) => {
+    const open = async(select) => {
         if (select === control) {
             close(true);
             return;
         }
         close();
         control = select;
+        const [[searchLabel, clearLabel, noResults], searchIcon, clearIcon, checkIcon] = await loadResources();
+        if (control !== select) {
+            return;
+        }
+        // The menu hangs from the page or the dialog, not from the form, so it is a root of the design system of its own.
         menu = document.createElement('div');
-        menu.className = 'dropdown-menu show smu-select-menu';
+        menu.className = 'mod-smarturl dropdown-menu show';
         menu.id = 'smu-select-menu-' + (select.id || Math.random().toString(36).slice(2));
         menu.dataset.region = 'select-menu';
         menu.setAttribute('role', 'group');
         menu.setAttribute('aria-label', select.labels?.[0]?.textContent?.trim() ?? select.getAttribute('aria-label') ?? '');
-        const label = select.getAttribute('data-search-label') || (document.documentElement.lang.startsWith('es')
-            ? 'Buscar opciones' : 'Search options');
+        const label = select.getAttribute('data-search-label') || searchLabel;
         const options = [...select.options].filter(option => !option.hidden);
         if (options.length > 10) {
             search = document.createElement('input');
             search.type = 'search';
-            search.className = 'form-control form-control-sm rounded-pill';
+            search.className = 'form-control';
             search.setAttribute('aria-label', label);
             if (label) {
                 search.placeholder = label;
             }
             const searchBox = document.createElement('div');
-            searchBox.className = 'smu-menu-search';
+            searchBox.className = 'px-3 py-2';
             const row = document.createElement('div');
+            row.className = 'position-relative d-flex align-items-center';
             row.setAttribute('role', 'search');
-            const icon = document.createElement('i');
-            icon.className = 'fa fa-search smu-search-icon';
-            icon.setAttribute('aria-hidden', 'true');
             const clear = document.createElement('button');
             clear.type = 'button';
             clear.className = 'btn btn-link btn-icon btn-sm';
             clear.dataset.action = 'clear-search';
             clear.hidden = true;
-            const clearLabel = document.documentElement.lang.startsWith('es') ? 'Borrar búsqueda' : 'Clear search';
             clear.setAttribute('aria-label', clearLabel);
             clear.title = clearLabel;
-            const cross = document.createElement('i');
-            cross.className = 'fa fa-times';
-            cross.setAttribute('aria-hidden', 'true');
-            clear.append(cross);
+            clear.innerHTML = clearIcon;
             const field = search;
             field.addEventListener('input', () => {
  clear.hidden = field.value === '';
@@ -129,13 +153,14 @@ export const installSelectMenus = (root) => {
                 field.dispatchEvent(new Event('input', {bubbles: true}));
                 field.focus();
             });
-            row.append(icon, search, clear);
+            row.insertAdjacentHTML('beforeend', searchIcon);
+            row.append(search, clear);
             searchBox.append(row);
             menu.append(searchBox);
         }
         const list = document.createElement('div');
         list.setAttribute('role', 'listbox');
-        list.className = 'smu-menu-options';
+        list.dataset.region = 'menu-options';
         list.setAttribute('aria-label', menu.getAttribute('aria-label') ?? '');
         let group;
         options.forEach(option => {
@@ -157,10 +182,7 @@ export const installSelectMenus = (root) => {
             text.textContent = option.textContent;
             button.append(text);
             if (option.selected) {
-                const marker = document.createElement('i');
-                marker.className = 'fa fa-check';
-                marker.setAttribute('aria-hidden', 'true');
-                button.append(marker);
+                button.insertAdjacentHTML('beforeend', checkIcon);
             }
             button.addEventListener('click', () => {
                 const changed = select.selectedIndex !== option.index;
@@ -175,10 +197,9 @@ export const installSelectMenus = (root) => {
             list.append(button);
         });
         const empty = document.createElement('div');
-        empty.className = 'px-3 py-2 text-body-secondary';
+        empty.className = 'px-3 py-2 text-body-secondary text-muted';
         empty.hidden = true;
-        empty.textContent = select.getAttribute('data-noresults') || (document.documentElement.lang.startsWith('es')
-            ? 'No hay opciones que coincidan' : 'No matching options');
+        empty.textContent = select.getAttribute('data-noresults') || noResults;
         search?.addEventListener('input', () => {
             const fold = (value) => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase();
             const words = fold(search?.value.trim() ?? '').split(/\s+/);
@@ -225,7 +246,7 @@ export const installSelectMenus = (root) => {
             return;
         }
         event.preventDefault();
-        open(select);
+        open(select).catch(() => close());
     };
     const outside = (event) => {
         if (menu && event.target instanceof Node && !menu.contains(event.target) && event.target !== control) {

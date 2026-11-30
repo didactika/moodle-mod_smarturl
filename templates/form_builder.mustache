@@ -14,7 +14,7 @@
       "payloadjson": "{}"
     }
 }}
-<div class="smu-form-builder" id="smu-builder-{{kind}}-{{uniqid}}" data-payload="{{payloadjson}}"></div>
+<div class="d-grid gap-3" id="smu-builder-{{kind}}-{{uniqid}}" data-region="builder" data-payload="{{payloadjson}}"></div>
 {{#js}}
 require(['mod_smarturl/form_builders'], function(FormBuilders) {
     FormBuilders.init('smu-builder-{{kind}}-{{uniqid}}');

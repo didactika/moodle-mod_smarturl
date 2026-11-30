@@ -57,8 +57,12 @@ final class preview_widget implements named_templatable, \renderable {
      * @return array
      */
     public function export_for_template(\renderer_base $renderer): array {
+        global $CFG;
+
         $languages = get_string_manager()->get_list_of_translations();
         return [
+            // Moodle 5.0 moved to Bootstrap 5, which draws a switch with other classes.
+            'bootstrap5' => (int)$CFG->branch >= 500,
             'url' => (new \moodle_url('/mod/smarturl/preview.php'))->out(false),
             'courseid' => $this->courseid,
             'cmid' => $this->cmid,

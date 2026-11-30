@@ -45,11 +45,14 @@ export const init = rootId => {
         if (!trigger) {
             return;
         }
+        // The player takes the ratio of the resource ("16:9" is "16 / 9" for CSS).
         const player = document.createElement('div');
-        player.className = 'smu-player';
+        player.dataset.region = 'player';
+        const ratio = /^\d+:\d+$/.test(resource.aspectRatio || '') ? resource.aspectRatio : '16:9';
+        player.style.setProperty('--smu-ratio', ratio.replace(':', ' / '));
         player.innerHTML = resource.playerHtml || '';
         if (trigger.dataset.action === 'launch-inline') {
-            root.querySelector('.smu-stage')?.replaceChildren(player);
+            root.querySelector('[data-region="stage"]')?.replaceChildren(player);
         } else {
             const title = document.createElement('span');
             title.textContent = resource.name;
@@ -58,7 +61,6 @@ export const init = rootId => {
             wrapper.className = 'mod-smarturl';
             wrapper.append(player);
             modal.getBody()[0].replaceChildren(wrapper);
-            modal.getRoot().find('.modal-dialog').addClass('smu-fixed-modal');
             modal.getRoot().find('.modal-footer').addClass('d-none');
             modal.show();
         }

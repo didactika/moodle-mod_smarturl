@@ -147,6 +147,10 @@ class resource_page implements named_templatable, \renderable {
             'hasthumbnail' => !empty($poster),
             'durationlabel' => $durationlabel,
             'hasduration' => $durationlabel !== null,
+            // The bar under the stage shows only when it has something: the duration, or the link of an embedded resource.
+            'hasbar' => $durationlabel !== null || $displaymode === 'EMBED',
+            // The ratio of the player, as CSS reads it ("16:9" is "16 / 9").
+            'ratio' => preg_match('~^\d+:\d+$~', $payload['aspectRatio']) ? str_replace(':', ' / ', $payload['aspectRatio']) : '16 / 9',
             'strings' => $payload['strings'],
             'payloadjson' => json_encode($payload, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES),
         ];
