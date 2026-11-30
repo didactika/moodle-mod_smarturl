@@ -17,7 +17,8 @@
 namespace mod_smarturl\output;
 
 /**
- * Loads the Didactika controls in the site settings form.
+ * Loads the Didactika controls in the site settings form of Smart URL and of its extensions: the layout of the settings
+ * page of the design system and its select menus.
  *
  * @package mod_smarturl
  * @copyright 2026 Didactika.org
@@ -40,6 +41,10 @@ final class settings_controls implements \core\output\react_component_renderable
      * @return \stdClass
      */
     public function get_react_component_props(\renderer_base $renderer): \stdClass {
-        return new \stdClass();
+        return (object)['strings' => [
+            'unsaved' => get_string('settingsunsaved', 'smarturl'),
+            'discard' => get_string('settingsdiscard', 'smarturl'),
+            'save' => get_string('savechanges'),
+        ]];
     }
 }

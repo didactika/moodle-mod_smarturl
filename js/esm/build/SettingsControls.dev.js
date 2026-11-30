@@ -9,8 +9,12 @@ var __name = (target, value) => __defProp(target, "name", { value, configurable:
  */
 import { useEffect } from "react";
 import { installSettingsMenus } from "./lib/selectMenus";
-function SettingsControls() {
-  useEffect(installSettingsMenus, []);
+import { installSettingsLayout } from "./lib/settingsLayout";
+function SettingsControls({ strings }) {
+  useEffect(() => {
+    installSettingsLayout(strings);
+    return installSettingsMenus();
+  }, [strings]);
   return null;
 }
 __name(SettingsControls, "SettingsControls");

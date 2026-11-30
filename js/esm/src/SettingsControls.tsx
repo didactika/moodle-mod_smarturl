@@ -7,8 +7,19 @@
  */
 import {useEffect} from 'react';
 import {installSettingsMenus} from './lib/selectMenus';
+import {installSettingsLayout, type SettingsLayoutStrings} from './lib/settingsLayout';
 
-export default function SettingsControls() {
-    useEffect(installSettingsMenus, []);
+/**
+ * Lays the settings page of Smart URL or of one of its extensions out with the design system and gives its selects the
+ * menu of the system.
+ *
+ * @param props What the save bar says.
+ * @returns Nothing visible of its own.
+ */
+export default function SettingsControls({strings}: {strings: SettingsLayoutStrings}) {
+    useEffect(() => {
+        installSettingsLayout(strings);
+        return installSettingsMenus();
+    }, [strings]);
     return null;
 }

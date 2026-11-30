@@ -236,7 +236,7 @@ const installSelectMenus = /* @__PURE__ */ __name((root) => {
   };
 }, "installSelectMenus");
 const installSettingsMenus = /* @__PURE__ */ __name(() => {
-  const controls = document.querySelectorAll('select[name^="s_mod_smarturl"], select[id^="id_s_mod_smarturl"]');
+  const controls = document.querySelectorAll('select[name^="s_mod_smarturl"], select[id^="id_s_mod_smarturl"], select[name^="s_smarturl"], select[id^="id_s_smarturl"]');
   const clean = [...controls].map(installSelectMenus);
   return () => clean.forEach((remove) => remove());
 }, "installSettingsMenus");

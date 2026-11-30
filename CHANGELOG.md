@@ -5,6 +5,7 @@ All notable changes to this project will be documented in this file.
 ## [1.0.0-m503] - 2026-11-26
 
 ### Added
+- The settings pages of Smart URL and of its extensions are laid out as the settings page of the Didactika design system: sections as cards, the name and what it does next to each control, switches and a save bar that appears with the first change; the select menus of the system also reach the settings of the extensions.
 - Initial release of `mod_smarturl` for Moodle 5.3 (`main` line).
 - Normalized database schema for activity instances, dynamic URL parameter definitions, configurable metadata types, and high-volume metadata values.
 - Native `moodleform_mod` with granular capabilities.

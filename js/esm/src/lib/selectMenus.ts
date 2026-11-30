@@ -253,7 +253,8 @@ export const installSelectMenus = (root: HTMLElement) => {
  * @returns The form listener cleanup.
  */
 export const installSettingsMenus = () => {
-    const controls = document.querySelectorAll<HTMLElement>('select[name^="s_mod_smarturl"], select[id^="id_s_mod_smarturl"]');
+    const controls = document.querySelectorAll<HTMLElement>('select[name^="s_mod_smarturl"], select[id^="id_s_mod_smarturl"], '
+        + 'select[name^="s_smarturl"], select[id^="id_s_smarturl"]');
     const clean = [...controls].map(installSelectMenus);
     return () => clean.forEach(remove => remove());
 };

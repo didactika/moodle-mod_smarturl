@@ -24,6 +24,7 @@ $smu-modal: "#page-mod-smarturl-admin .modal, #page-mod-smarturl-plugins .modal"
 @import 'scss/admin';
 @import 'scss/form';
 @import 'scss/presentation';
+@import 'scss/settings';
 
 .mod-smarturl,
 #{$smu-modal} {
