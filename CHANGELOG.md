@@ -20,3 +20,4 @@ All notable changes to this project will be documented in this file.
 - Load external resources on click after Moodle checks access.
 - Add `policy_manager::raise_local_revision()`, so another plugin that counts the changes of the same course module raises the local revision of its policy, never lowering it.
 - Show the description in the course information dialog and group metadata on the resource page.
+- Stop showing the integration that manages a resource and its count of protected fields on the resource page: they are for the integration, not for teachers or students; an image card now opens the details chosen for the course page from its information button.

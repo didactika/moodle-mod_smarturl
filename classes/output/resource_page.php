@@ -17,7 +17,6 @@
 namespace mod_smarturl\output;
 
 use core\output\named_templatable;
-use mod_smarturl\local\policy\policy_manager;
 use mod_smarturl\local\viewer_data;
 
 /**
@@ -70,11 +69,8 @@ class resource_page implements named_templatable, \renderable {
      */
     public function export_for_template(\renderer_base $output): array {
         $view = viewer_data::prepare($this->smarturl, $this->course, $this->user, $this->context);
-        $canedit = has_capability('moodle/course:manageactivities', $this->context);
-        $policy = $canedit ? policy_manager::get_by_cmid((int)$this->cm->id) : null;
         $displaymode = $view['mode'];
         $poster = $view['poster'];
-        $locked = policy_manager::locked_fields($policy);
         $duration = $this->smarturl->duration_seconds !== null ? (int)$this->smarturl->duration_seconds : null;
 
         $displaylabels = [
@@ -151,12 +147,6 @@ class resource_page implements named_templatable, \renderable {
             'hasthumbnail' => !empty($poster),
             'durationlabel' => $durationlabel,
             'hasduration' => $durationlabel !== null,
-            'managedby' => $policy->managed_by ?? '',
-            'hasmanagedby' => !empty($policy->managed_by),
-            'managedbadge' => get_string('managedbadge', 'smarturl'),
-            'lockedcount' => count($locked),
-            'haslocked' => count($locked) > 0,
-            'lockedbadge' => get_string('lockedbadge', 'smarturl'),
             'strings' => $payload['strings'],
             'payloadjson' => json_encode($payload, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES),
         ];

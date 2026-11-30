@@ -54,8 +54,6 @@
     <div class="smu-resource-bar">
         <div class="dd-tags">
             {{#hasduration}}<span class="dd-tag">{{durationlabel}}</span>{{/hasduration}}
-            {{#hasmanagedby}}<span class="dd-tag dd-tag-primary">{{managedbadge}}: {{managedby}}</span>{{/hasmanagedby}}
-            {{#haslocked}}<span class="dd-tag">{{lockedbadge}}: {{lockedcount}}</span>{{/haslocked}}
         </div>
         {{#isembed}}
         <a class="btn btn-outline-secondary btn-sm" href="{{gourl}}" target="_blank" rel="noopener noreferrer">{{strings.openresource}}</a>
