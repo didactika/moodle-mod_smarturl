@@ -275,14 +275,3 @@ export const installSelectMenus = (root) => {
         window.removeEventListener('resize', place);
     };
 };
-/**
- * Adds the dropdown only to the controls owned by Smart URL on the admin page.
- *
- * @returns The form listener cleanup.
- */
-export const installSettingsMenus = () => {
-    const controls = document.querySelectorAll('select[name^="s_mod_smarturl"], select[id^="id_s_mod_smarturl"], '
-        + 'select[name^="s_smarturl"], select[id^="id_s_smarturl"]');
-    const clean = [...controls].map(installSelectMenus);
-    return () => clean.forEach(remove => remove());
-};

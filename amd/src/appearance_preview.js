@@ -22,28 +22,7 @@ export const init = (id) => {
     if (!editor) {
         return;
     }
-    const field = name => editor.querySelector('[name="' + name + '"]');
-    const refreshControls = () => {
-        const course = field('smu_course')?.value;
-        const launch = field('smu_launch')?.value || '';
-        const useCard = course === 'CARD' || course === 'IMAGE';
-        const viewer = field('smu_viewer')?.value || 'AUTO';
-        const href = field('externalurl')?.value || '';
-        const media = /(?:youtube\.com|youtu\.be|vimeo\.com|\.(?:mp4|webm|mp3|wav|ogg)(?:[?#]|$))/i.test(href);
-        const showCover = useCard || (!launch.startsWith('EXTERNAL') && (viewer !== 'AUTO' || !media) && viewer !== 'EMBED');
-        const popup = ['VIEWERWINDOW', 'EXTERNALWINDOW'].includes(launch);
-        ['popup_width', 'popup_height'].forEach(name => field(name)?.closest('.fitem')?.classList.toggle('d-none', !popup));
-        editor.querySelector('[data-region="cover-heading"]')?.classList.toggle('d-none', !showCover);
-        ['smu_poster', 'thumbnail_url', 'poster_filemanager'].forEach(name => {
-            field(name)?.closest('.fitem')?.classList.toggle('d-none', !showCover);
-        });
-        field('smu_play')?.closest('.fitem')?.classList.toggle('d-none', !useCard || !media);
-    };
-    editor.addEventListener('change', refreshControls);
-    editor.addEventListener('input', refreshControls);
-    refreshControls();
     const trigger = root.querySelector('[data-open]');
-    installSelectMenus(editor);
     const refresh = (frame, surface, language) => {
         window.tinymce?.triggerSave();
         const draft = {};
@@ -93,7 +72,7 @@ export const init = (id) => {
             frame.dataset.viewport = target.checked ? 'mobile' : '';
         });
         modal.getRoot().on(ModalEvents.hidden, clear);
-        modal.getRoot().find('.modal-footer').addClass('d-none');
+        modal.getFooter().addClass('d-none');
         modal.show();
         update();
     });

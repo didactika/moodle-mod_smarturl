@@ -87,6 +87,26 @@ class renderer extends plugin_renderer_base {
     }
 
     /**
+     * Renders the head a resource draws for itself in a course when it hides the name or the icon Moodle would draw.
+     *
+     * @param array $data The name, the address and its attributes, the icon (empty for none), its purpose and the tools.
+     * @return string
+     */
+    public function course_title(array $data): string {
+        $icon = '';
+        if ($data['iconurl'] !== '') {
+            $icon = \html_writer::div(
+                \html_writer::empty_tag('img', ['src' => $data['iconurl'], 'class' => 'activityicon', 'alt' => '']),
+                'activityiconcontainer smaller ' . s($data['purpose'])
+            );
+        }
+        $link = \html_writer::link($data['url'], s($data['name']), $data['attributes'] + ['class' => 'fw-bold']);
+        return \html_writer::div($icon . $link . $data['tools'], 'd-flex align-items-center gap-2', [
+            'data-region' => 'course-title',
+        ]);
+    }
+
+    /**
      * Renders the body of the draft preview.
      *
      * @param array $data Draft preview template data.
@@ -101,7 +121,7 @@ class renderer extends plugin_renderer_base {
      *
      * @param array $fields Visible resource metadata.
      * @param string $description Formatted course resource description.
-     * @param string $placement Where it sits: 'cover' over the cover image, or 'title' beside the name of the activity.
+     * @param string $placement Where it sits: 'cover' over the cover image, or 'title' beside the name or under it.
      * @return string
      */
     public function resource_tools(array $fields, string $description = '', string $placement = 'title'): string {

@@ -48,7 +48,7 @@ if ($hassiteconfig) {
 
 if ($ADMIN->fulltree) {
     // This heading also loads the design-system select menus for the page.
-    $settings->add(new \mod_smarturl\local\settings_heading(
+    $settings->add(new admin_setting_heading(
         'mod_smarturl/defaultappearance_heading',
         get_string('defaultappearance', 'smarturl'),
         get_string('defaultappearance_desc', 'smarturl'),

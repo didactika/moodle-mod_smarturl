@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 ## [1.0.0-m405] - 2026-11-26
 
 ### Added
-- The settings pages of Smart URL and of its extensions are laid out as the settings page of the Didactika design system: sections as cards, the name and what it does next to each control, switches and a save bar that appears with the first change; the select menus of the system also reach the settings of the extensions.
+- Nothing changes the markup of Moodle, so an update of Moodle cannot break the plugin: the settings pages of Smart URL and of its extensions, the activity form and the dialogs of the catalogue are drawn by Moodle and take the look of the Didactika design system (sections, rows apart by a line, switches, the fields, selects, checkboxes and radios of the system) through CSS scoped to the pages of the plugin; the form shows the size of a window only for the launches that open one through `hideIf`. A resource that hides the name or the icon of its activity draws its own head in its content (Moodle draws no link for it), and the button of its information sits beside its name there, or under the name Moodle draws, instead of being moved into the markup of the course page.
 - Initial release of `mod_smarturl` for Moodle 4.5 (`MOODLE_405_STABLE` line).
 - Normalized database schema for activity instances, dynamic URL parameter definitions, configurable metadata types, and high-volume metadata values.
 - Native `moodleform_mod` with granular capabilities.

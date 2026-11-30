@@ -116,6 +116,10 @@ class mod_smarturl_mod_form extends moodleform_mod {
             $mform->addHelpButton($field, 'windowdimensions', 'smarturl');
             $mform->setType($field, PARAM_INT);
             $mform->setDefault($field, (int)get_config('mod_smarturl', 'defaultpopup' . $dimension) ?: $value);
+            $mform->hideIf($field, 'smu_launch', 'in', array_values(array_diff(
+                presentation::OPTIONS['launch'],
+                ['VIEWERWINDOW', 'EXTERNALWINDOW']
+            )));
         }
         foreach (presentation::FLAGS as $key) {
             if (in_array($key, ['protected', 'gateway', 'deferred', 'description'], true)) {

@@ -7,7 +7,10 @@
 .mod-smarturl,
 #page-mod-smarturl-admin .modal,
 #page-mod-smarturl-plugins .modal,
-.modal:has(.mod-smarturl[data-region=dialog-content]) {
+.modal:has(.mod-smarturl[data-region=dialog-content]),
+#page-mod-smarturl-mod .mform,
+#page-admin-setting-modsettingsmarturl #adminsettings,
+[id^=page-admin-setting-modsmarturl_] #adminsettings {
     --dd-primary: var(--bs-primary, var(--primary, #0f6cbf));
     --dd-secondary: var(--bs-secondary, var(--secondary, #6a737b));
     --dd-success: var(--bs-success, var(--success, #357a32));
@@ -51,49 +54,76 @@
 #page-mod-smarturl-plugins .modal .icon-box,
 .modal:has(.mod-smarturl[data-region=dialog-content]) .btn,
 .modal:has(.mod-smarturl[data-region=dialog-content]) .badge,
-.modal:has(.mod-smarturl[data-region=dialog-content]) .icon-box {
+.modal:has(.mod-smarturl[data-region=dialog-content]) .icon-box,
+#page-mod-smarturl-mod .mform .btn,
+#page-mod-smarturl-mod .mform .badge,
+#page-mod-smarturl-mod .mform .icon-box,
+#page-admin-setting-modsettingsmarturl #adminsettings .btn,
+#page-admin-setting-modsettingsmarturl #adminsettings .badge,
+#page-admin-setting-modsettingsmarturl #adminsettings .icon-box,
+[id^=page-admin-setting-modsmarturl_] #adminsettings .btn,
+[id^=page-admin-setting-modsmarturl_] #adminsettings .badge,
+[id^=page-admin-setting-modsmarturl_] #adminsettings .icon-box {
     --dd-c: var(--dd-primary);
 }
 
 .mod-smarturl [class*=-primary],
 #page-mod-smarturl-admin .modal [class*=-primary],
 #page-mod-smarturl-plugins .modal [class*=-primary],
-.modal:has(.mod-smarturl[data-region=dialog-content]) [class*=-primary] {
+.modal:has(.mod-smarturl[data-region=dialog-content]) [class*=-primary],
+#page-mod-smarturl-mod .mform [class*=-primary],
+#page-admin-setting-modsettingsmarturl #adminsettings [class*=-primary],
+[id^=page-admin-setting-modsmarturl_] #adminsettings [class*=-primary] {
     --dd-c: var(--dd-primary);
 }
 
 .mod-smarturl [class*=-secondary],
 #page-mod-smarturl-admin .modal [class*=-secondary],
 #page-mod-smarturl-plugins .modal [class*=-secondary],
-.modal:has(.mod-smarturl[data-region=dialog-content]) [class*=-secondary] {
+.modal:has(.mod-smarturl[data-region=dialog-content]) [class*=-secondary],
+#page-mod-smarturl-mod .mform [class*=-secondary],
+#page-admin-setting-modsettingsmarturl #adminsettings [class*=-secondary],
+[id^=page-admin-setting-modsmarturl_] #adminsettings [class*=-secondary] {
     --dd-c: var(--dd-secondary);
 }
 
 .mod-smarturl [class*=-success],
 #page-mod-smarturl-admin .modal [class*=-success],
 #page-mod-smarturl-plugins .modal [class*=-success],
-.modal:has(.mod-smarturl[data-region=dialog-content]) [class*=-success] {
+.modal:has(.mod-smarturl[data-region=dialog-content]) [class*=-success],
+#page-mod-smarturl-mod .mform [class*=-success],
+#page-admin-setting-modsettingsmarturl #adminsettings [class*=-success],
+[id^=page-admin-setting-modsmarturl_] #adminsettings [class*=-success] {
     --dd-c: var(--dd-success);
 }
 
 .mod-smarturl [class*=-info],
 #page-mod-smarturl-admin .modal [class*=-info],
 #page-mod-smarturl-plugins .modal [class*=-info],
-.modal:has(.mod-smarturl[data-region=dialog-content]) [class*=-info] {
+.modal:has(.mod-smarturl[data-region=dialog-content]) [class*=-info],
+#page-mod-smarturl-mod .mform [class*=-info],
+#page-admin-setting-modsettingsmarturl #adminsettings [class*=-info],
+[id^=page-admin-setting-modsmarturl_] #adminsettings [class*=-info] {
     --dd-c: var(--dd-info);
 }
 
 .mod-smarturl [class*=-warning],
 #page-mod-smarturl-admin .modal [class*=-warning],
 #page-mod-smarturl-plugins .modal [class*=-warning],
-.modal:has(.mod-smarturl[data-region=dialog-content]) [class*=-warning] {
+.modal:has(.mod-smarturl[data-region=dialog-content]) [class*=-warning],
+#page-mod-smarturl-mod .mform [class*=-warning],
+#page-admin-setting-modsettingsmarturl #adminsettings [class*=-warning],
+[id^=page-admin-setting-modsmarturl_] #adminsettings [class*=-warning] {
     --dd-c: var(--dd-warning);
 }
 
 .mod-smarturl [class*=-danger],
 #page-mod-smarturl-admin .modal [class*=-danger],
 #page-mod-smarturl-plugins .modal [class*=-danger],
-.modal:has(.mod-smarturl[data-region=dialog-content]) [class*=-danger] {
+.modal:has(.mod-smarturl[data-region=dialog-content]) [class*=-danger],
+#page-mod-smarturl-mod .mform [class*=-danger],
+#page-admin-setting-modsettingsmarturl #adminsettings [class*=-danger],
+[id^=page-admin-setting-modsmarturl_] #adminsettings [class*=-danger] {
     --dd-c: var(--dd-danger);
 }
 
@@ -132,7 +162,34 @@
 .modal:has(.mod-smarturl[data-region=dialog-content]) [class*=-success],
 .modal:has(.mod-smarturl[data-region=dialog-content]) [class*=-info],
 .modal:has(.mod-smarturl[data-region=dialog-content]) [class*=-warning],
-.modal:has(.mod-smarturl[data-region=dialog-content]) [class*=-danger] {
+.modal:has(.mod-smarturl[data-region=dialog-content]) [class*=-danger],
+#page-mod-smarturl-mod .mform .btn,
+#page-mod-smarturl-mod .mform .badge,
+#page-mod-smarturl-mod .mform .icon-box,
+#page-mod-smarturl-mod .mform [class*=-primary],
+#page-mod-smarturl-mod .mform [class*=-secondary],
+#page-mod-smarturl-mod .mform [class*=-success],
+#page-mod-smarturl-mod .mform [class*=-info],
+#page-mod-smarturl-mod .mform [class*=-warning],
+#page-mod-smarturl-mod .mform [class*=-danger],
+#page-admin-setting-modsettingsmarturl #adminsettings .btn,
+#page-admin-setting-modsettingsmarturl #adminsettings .badge,
+#page-admin-setting-modsettingsmarturl #adminsettings .icon-box,
+#page-admin-setting-modsettingsmarturl #adminsettings [class*=-primary],
+#page-admin-setting-modsettingsmarturl #adminsettings [class*=-secondary],
+#page-admin-setting-modsettingsmarturl #adminsettings [class*=-success],
+#page-admin-setting-modsettingsmarturl #adminsettings [class*=-info],
+#page-admin-setting-modsettingsmarturl #adminsettings [class*=-warning],
+#page-admin-setting-modsettingsmarturl #adminsettings [class*=-danger],
+[id^=page-admin-setting-modsmarturl_] #adminsettings .btn,
+[id^=page-admin-setting-modsmarturl_] #adminsettings .badge,
+[id^=page-admin-setting-modsmarturl_] #adminsettings .icon-box,
+[id^=page-admin-setting-modsmarturl_] #adminsettings [class*=-primary],
+[id^=page-admin-setting-modsmarturl_] #adminsettings [class*=-secondary],
+[id^=page-admin-setting-modsmarturl_] #adminsettings [class*=-success],
+[id^=page-admin-setting-modsmarturl_] #adminsettings [class*=-info],
+[id^=page-admin-setting-modsmarturl_] #adminsettings [class*=-warning],
+[id^=page-admin-setting-modsmarturl_] #adminsettings [class*=-danger] {
     --dd-c-soft: color-mix(in srgb, var(--dd-c) 10%, var(--dd-surface));
     --dd-c-soft-2: color-mix(in srgb, var(--dd-c) 18%, var(--dd-surface));
     --dd-c-ink: color-mix(in srgb, var(--dd-c) 55%, var(--dd-ink));
@@ -141,7 +198,10 @@
 .mod-smarturl [class*=-secondary],
 #page-mod-smarturl-admin .modal [class*=-secondary],
 #page-mod-smarturl-plugins .modal [class*=-secondary],
-.modal:has(.mod-smarturl[data-region=dialog-content]) [class*=-secondary] {
+.modal:has(.mod-smarturl[data-region=dialog-content]) [class*=-secondary],
+#page-mod-smarturl-mod .mform [class*=-secondary],
+#page-admin-setting-modsettingsmarturl #adminsettings [class*=-secondary],
+[id^=page-admin-setting-modsmarturl_] #adminsettings [class*=-secondary] {
     --dd-c-soft: color-mix(in srgb, var(--dd-c) 24%, var(--dd-surface));
     --dd-c-soft-2: color-mix(in srgb, var(--dd-c) 36%, var(--dd-surface));
     --dd-c-ink: color-mix(in srgb, var(--dd-c) 18%, var(--dd-ink));
@@ -1393,34 +1453,458 @@
     max-width: 390px;
 }
 
-form:has([data-smarturl-schema-form]) .fitem .col-md-3,
-form:has([data-smarturl-schema-form]) .fitem .col-md-9 {
-    flex: 1 1 100%;
-    max-width: 100%;
+#page-mod-smarturl-mod .mform,
+#page-admin-setting-modsettingsmarturl #adminsettings,
+[id^=page-admin-setting-modsmarturl_] #adminsettings,
+#page-mod-smarturl-admin .modal,
+#page-mod-smarturl-plugins .modal,
+.modal:has(.mod-smarturl[data-region=dialog-content]) .mform {
+    --dd-check: url([[pix:mod_smarturl|mark_check]]);
+    --dd-dot: url([[pix:mod_smarturl|mark_dot]]);
+    --dd-dash: url([[pix:mod_smarturl|mark_dash]]);
 }
 
-form:has([data-smarturl-schema-form]) .fitem .col-md-3 {
-    justify-content: flex-start;
+#page-mod-smarturl-mod .mform :is(.form-control, .form-select, .custom-select):not([type=file]),
+#page-admin-setting-modsettingsmarturl #adminsettings :is(.form-control, .form-select, .custom-select):not([type=file]),
+[id^=page-admin-setting-modsmarturl_] #adminsettings :is(.form-control, .form-select, .custom-select):not([type=file]),
+#page-mod-smarturl-admin .modal :is(.form-control, .form-select, .custom-select):not([type=file]),
+#page-mod-smarturl-plugins .modal :is(.form-control, .form-select, .custom-select):not([type=file]),
+.modal:has(.mod-smarturl[data-region=dialog-content]) .mform :is(.form-control, .form-select, .custom-select):not([type=file]) {
+    min-height: var(--dd-h);
+    border-color: var(--dd-line);
+    border-radius: var(--dd-radius-sm);
+    background-color: var(--dd-surface);
+    box-shadow: none;
+    color: var(--dd-ink);
+    font-size: 0.9375rem;
+    transition: border-color var(--dd-ease), box-shadow var(--dd-ease);
+}
+
+#page-mod-smarturl-mod .mform :is(.form-control, .form-select, .custom-select):not([type=file]):hover:not(:disabled):not([readonly]),
+#page-admin-setting-modsettingsmarturl #adminsettings :is(.form-control, .form-select, .custom-select):not([type=file]):hover:not(:disabled):not([readonly]),
+[id^=page-admin-setting-modsmarturl_] #adminsettings :is(.form-control, .form-select, .custom-select):not([type=file]):hover:not(:disabled):not([readonly]),
+#page-mod-smarturl-admin .modal :is(.form-control, .form-select, .custom-select):not([type=file]):hover:not(:disabled):not([readonly]),
+#page-mod-smarturl-plugins .modal :is(.form-control, .form-select, .custom-select):not([type=file]):hover:not(:disabled):not([readonly]),
+.modal:has(.mod-smarturl[data-region=dialog-content]) .mform :is(.form-control, .form-select, .custom-select):not([type=file]):hover:not(:disabled):not([readonly]) {
+    border-color: var(--dd-line-hover);
+}
+
+#page-mod-smarturl-mod .mform :is(.form-control, .form-select, .custom-select):not([type=file]):focus,
+#page-mod-smarturl-mod .mform :is(.form-control, .form-select, .custom-select):not([type=file])[aria-expanded=true],
+#page-admin-setting-modsettingsmarturl #adminsettings :is(.form-control, .form-select, .custom-select):not([type=file]):focus,
+#page-admin-setting-modsettingsmarturl #adminsettings :is(.form-control, .form-select, .custom-select):not([type=file])[aria-expanded=true],
+[id^=page-admin-setting-modsmarturl_] #adminsettings :is(.form-control, .form-select, .custom-select):not([type=file]):focus,
+[id^=page-admin-setting-modsmarturl_] #adminsettings :is(.form-control, .form-select, .custom-select):not([type=file])[aria-expanded=true],
+#page-mod-smarturl-admin .modal :is(.form-control, .form-select, .custom-select):not([type=file]):focus,
+#page-mod-smarturl-admin .modal :is(.form-control, .form-select, .custom-select):not([type=file])[aria-expanded=true],
+#page-mod-smarturl-plugins .modal :is(.form-control, .form-select, .custom-select):not([type=file]):focus,
+#page-mod-smarturl-plugins .modal :is(.form-control, .form-select, .custom-select):not([type=file])[aria-expanded=true],
+.modal:has(.mod-smarturl[data-region=dialog-content]) .mform :is(.form-control, .form-select, .custom-select):not([type=file]):focus,
+.modal:has(.mod-smarturl[data-region=dialog-content]) .mform :is(.form-control, .form-select, .custom-select):not([type=file])[aria-expanded=true] {
+    border-color: var(--dd-primary);
+    outline: 0;
+    box-shadow: 0 0 0 3px var(--dd-ring);
+}
+
+#page-mod-smarturl-mod .mform :is(.form-control, .form-select, .custom-select):not([type=file])::placeholder,
+#page-admin-setting-modsettingsmarturl #adminsettings :is(.form-control, .form-select, .custom-select):not([type=file])::placeholder,
+[id^=page-admin-setting-modsmarturl_] #adminsettings :is(.form-control, .form-select, .custom-select):not([type=file])::placeholder,
+#page-mod-smarturl-admin .modal :is(.form-control, .form-select, .custom-select):not([type=file])::placeholder,
+#page-mod-smarturl-plugins .modal :is(.form-control, .form-select, .custom-select):not([type=file])::placeholder,
+.modal:has(.mod-smarturl[data-region=dialog-content]) .mform :is(.form-control, .form-select, .custom-select):not([type=file])::placeholder {
+    color: var(--dd-muted);
+}
+
+#page-mod-smarturl-mod .mform select:is(.form-select, .custom-select),
+#page-admin-setting-modsettingsmarturl #adminsettings select:is(.form-select, .custom-select),
+[id^=page-admin-setting-modsmarturl_] #adminsettings select:is(.form-select, .custom-select),
+#page-mod-smarturl-admin .modal select:is(.form-select, .custom-select),
+#page-mod-smarturl-plugins .modal select:is(.form-select, .custom-select),
+.modal:has(.mod-smarturl[data-region=dialog-content]) .mform select:is(.form-select, .custom-select) {
+    padding-right: 2.5rem;
+    cursor: pointer;
+}
+
+#page-mod-smarturl-mod .mform textarea.form-control,
+#page-admin-setting-modsettingsmarturl #adminsettings textarea.form-control,
+[id^=page-admin-setting-modsmarturl_] #adminsettings textarea.form-control,
+#page-mod-smarturl-admin .modal textarea.form-control,
+#page-mod-smarturl-plugins .modal textarea.form-control,
+.modal:has(.mod-smarturl[data-region=dialog-content]) .mform textarea.form-control {
+    padding: 0.625rem 0.75rem;
+    line-height: 1.5;
+}
+
+#page-mod-smarturl-mod .mform fieldset,
+#page-admin-setting-modsettingsmarturl #adminsettings fieldset,
+[id^=page-admin-setting-modsmarturl_] #adminsettings fieldset,
+#page-mod-smarturl-admin .modal fieldset,
+#page-mod-smarturl-plugins .modal fieldset,
+.modal:has(.mod-smarturl[data-region=dialog-content]) .mform fieldset {
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--dd-hairline);
+}
+
+#page-mod-smarturl-mod .mform legend,
+#page-mod-smarturl-mod .mform .ftoggler .fheader,
+#page-admin-setting-modsettingsmarturl #adminsettings legend,
+#page-admin-setting-modsettingsmarturl #adminsettings .ftoggler .fheader,
+[id^=page-admin-setting-modsmarturl_] #adminsettings legend,
+[id^=page-admin-setting-modsmarturl_] #adminsettings .ftoggler .fheader,
+#page-mod-smarturl-admin .modal legend,
+#page-mod-smarturl-admin .modal .ftoggler .fheader,
+#page-mod-smarturl-plugins .modal legend,
+#page-mod-smarturl-plugins .modal .ftoggler .fheader,
+.modal:has(.mod-smarturl[data-region=dialog-content]) .mform legend,
+.modal:has(.mod-smarturl[data-region=dialog-content]) .mform .ftoggler .fheader {
+    color: var(--dd-ink);
+    font-weight: 700;
+}
+
+#page-mod-smarturl-mod .mform :not(.form-switch) > .form-check-input,
+#page-admin-setting-modsettingsmarturl #adminsettings :not(.form-switch) > .form-check-input,
+[id^=page-admin-setting-modsmarturl_] #adminsettings :not(.form-switch) > .form-check-input,
+#page-mod-smarturl-admin .modal :not(.form-switch) > .form-check-input,
+#page-mod-smarturl-plugins .modal :not(.form-switch) > .form-check-input,
+.modal:has(.mod-smarturl[data-region=dialog-content]) .mform :not(.form-switch) > .form-check-input {
+    flex: none;
+    width: 1.125rem;
+    height: 1.125rem;
+    margin-top: 0.1875rem;
+    border: 1.5px solid var(--dd-line);
+    border-radius: 0.3rem;
+    background-color: var(--dd-surface);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: contain;
+    cursor: pointer;
+    appearance: none;
+    transition: background-color var(--dd-ease), border-color var(--dd-ease), box-shadow var(--dd-ease);
+}
+
+#page-mod-smarturl-mod .mform :not(.form-switch) > .form-check-input[type=radio],
+#page-admin-setting-modsettingsmarturl #adminsettings :not(.form-switch) > .form-check-input[type=radio],
+[id^=page-admin-setting-modsmarturl_] #adminsettings :not(.form-switch) > .form-check-input[type=radio],
+#page-mod-smarturl-admin .modal :not(.form-switch) > .form-check-input[type=radio],
+#page-mod-smarturl-plugins .modal :not(.form-switch) > .form-check-input[type=radio],
+.modal:has(.mod-smarturl[data-region=dialog-content]) .mform :not(.form-switch) > .form-check-input[type=radio] {
+    border-radius: 50%;
+}
+
+#page-mod-smarturl-mod .mform :not(.form-switch) > .form-check-input:hover:not(:disabled),
+#page-admin-setting-modsettingsmarturl #adminsettings :not(.form-switch) > .form-check-input:hover:not(:disabled),
+[id^=page-admin-setting-modsmarturl_] #adminsettings :not(.form-switch) > .form-check-input:hover:not(:disabled),
+#page-mod-smarturl-admin .modal :not(.form-switch) > .form-check-input:hover:not(:disabled),
+#page-mod-smarturl-plugins .modal :not(.form-switch) > .form-check-input:hover:not(:disabled),
+.modal:has(.mod-smarturl[data-region=dialog-content]) .mform :not(.form-switch) > .form-check-input:hover:not(:disabled) {
+    border-color: var(--dd-line-hover);
+}
+
+#page-mod-smarturl-mod .mform :not(.form-switch) > .form-check-input:focus,
+#page-admin-setting-modsettingsmarturl #adminsettings :not(.form-switch) > .form-check-input:focus,
+[id^=page-admin-setting-modsmarturl_] #adminsettings :not(.form-switch) > .form-check-input:focus,
+#page-mod-smarturl-admin .modal :not(.form-switch) > .form-check-input:focus,
+#page-mod-smarturl-plugins .modal :not(.form-switch) > .form-check-input:focus,
+.modal:has(.mod-smarturl[data-region=dialog-content]) .mform :not(.form-switch) > .form-check-input:focus {
+    outline: 0;
+    box-shadow: none;
+}
+
+#page-mod-smarturl-mod .mform :not(.form-switch) > .form-check-input:focus-visible,
+#page-admin-setting-modsettingsmarturl #adminsettings :not(.form-switch) > .form-check-input:focus-visible,
+[id^=page-admin-setting-modsmarturl_] #adminsettings :not(.form-switch) > .form-check-input:focus-visible,
+#page-mod-smarturl-admin .modal :not(.form-switch) > .form-check-input:focus-visible,
+#page-mod-smarturl-plugins .modal :not(.form-switch) > .form-check-input:focus-visible,
+.modal:has(.mod-smarturl[data-region=dialog-content]) .mform :not(.form-switch) > .form-check-input:focus-visible {
+    box-shadow: 0 0 0 3px var(--dd-ring);
+}
+
+#page-mod-smarturl-mod .mform :not(.form-switch) > .form-check-input:checked,
+#page-mod-smarturl-mod .mform :not(.form-switch) > .form-check-input:indeterminate,
+#page-admin-setting-modsettingsmarturl #adminsettings :not(.form-switch) > .form-check-input:checked,
+#page-admin-setting-modsettingsmarturl #adminsettings :not(.form-switch) > .form-check-input:indeterminate,
+[id^=page-admin-setting-modsmarturl_] #adminsettings :not(.form-switch) > .form-check-input:checked,
+[id^=page-admin-setting-modsmarturl_] #adminsettings :not(.form-switch) > .form-check-input:indeterminate,
+#page-mod-smarturl-admin .modal :not(.form-switch) > .form-check-input:checked,
+#page-mod-smarturl-admin .modal :not(.form-switch) > .form-check-input:indeterminate,
+#page-mod-smarturl-plugins .modal :not(.form-switch) > .form-check-input:checked,
+#page-mod-smarturl-plugins .modal :not(.form-switch) > .form-check-input:indeterminate,
+.modal:has(.mod-smarturl[data-region=dialog-content]) .mform :not(.form-switch) > .form-check-input:checked,
+.modal:has(.mod-smarturl[data-region=dialog-content]) .mform :not(.form-switch) > .form-check-input:indeterminate {
+    border-color: var(--dd-primary);
+    background-color: var(--dd-primary);
+}
+
+#page-mod-smarturl-mod .mform :not(.form-switch) > .form-check-input:checked[type=checkbox],
+#page-admin-setting-modsettingsmarturl #adminsettings :not(.form-switch) > .form-check-input:checked[type=checkbox],
+[id^=page-admin-setting-modsmarturl_] #adminsettings :not(.form-switch) > .form-check-input:checked[type=checkbox],
+#page-mod-smarturl-admin .modal :not(.form-switch) > .form-check-input:checked[type=checkbox],
+#page-mod-smarturl-plugins .modal :not(.form-switch) > .form-check-input:checked[type=checkbox],
+.modal:has(.mod-smarturl[data-region=dialog-content]) .mform :not(.form-switch) > .form-check-input:checked[type=checkbox] {
+    background-image: var(--dd-check);
+}
+
+#page-mod-smarturl-mod .mform :not(.form-switch) > .form-check-input:indeterminate[type=checkbox],
+#page-admin-setting-modsettingsmarturl #adminsettings :not(.form-switch) > .form-check-input:indeterminate[type=checkbox],
+[id^=page-admin-setting-modsmarturl_] #adminsettings :not(.form-switch) > .form-check-input:indeterminate[type=checkbox],
+#page-mod-smarturl-admin .modal :not(.form-switch) > .form-check-input:indeterminate[type=checkbox],
+#page-mod-smarturl-plugins .modal :not(.form-switch) > .form-check-input:indeterminate[type=checkbox],
+.modal:has(.mod-smarturl[data-region=dialog-content]) .mform :not(.form-switch) > .form-check-input:indeterminate[type=checkbox] {
+    background-image: var(--dd-dash);
+}
+
+#page-mod-smarturl-mod .mform :not(.form-switch) > .form-check-input:checked[type=radio],
+#page-admin-setting-modsettingsmarturl #adminsettings :not(.form-switch) > .form-check-input:checked[type=radio],
+[id^=page-admin-setting-modsmarturl_] #adminsettings :not(.form-switch) > .form-check-input:checked[type=radio],
+#page-mod-smarturl-admin .modal :not(.form-switch) > .form-check-input:checked[type=radio],
+#page-mod-smarturl-plugins .modal :not(.form-switch) > .form-check-input:checked[type=radio],
+.modal:has(.mod-smarturl[data-region=dialog-content]) .mform :not(.form-switch) > .form-check-input:checked[type=radio] {
+    background-image: var(--dd-dot);
+}
+
+#page-mod-smarturl-mod .mform :not(.form-switch) > .form-check-input:disabled,
+#page-admin-setting-modsettingsmarturl #adminsettings :not(.form-switch) > .form-check-input:disabled,
+[id^=page-admin-setting-modsmarturl_] #adminsettings :not(.form-switch) > .form-check-input:disabled,
+#page-mod-smarturl-admin .modal :not(.form-switch) > .form-check-input:disabled,
+#page-mod-smarturl-plugins .modal :not(.form-switch) > .form-check-input:disabled,
+.modal:has(.mod-smarturl[data-region=dialog-content]) .mform :not(.form-switch) > .form-check-input:disabled {
+    cursor: default;
+    opacity: 0.5;
+}
+
+#page-mod-smarturl-mod .mform .form-check-label,
+#page-admin-setting-modsettingsmarturl #adminsettings .form-check-label,
+[id^=page-admin-setting-modsmarturl_] #adminsettings .form-check-label,
+#page-mod-smarturl-admin .modal .form-check-label,
+#page-mod-smarturl-plugins .modal .form-check-label,
+.modal:has(.mod-smarturl[data-region=dialog-content]) .mform .form-check-label {
+    color: var(--dd-ink);
+    cursor: pointer;
+}
+
+#page-mod-smarturl-mod .mform .form-check:not(.form-switch):not(.form-check-inline),
+#page-admin-setting-modsettingsmarturl #adminsettings .form-check:not(.form-switch):not(.form-check-inline),
+[id^=page-admin-setting-modsmarturl_] #adminsettings .form-check:not(.form-switch):not(.form-check-inline),
+#page-mod-smarturl-admin .modal .form-check:not(.form-switch):not(.form-check-inline),
+#page-mod-smarturl-plugins .modal .form-check:not(.form-switch):not(.form-check-inline),
+.modal:has(.mod-smarturl[data-region=dialog-content]) .mform .form-check:not(.form-switch):not(.form-check-inline) {
+    padding-left: 1.75rem;
+}
+
+#page-mod-smarturl-mod .mform .form-check:not(.form-switch):not(.form-check-inline) > .form-check-input,
+#page-admin-setting-modsettingsmarturl #adminsettings .form-check:not(.form-switch):not(.form-check-inline) > .form-check-input,
+[id^=page-admin-setting-modsmarturl_] #adminsettings .form-check:not(.form-switch):not(.form-check-inline) > .form-check-input,
+#page-mod-smarturl-admin .modal .form-check:not(.form-switch):not(.form-check-inline) > .form-check-input,
+#page-mod-smarturl-plugins .modal .form-check:not(.form-switch):not(.form-check-inline) > .form-check-input,
+.modal:has(.mod-smarturl[data-region=dialog-content]) .mform .form-check:not(.form-switch):not(.form-check-inline) > .form-check-input {
+    margin-left: -1.75rem;
+}
+
+#page-mod-smarturl-mod .mform .form-check:not(.form-switch):not(.form-check-inline).d-flex,
+#page-admin-setting-modsettingsmarturl #adminsettings .form-check:not(.form-switch):not(.form-check-inline).d-flex,
+[id^=page-admin-setting-modsmarturl_] #adminsettings .form-check:not(.form-switch):not(.form-check-inline).d-flex,
+#page-mod-smarturl-admin .modal .form-check:not(.form-switch):not(.form-check-inline).d-flex,
+#page-mod-smarturl-plugins .modal .form-check:not(.form-switch):not(.form-check-inline).d-flex,
+.modal:has(.mod-smarturl[data-region=dialog-content]) .mform .form-check:not(.form-switch):not(.form-check-inline).d-flex {
     gap: 0.5rem;
-    padding-bottom: 0;
-    margin-block-end: 0.25rem;
+    padding-left: 0;
 }
 
-form:has([data-smarturl-schema-form]) .fitem .col-md-3:not(:has(label)) {
+#page-mod-smarturl-mod .mform .form-check:not(.form-switch):not(.form-check-inline).d-flex > .form-check-input,
+#page-admin-setting-modsettingsmarturl #adminsettings .form-check:not(.form-switch):not(.form-check-inline).d-flex > .form-check-input,
+[id^=page-admin-setting-modsmarturl_] #adminsettings .form-check:not(.form-switch):not(.form-check-inline).d-flex > .form-check-input,
+#page-mod-smarturl-admin .modal .form-check:not(.form-switch):not(.form-check-inline).d-flex > .form-check-input,
+#page-mod-smarturl-plugins .modal .form-check:not(.form-switch):not(.form-check-inline).d-flex > .form-check-input,
+.modal:has(.mod-smarturl[data-region=dialog-content]) .mform .form-check:not(.form-switch):not(.form-check-inline).d-flex > .form-check-input {
+    position: static;
+    margin-left: 0;
+}
+
+#page-mod-smarturl-mod .mform .form-autocomplete-selection,
+#page-admin-setting-modsettingsmarturl #adminsettings .form-autocomplete-selection,
+[id^=page-admin-setting-modsmarturl_] #adminsettings .form-autocomplete-selection,
+#page-mod-smarturl-admin .modal .form-autocomplete-selection,
+#page-mod-smarturl-plugins .modal .form-autocomplete-selection,
+.modal:has(.mod-smarturl[data-region=dialog-content]) .mform .form-autocomplete-selection {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.375rem;
+    min-height: 0;
+    margin-bottom: 0.5rem;
+}
+
+#page-mod-smarturl-mod .mform .form-autocomplete-selection > span:not([role=option]),
+#page-admin-setting-modsettingsmarturl #adminsettings .form-autocomplete-selection > span:not([role=option]),
+[id^=page-admin-setting-modsmarturl_] #adminsettings .form-autocomplete-selection > span:not([role=option]),
+#page-mod-smarturl-admin .modal .form-autocomplete-selection > span:not([role=option]),
+#page-mod-smarturl-plugins .modal .form-autocomplete-selection > span:not([role=option]),
+.modal:has(.mod-smarturl[data-region=dialog-content]) .mform .form-autocomplete-selection > span:not([role=option]) {
+    /* stylelint-disable-next-line declaration-no-important */
+    margin: 0 !important;
+    color: var(--dd-muted);
+    font-size: 0.875rem;
+}
+
+#page-mod-smarturl-mod .mform .form-autocomplete-selection > [role=option],
+#page-admin-setting-modsettingsmarturl #adminsettings .form-autocomplete-selection > [role=option],
+[id^=page-admin-setting-modsmarturl_] #adminsettings .form-autocomplete-selection > [role=option],
+#page-mod-smarturl-admin .modal .form-autocomplete-selection > [role=option],
+#page-mod-smarturl-plugins .modal .form-autocomplete-selection > [role=option],
+.modal:has(.mod-smarturl[data-region=dialog-content]) .mform .form-autocomplete-selection > [role=option] {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    /* stylelint-disable-next-line declaration-no-important */
+    margin: 0 !important;
+    padding: 0.25rem 0.5rem 0.25rem 0.75rem;
+    border-radius: 999px;
+    /* stylelint-disable-next-line declaration-no-important */
+    background-color: var(--dd-primary-soft) !important;
+    /* stylelint-disable-next-line declaration-no-important */
+    color: var(--dd-primary-ink) !important;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#page-mod-smarturl-mod .mform .form-autocomplete-selection > [role=option][data-active-selection=true],
+#page-admin-setting-modsettingsmarturl #adminsettings .form-autocomplete-selection > [role=option][data-active-selection=true],
+[id^=page-admin-setting-modsmarturl_] #adminsettings .form-autocomplete-selection > [role=option][data-active-selection=true],
+#page-mod-smarturl-admin .modal .form-autocomplete-selection > [role=option][data-active-selection=true],
+#page-mod-smarturl-plugins .modal .form-autocomplete-selection > [role=option][data-active-selection=true],
+.modal:has(.mod-smarturl[data-region=dialog-content]) .mform .form-autocomplete-selection > [role=option][data-active-selection=true] {
+    box-shadow: none;
+}
+
+#page-mod-smarturl-mod .mform .form-autocomplete-selection:focus-visible > [role=option][data-active-selection=true],
+#page-admin-setting-modsettingsmarturl #adminsettings .form-autocomplete-selection:focus-visible > [role=option][data-active-selection=true],
+[id^=page-admin-setting-modsmarturl_] #adminsettings .form-autocomplete-selection:focus-visible > [role=option][data-active-selection=true],
+#page-mod-smarturl-admin .modal .form-autocomplete-selection:focus-visible > [role=option][data-active-selection=true],
+#page-mod-smarturl-plugins .modal .form-autocomplete-selection:focus-visible > [role=option][data-active-selection=true],
+.modal:has(.mod-smarturl[data-region=dialog-content]) .mform .form-autocomplete-selection:focus-visible > [role=option][data-active-selection=true] {
+    box-shadow: 0 0 0 2px var(--dd-ring);
+}
+
+#page-mod-smarturl-mod .mform .form-autocomplete-input > .form-control,
+#page-admin-setting-modsettingsmarturl #adminsettings .form-autocomplete-input > .form-control,
+[id^=page-admin-setting-modsmarturl_] #adminsettings .form-autocomplete-input > .form-control,
+#page-mod-smarturl-admin .modal .form-autocomplete-input > .form-control,
+#page-mod-smarturl-plugins .modal .form-autocomplete-input > .form-control,
+.modal:has(.mod-smarturl[data-region=dialog-content]) .mform .form-autocomplete-input > .form-control {
+    min-width: 14rem;
+    padding-right: 2.5rem;
+}
+
+#page-mod-smarturl-mod .mform .form-autocomplete-downarrow,
+#page-admin-setting-modsettingsmarturl #adminsettings .form-autocomplete-downarrow,
+[id^=page-admin-setting-modsmarturl_] #adminsettings .form-autocomplete-downarrow,
+#page-mod-smarturl-admin .modal .form-autocomplete-downarrow,
+#page-mod-smarturl-plugins .modal .form-autocomplete-downarrow,
+.modal:has(.mod-smarturl[data-region=dialog-content]) .mform .form-autocomplete-downarrow {
+    /* stylelint-disable-next-line declaration-no-important */
+    top: 50% !important;
+    /* stylelint-disable-next-line declaration-no-important */
+    right: 1rem !important;
+    width: 0.5rem;
+    height: 0.5rem;
+    /* stylelint-disable-next-line declaration-no-important */
+    padding: 0 !important;
+    border-right: 2px solid var(--dd-muted);
+    border-bottom: 2px solid var(--dd-muted);
+    color: transparent;
+    font-size: 0;
+    transform: translateY(-70%) rotate(45deg);
+    cursor: pointer;
+}
+
+#page-mod-smarturl-mod .mform .form-autocomplete-suggestions,
+#page-admin-setting-modsettingsmarturl #adminsettings .form-autocomplete-suggestions,
+[id^=page-admin-setting-modsmarturl_] #adminsettings .form-autocomplete-suggestions,
+#page-mod-smarturl-admin .modal .form-autocomplete-suggestions,
+#page-mod-smarturl-plugins .modal .form-autocomplete-suggestions,
+.modal:has(.mod-smarturl[data-region=dialog-content]) .mform .form-autocomplete-suggestions {
+    z-index: 1060;
+    min-width: 14rem;
+    max-height: 17rem;
+    margin-top: 2px;
+    padding: 0.25rem;
+    border: 1px solid var(--dd-hairline);
+    border-radius: var(--dd-radius);
+    background-color: var(--dd-surface);
+    box-shadow: var(--dd-shadow-md);
+    list-style: none;
+}
+
+#page-mod-smarturl-mod .mform .form-autocomplete-suggestions > li,
+#page-admin-setting-modsettingsmarturl #adminsettings .form-autocomplete-suggestions > li,
+[id^=page-admin-setting-modsmarturl_] #adminsettings .form-autocomplete-suggestions > li,
+#page-mod-smarturl-admin .modal .form-autocomplete-suggestions > li,
+#page-mod-smarturl-plugins .modal .form-autocomplete-suggestions > li,
+.modal:has(.mod-smarturl[data-region=dialog-content]) .mform .form-autocomplete-suggestions > li {
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.5rem;
+    color: var(--dd-ink);
+    cursor: pointer;
+}
+
+#page-mod-smarturl-mod .mform .form-autocomplete-suggestions > li + li,
+#page-admin-setting-modsettingsmarturl #adminsettings .form-autocomplete-suggestions > li + li,
+[id^=page-admin-setting-modsmarturl_] #adminsettings .form-autocomplete-suggestions > li + li,
+#page-mod-smarturl-admin .modal .form-autocomplete-suggestions > li + li,
+#page-mod-smarturl-plugins .modal .form-autocomplete-suggestions > li + li,
+.modal:has(.mod-smarturl[data-region=dialog-content]) .mform .form-autocomplete-suggestions > li + li {
+    margin-top: 2px;
+}
+
+#page-mod-smarturl-mod .mform .form-autocomplete-suggestions > li:hover,
+#page-mod-smarturl-mod .mform .form-autocomplete-suggestions > li[aria-selected=true],
+#page-admin-setting-modsettingsmarturl #adminsettings .form-autocomplete-suggestions > li:hover,
+#page-admin-setting-modsettingsmarturl #adminsettings .form-autocomplete-suggestions > li[aria-selected=true],
+[id^=page-admin-setting-modsmarturl_] #adminsettings .form-autocomplete-suggestions > li:hover,
+[id^=page-admin-setting-modsmarturl_] #adminsettings .form-autocomplete-suggestions > li[aria-selected=true],
+#page-mod-smarturl-admin .modal .form-autocomplete-suggestions > li:hover,
+#page-mod-smarturl-admin .modal .form-autocomplete-suggestions > li[aria-selected=true],
+#page-mod-smarturl-plugins .modal .form-autocomplete-suggestions > li:hover,
+#page-mod-smarturl-plugins .modal .form-autocomplete-suggestions > li[aria-selected=true],
+.modal:has(.mod-smarturl[data-region=dialog-content]) .mform .form-autocomplete-suggestions > li:hover,
+.modal:has(.mod-smarturl[data-region=dialog-content]) .mform .form-autocomplete-suggestions > li[aria-selected=true] {
+    outline: 0;
+    box-shadow: none;
+    background-color: var(--dd-surface-2);
+    color: var(--dd-ink);
+    font-weight: inherit;
+}
+
+#page-mod-smarturl-mod .mform .form-autocomplete-suggestions > li:empty,
+#page-admin-setting-modsettingsmarturl #adminsettings .form-autocomplete-suggestions > li:empty,
+[id^=page-admin-setting-modsmarturl_] #adminsettings .form-autocomplete-suggestions > li:empty,
+#page-mod-smarturl-admin .modal .form-autocomplete-suggestions > li:empty,
+#page-mod-smarturl-plugins .modal .form-autocomplete-suggestions > li:empty,
+.modal:has(.mod-smarturl[data-region=dialog-content]) .mform .form-autocomplete-suggestions > li:empty {
     display: none;
 }
 
-form:has([data-smarturl-schema-form]) .felement :is(.form-control, .form-select, .custom-select, textarea) {
-    width: 100%;
-}
-
-form:has([data-smarturl-schema-form]) .felement input[type=number],
-form:has([data-smarturl-schema-form]) .felement input[name=sortorder] {
-    max-width: 8rem;
-}
-
-form:has([data-smarturl-schema-form]) input[type=checkbox] {
-    accent-color: var(--bs-primary, var(--primary));
+#page-mod-smarturl-mod .mform .filepicker-filelist,
+#page-mod-smarturl-mod .mform .fp-content-center,
+#page-mod-smarturl-mod .mform .dndupload-target,
+#page-admin-setting-modsettingsmarturl #adminsettings .filepicker-filelist,
+#page-admin-setting-modsettingsmarturl #adminsettings .fp-content-center,
+#page-admin-setting-modsettingsmarturl #adminsettings .dndupload-target,
+[id^=page-admin-setting-modsmarturl_] #adminsettings .filepicker-filelist,
+[id^=page-admin-setting-modsmarturl_] #adminsettings .fp-content-center,
+[id^=page-admin-setting-modsmarturl_] #adminsettings .dndupload-target,
+#page-mod-smarturl-admin .modal .filepicker-filelist,
+#page-mod-smarturl-admin .modal .fp-content-center,
+#page-mod-smarturl-admin .modal .dndupload-target,
+#page-mod-smarturl-plugins .modal .filepicker-filelist,
+#page-mod-smarturl-plugins .modal .fp-content-center,
+#page-mod-smarturl-plugins .modal .dndupload-target,
+.modal:has(.mod-smarturl[data-region=dialog-content]) .mform .filepicker-filelist,
+.modal:has(.mod-smarturl[data-region=dialog-content]) .mform .fp-content-center,
+.modal:has(.mod-smarturl[data-region=dialog-content]) .mform .dndupload-target {
+    border-color: var(--dd-line);
+    border-radius: var(--dd-radius);
 }
 
 .mod-smarturl[data-region=course-resource] {
@@ -1512,86 +1996,58 @@ form:has([data-smarturl-schema-form]) input[type=checkbox] {
     overflow-wrap: anywhere;
 }
 
-.smu-hide-course-icon .activityiconcontainer,
-.smu-hide-course-icon .activityicon,
-.smu-hide-course-title .activityname {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
+.mod-smarturl[data-region=course-resource] [data-region=course-title] {
+    min-width: 0;
 }
 
-.course-content .activity-afterlink:has([data-region=course-resource]) {
-    margin-top: 0;
-    padding-top: 0;
-    border-top: 0;
+.mod-smarturl[data-region=course-resource] [data-region=course-title] > a {
+    min-width: 0;
+    color: var(--dd-ink);
+    overflow-wrap: anywhere;
 }
 
-.course-content .activity-afterlink:has([data-region=title-tools]):not(:has([data-region=course-resource])) {
-    display: none;
+.mod-smarturl[data-region=course-resource] [data-region=course-title] > a:hover {
+    color: var(--dd-primary-ink);
 }
 
-.course-content .activity-description .no-overflow:has(+ [data-region=metadata-chips]) > :last-child {
-    margin-bottom: 0;
-}
-
-.activitytitle > [data-action=show-details][data-placed=title] {
-    position: relative;
-    z-index: 2;
+.mod-smarturl[data-region=course-resource] [data-region=course-title] [data-region=resource-tools] {
     flex: none;
-    width: 1.75rem;
-    height: 1.75rem;
-    padding: 0;
-    border-radius: 50%;
-    color: var(--bs-primary, var(--primary));
 }
 
-.activitytitle > [data-action=show-details][data-placed=title] .icon {
-    margin: 0;
-}
-
-#adminsettings.mod-smarturl[data-region=dd-settings] {
+#page-admin-setting-modsettingsmarturl #adminsettings,
+[id^=page-admin-setting-modsmarturl_] #adminsettings {
     max-width: 64rem;
 }
 
-#adminsettings.mod-smarturl[data-region=dd-settings] > .settingsform > h2 {
+#page-admin-setting-modsettingsmarturl #adminsettings > .settingsform > h2,
+[id^=page-admin-setting-modsmarturl_] #adminsettings > .settingsform > h2 {
     margin-bottom: 1rem;
     font-size: 1.5rem;
     font-weight: 700;
     letter-spacing: -0.011em;
 }
 
-#adminsettings.mod-smarturl[data-region=dd-settings] > .settingsform > fieldset {
-    display: grid;
-    gap: 1rem;
-    min-width: 0;
-    margin: 0;
-    padding: 0;
-    border: 0;
-}
-
-#adminsettings.mod-smarturl[data-region=dd-settings] [data-region=dd-settings-section] {
-    border: 1px solid var(--dd-hairline);
-    border-radius: var(--dd-radius-lg);
-    background-color: var(--dd-surface);
-    box-shadow: var(--dd-shadow-sm);
-}
-
-#adminsettings.mod-smarturl[data-region=dd-settings] [data-region=dd-settings-section] > .card-body {
-    padding: 1.25rem 1.5rem 0.5rem;
-}
-
-#adminsettings.mod-smarturl[data-region=dd-settings] [data-region=dd-settings-head] h3 {
-    margin: 0;
+#page-admin-setting-modsettingsmarturl #adminsettings h3.main,
+[id^=page-admin-setting-modsmarturl_] #adminsettings h3.main {
+    margin: 1.75rem 0 0.25rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--dd-hairline);
     color: var(--dd-ink);
     font-size: 1.0625rem;
     font-weight: 700;
     line-height: 1.35;
 }
 
-#adminsettings.mod-smarturl[data-region=dd-settings] [data-region=dd-settings-description] {
-    margin: 0.25rem 0 0.5rem;
+#page-admin-setting-modsettingsmarturl #adminsettings fieldset > h3.main:first-of-type,
+[id^=page-admin-setting-modsmarturl_] #adminsettings fieldset > h3.main:first-of-type {
+    margin-top: 0.5rem;
+    padding-top: 0;
+    border-top: 0;
+}
+
+#page-admin-setting-modsettingsmarturl #adminsettings .formsettingheading,
+[id^=page-admin-setting-modsmarturl_] #adminsettings .formsettingheading {
+    margin: 0 0 0.5rem;
     padding: 0;
     border: 0;
     background: none;
@@ -1600,35 +2056,27 @@ form:has([data-smarturl-schema-form]) input[type=checkbox] {
     line-height: 1.5;
 }
 
-#adminsettings.mod-smarturl[data-region=dd-settings] [data-region=dd-settings-description] p:last-child {
+#page-admin-setting-modsettingsmarturl #adminsettings .formsettingheading p:last-child,
+[id^=page-admin-setting-modsmarturl_] #adminsettings .formsettingheading p:last-child {
     margin-bottom: 0;
 }
 
-#adminsettings.mod-smarturl[data-region=dd-settings] [data-region=dd-settings-rows] > .form-item {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(14rem, 22rem);
-    gap: 0.5rem 2rem;
-    align-items: start;
-    margin: 0;
-    padding: 0.875rem 0;
+#page-admin-setting-modsettingsmarturl #adminsettings .form-item,
+[id^=page-admin-setting-modsmarturl_] #adminsettings .form-item {
+    margin-inline: 0;
+    padding-block: 0.875rem;
     border-top: 1px solid var(--dd-hairline);
 }
 
-#adminsettings.mod-smarturl[data-region=dd-settings] [data-region=dd-settings-rows] > .form-item:first-child {
+#page-admin-setting-modsettingsmarturl #adminsettings :is(h3.main, .formsettingheading) + .form-item,
+[id^=page-admin-setting-modsmarturl_] #adminsettings :is(h3.main, .formsettingheading) + .form-item {
     border-top: 0;
 }
 
-#adminsettings.mod-smarturl[data-region=dd-settings] [data-region=dd-settings-rows] > .form-item > .form-label,
-#adminsettings.mod-smarturl[data-region=dd-settings] [data-region=dd-settings-rows] > .form-item > .form-setting {
-    width: auto;
-    max-width: none;
-    margin: 0;
-    padding: 0;
-    text-align: start;
-}
-
-#adminsettings.mod-smarturl[data-region=dd-settings] .form-item > .form-label > label,
-#adminsettings.mod-smarturl[data-region=dd-settings] .form-item > .form-label > p {
+#page-admin-setting-modsettingsmarturl #adminsettings .form-item > .form-label > label,
+#page-admin-setting-modsettingsmarturl #adminsettings .form-item > .form-label > p,
+[id^=page-admin-setting-modsmarturl_] #adminsettings .form-item > .form-label > label,
+[id^=page-admin-setting-modsmarturl_] #adminsettings .form-item > .form-label > p {
     margin: 0;
     color: var(--dd-ink);
     font-size: 0.9375rem;
@@ -1636,85 +2084,51 @@ form:has([data-smarturl-schema-form]) input[type=checkbox] {
     line-height: 1.4;
 }
 
-#adminsettings.mod-smarturl[data-region=dd-settings] .form-item > .form-label > .form-shortname {
+#page-admin-setting-modsettingsmarturl #adminsettings .form-item > .form-label > .form-shortname,
+[id^=page-admin-setting-modsmarturl_] #adminsettings .form-item > .form-label > .form-shortname {
     margin-top: 0.125rem;
     color: var(--dd-muted);
     font-size: 0.75rem;
 }
 
-#adminsettings.mod-smarturl[data-region=dd-settings] .form-item > .form-label > :is(.form-text, .form-description) {
-    margin-top: 0.25rem;
+#page-admin-setting-modsettingsmarturl #adminsettings .form-item > .form-setting > .form-description,
+[id^=page-admin-setting-modsmarturl_] #adminsettings .form-item > .form-setting > .form-description {
+    margin-top: 0.375rem;
     color: var(--dd-muted);
     font-size: 0.8125rem;
-    font-weight: 400;
     line-height: 1.45;
 }
 
-#adminsettings.mod-smarturl[data-region=dd-settings] .form-item > .form-setting > :is(.form-text, .form-description):empty {
-    display: none;
+#page-admin-setting-modsettingsmarturl #adminsettings .form-item > .form-setting > .form-description p:last-child,
+[id^=page-admin-setting-modsmarturl_] #adminsettings .form-item > .form-setting > .form-description p:last-child {
+    margin-bottom: 0;
 }
 
-#adminsettings.mod-smarturl[data-region=dd-settings] .form-defaultinfo {
+#page-admin-setting-modsettingsmarturl #adminsettings .form-defaultinfo,
+[id^=page-admin-setting-modsmarturl_] #adminsettings .form-defaultinfo {
     margin-top: 0.375rem;
     color: var(--dd-muted);
     font-size: 0.75rem;
 }
 
-#adminsettings.mod-smarturl[data-region=dd-settings] .form-control,
-#adminsettings.mod-smarturl[data-region=dd-settings] .form-select,
-#adminsettings.mod-smarturl[data-region=dd-settings] .custom-select,
-#adminsettings.mod-smarturl[data-region=dd-settings] select.form-control,
-#adminsettings.mod-smarturl[data-region=dd-settings] input[type=text],
-#adminsettings.mod-smarturl[data-region=dd-settings] input[type=password],
-#adminsettings.mod-smarturl[data-region=dd-settings] input[type=number],
-#adminsettings.mod-smarturl[data-region=dd-settings] textarea {
-    width: 100%;
-    max-width: 100%;
-    min-height: var(--dd-h);
-    padding: 0.4375rem 0.75rem;
-    border: 1px solid var(--dd-line);
-    border-radius: var(--dd-radius-sm);
-    background-color: var(--dd-surface);
-    box-shadow: none;
-    color: var(--dd-ink);
-    font-size: 0.9375rem;
-    line-height: 1.5;
-    transition: border-color var(--dd-ease), box-shadow var(--dd-ease);
+#page-admin-setting-modsettingsmarturl #adminsettings .form-setting :is(.form-control, .form-select, .custom-select, select, textarea, input[type=text], input[type=password], input[type=number]),
+[id^=page-admin-setting-modsmarturl_] #adminsettings .form-setting :is(.form-control, .form-select, .custom-select, select, textarea, input[type=text], input[type=password], input[type=number]) {
+    max-width: 28rem;
 }
 
-#adminsettings.mod-smarturl[data-region=dd-settings] .form-select,
-#adminsettings.mod-smarturl[data-region=dd-settings] .custom-select,
-#adminsettings.mod-smarturl[data-region=dd-settings] select.form-control {
-    padding-right: 2.5rem;
-}
-
-#adminsettings.mod-smarturl[data-region=dd-settings] textarea {
+#page-admin-setting-modsettingsmarturl #adminsettings .form-setting textarea,
+[id^=page-admin-setting-modsmarturl_] #adminsettings .form-setting textarea {
     min-height: 6rem;
     resize: vertical;
 }
 
-#adminsettings.mod-smarturl[data-region=dd-settings] :is(.form-control, .form-select, .custom-select, input, textarea):hover:not(:disabled) {
-    border-color: var(--dd-line-hover);
-}
-
-#adminsettings.mod-smarturl[data-region=dd-settings] :is(.form-control, .form-select, .custom-select, input, textarea):focus {
-    border-color: var(--dd-primary);
-    outline: 0;
-    box-shadow: 0 0 0 3px var(--dd-ring);
-}
-
-#adminsettings.mod-smarturl[data-region=dd-settings] [data-region=dd-switch] {
-    display: flex;
-    align-items: center;
-    min-height: var(--dd-h);
-}
-
-#adminsettings.mod-smarturl[data-region=dd-settings] [data-region=dd-switch] input[type=checkbox] {
+#page-admin-setting-modsettingsmarturl #adminsettings .form-checkbox > input[type=checkbox],
+[id^=page-admin-setting-modsmarturl_] #adminsettings .form-checkbox > input[type=checkbox] {
     position: relative;
     flex: none;
     width: 2.5rem;
     height: 1.375rem;
-    margin: 0;
+    margin: 0.4375rem 0;
     border: 1.5px solid var(--dd-line);
     border-radius: 2rem;
     background-color: var(--dd-surface);
@@ -1727,54 +2141,28 @@ form:has([data-smarturl-schema-form]) input[type=checkbox] {
     transition: background-position var(--dd-ease), background-color var(--dd-ease), border-color var(--dd-ease);
 }
 
-#adminsettings.mod-smarturl[data-region=dd-settings] [data-region=dd-switch] input[type=checkbox]:checked {
+#page-admin-setting-modsettingsmarturl #adminsettings .form-checkbox > input[type=checkbox]:checked,
+[id^=page-admin-setting-modsmarturl_] #adminsettings .form-checkbox > input[type=checkbox]:checked {
     border-color: var(--dd-primary);
     background-color: var(--dd-primary);
     background-image: radial-gradient(circle closest-side, #fff 0 62%, transparent 66%);
     background-position: right center;
 }
 
-#adminsettings.mod-smarturl[data-region=dd-settings] [data-region=dd-switch] input[type=checkbox]:focus-visible {
+#page-admin-setting-modsettingsmarturl #adminsettings .form-checkbox > input[type=checkbox]:focus,
+[id^=page-admin-setting-modsmarturl_] #adminsettings .form-checkbox > input[type=checkbox]:focus {
     outline: 0;
+}
+
+#page-admin-setting-modsettingsmarturl #adminsettings .form-checkbox > input[type=checkbox]:focus-visible,
+[id^=page-admin-setting-modsmarturl_] #adminsettings .form-checkbox > input[type=checkbox]:focus-visible {
     box-shadow: 0 0 0 3px var(--dd-ring);
 }
 
-#adminsettings.mod-smarturl[data-region=dd-settings] [data-region=dd-savebar]:not([hidden]) {
-    position: sticky;
-    bottom: 1.5rem;
-    z-index: 3;
-    display: flex;
-    flex-flow: row wrap;
-    align-items: center;
-    gap: 0.5rem 1rem;
-    margin-top: 1rem;
-    padding: 0.5rem 0.5rem 0.5rem 1.25rem;
-    border: 1px solid var(--dd-hairline);
-    border-radius: var(--dd-radius-lg);
-    background-color: var(--dd-surface);
-    box-shadow: var(--dd-shadow-md);
-}
-
-#adminsettings.mod-smarturl[data-region=dd-settings] [data-region=dd-savebar] > [role=status] {
-    margin-right: auto;
-    color: var(--dd-ink);
-    font-weight: 600;
-}
-
-@media (max-width: 767.98px) {
-
-    #adminsettings.mod-smarturl[data-region=dd-settings] [data-region=dd-settings-rows] > .form-item {
-        grid-template-columns: minmax(0, 1fr);
-    }
-
-    #adminsettings.mod-smarturl[data-region=dd-settings] [data-region=dd-settings-section] > .card-body {
-        padding-inline: 1rem;
-    }
-
-    #adminsettings.mod-smarturl[data-region=dd-settings] [data-region=dd-savebar]:not([hidden]) {
-        bottom: 0.75rem;
-        justify-content: center;
-    }
+#page-admin-setting-modsettingsmarturl #adminsettings .form-checkbox > input[type=checkbox]:disabled,
+[id^=page-admin-setting-modsmarturl_] #adminsettings .form-checkbox > input[type=checkbox]:disabled {
+    cursor: default;
+    opacity: 0.5;
 }
 
 /* stylelint-disable declaration-no-important */

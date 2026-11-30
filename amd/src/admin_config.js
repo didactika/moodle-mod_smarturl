@@ -6,7 +6,6 @@
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 import ModalForm from 'core_form/modalform';
-import ModalEvents from 'core/modal_events';
 import Templates from 'core/templates';
 import {installSelectMenus} from './select_menus';
 
@@ -86,10 +85,6 @@ export const init = id => {
             saveButtonText: remove ? t.delete : t.savechanges,
             saveButtonClasses: remove ? 'btn-danger' : undefined,
             returnFocus: opener,
-        });
-        form.addEventListener(form.events.LOADED, () => {
-            const clear = installSelectMenus(form.modal.getRoot()[0]);
-            form.modal.getRoot().on(ModalEvents.hidden, clear);
         });
         form.addEventListener(form.events.FORM_SUBMITTED, event => {
             rows = event.detail;

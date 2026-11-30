@@ -91,51 +91,22 @@
     }
 }
 
-// Moodle adds these classes to the course module itself, outside the Smart URL content.
-.smu-hide-course-icon .activityiconcontainer,
-.smu-hide-course-icon .activityicon,
-.smu-hide-course-title .activityname {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-}
+// The head a resource draws for itself when it hides the name or the icon of its activity: the icon, the name as the link of the
+// resource and the button of its information beside it.
+.mod-smarturl[data-region="course-resource"] [data-region="course-title"] {
+    min-width: 0;
 
-// Moodle draws a line, a margin and a padding above what a plugin adds after the link of an activity. What Smart URL adds is
-// part of the activity, not a note under it, so it takes none of them; and when there is nothing to show but the information
-// button, which the page places beside the name, the empty block takes no room.
-.course-content .activity-afterlink:has([data-region="course-resource"]) {
-    margin-top: 0;
-    padding-top: 0;
-    border-top: 0;
-}
-
-.course-content .activity-afterlink:has([data-region="title-tools"]) {
-    &:not(:has([data-region="course-resource"])) {
-        display: none;
+    & > a {
+        min-width: 0;
+        color: var(--dd-ink);
+        overflow-wrap: anywhere;
     }
-}
 
-// The chips of the metadata of a resource sit under its description, so the description gives up the margin of its last paragraph.
-.course-content .activity-description .no-overflow:has(+ [data-region="metadata-chips"]) > :last-child {
-    margin-bottom: 0;
-}
+    & > a:hover {
+        color: var(--dd-primary-ink);
+    }
 
-// The information button of a resource, beside the name of its activity. The name is a stretched link over the whole title, so the
-// button rises over it and pressing it opens the information, not the resource. It sits outside the root of the plugin, in the
-// markup of Moodle, so it carries its own look.
-.activitytitle > [data-action="show-details"][data-placed="title"] {
-    position: relative;
-    z-index: 2;
-    flex: none;
-    width: 1.75rem;
-    height: 1.75rem;
-    padding: 0;
-    border-radius: 50%;
-    color: var(--bs-primary, var(--primary));
-
-    & .icon {
-        margin: 0;
+    & [data-region="resource-tools"] {
+        flex: none;
     }
 }
