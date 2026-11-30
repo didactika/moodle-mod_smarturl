@@ -97,24 +97,19 @@ class renderer extends plugin_renderer_base {
     }
 
     /**
-     * Renders information and completion tools at the resource.
+     * Renders the button and dialog content for resource information.
      *
      * @param array $fields Visible resource metadata.
-     * @param bool $course Whether this is a course item.
-     * @param string $completion Moodle completion controls.
      * @param string $description Formatted course resource description.
      * @return string
      */
-    public function resource_tools(array $fields, bool $course = false, string $completion = '', string $description = ''): string {
-        if (!$fields && !$course && $completion === '' && $description === '') {
+    public function resource_tools(array $fields, string $description = ''): string {
+        if (!$fields && trim($description) === '') {
             return '';
         }
         $data = [
             'detailhtml' => $this->resource_details($fields, $description),
             'details' => get_string('resourceinformation', 'smarturl'),
-            'hasfields' => !empty($fields) || trim($description) !== '',
-            'completion' => $completion,
-            'course' => $course,
         ];
         return $this->render_from_template('mod_smarturl/resource_tools', $data);
     }

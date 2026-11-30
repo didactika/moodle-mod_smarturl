@@ -462,47 +462,51 @@ function smarturl_cm_info_view(cm_info $cm): void {
         $source = ($profile['protected'] || $profile['deferred']) ? 'UPLOAD' : $profile['poster'];
         $poster = viewer_data::poster($instance, $cm->context, $source, $target['poster']);
         if ($profile['course'] !== 'LINK') {
-            $picture = $poster ? html_writer::empty_tag('img', [
-                'src' => $poster, 'class' => 'smu-course-cover', 'alt' => '', 'loading' => 'lazy',
-            ]) : '';
-            $media = !empty($target['playable']) || in_array($target['kind'], ['media', 'video', 'audio'], true);
-            if ($picture && (!$media || $profile['play'])) {
-                $glyph = $media ? 'fa-play' : 'fa-arrow-up-right-from-square';
-                $play = html_writer::tag('i', '', ['class' => 'fa ' . $glyph, 'aria-hidden' => 'true']);
-                $picture = html_writer::div(
-                    $picture . html_writer::span($play, 'btn btn-primary smu-launch-circle smu-play-overlay'),
-                    'smu-cover-stage',
-                );
-            }
             $cover = '';
-            if ($picture) {
+            if ($poster) {
+                $media = !empty($target['playable']) || in_array($target['kind'], ['media', 'video', 'audio'], true);
+                $picture = html_writer::empty_tag('img', [
+                    'src' => $poster,
+                    'class' => 'img-fluid w-100 d-block',
+                    'data-region' => 'cover-image',
+                    'alt' => '',
+                    'loading' => 'lazy',
+                ]);
+                if (!$media || $profile['play']) {
+                    $icon = $renderer->render_from_template('mod_smarturl/launch_icon', ['playable' => $media]);
+                    $picture .= html_writer::span($icon, 'btn btn-primary btn-icon btn-lg rounded-circle', [
+                        'data-region' => 'launch',
+                    ]);
+                }
                 $cover = html_writer::link($action, $picture, $attributes + [
-                    'class' => 'smu-course-cover-link',
+                    'class' => 'd-block rounded',
+                    'data-action' => 'launch',
                     'aria-label' => $name . ' · ' . $actionlabel,
                 ]);
             }
             $actions = '';
-            if (!$picture) {
+            if (!$cover) {
                 $actions = html_writer::link($action, $actionlabel, $attributes + ['class' => 'btn btn-primary btn-sm']);
             }
             $parts[] = $renderer->course_card([
                 'cover' => $cover,
-                'hasbody' => $actions !== '',
-                'tools' => $renderer->resource_tools($fields, true, '', $courseintro),
+                'tools' => $renderer->resource_tools($fields, $courseintro),
                 'actions' => $actions,
             ]);
         }
         if ($launch === 'INLINE' && $target['kind'] !== 'link') {
             $embed = viewer_data::player_markup($target, $name, (int)$cm->id, $profile['deferred']);
-            $preview = new \mod_smarturl\output\course_preview((int)$cm->id, $embed);
-            $parts[] = $PAGE->get_renderer('mod_smarturl')->render($preview);
+            $preview = new \mod_smarturl\output\course_preview((int)$cm->id, $embed, viewer_data::aspect_ratio($instance));
+            $parts[] = $renderer->render($preview);
         }
     }
     if ($profile['course'] === 'LINK' && ($fields || trim($courseintro) !== '')) {
-        $parts[] = html_writer::div($renderer->resource_tools($fields, false, '', $courseintro), 'smu-course-inline-tools');
+        $parts[] = $renderer->resource_tools($fields, $courseintro);
     }
     if ($parts) {
-        $cm->set_after_link(html_writer::div(implode('', $parts), 'smu-course-presentation'));
+        $cm->set_after_link(html_writer::div(html_writer::div(implode('', $parts), 'd-grid gap-2'), 'mod-smarturl my-2', [
+            'data-region' => 'course-resource',
+        ]));
     }
 }
 

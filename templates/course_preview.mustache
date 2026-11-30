@@ -7,13 +7,14 @@
     {
       "label": "Show resource",
       "player": "<p>Resource preview</p>",
-      "cmid": 3
+      "cmid": 3,
+      "ratio": "16 / 9"
     }
 }}
-<details class="smu-course-inline" id="smu-course-preview-{{uniqid}}">
-    <summary class="btn btn-outline-secondary">{{label}}</summary>
+<details data-region="course-preview" id="smu-course-preview-{{uniqid}}">
+    <summary class="btn btn-outline-secondary btn-sm">{{label}}</summary>
     <template>{{{player}}}</template>
-    <div class="smu-course-iframe-wrap" data-region="player"></div>
+    <div class="mt-2 overflow-hidden rounded" data-region="player" style="--smu-ratio: {{ratio}}"></div>
 </details>
 {{#js}}
 require(['mod_smarturl/course_preview'], function(Preview) {

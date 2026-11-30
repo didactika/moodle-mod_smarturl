@@ -2,10 +2,9 @@
     This file is part of Moodle - https://moodle.org/
     @template mod_smarturl/resource_tools
     Example context (json):
-    {"hasfields":true,"details":"Resource details","detailhtml":"<p>Web</p>"}
+    {"details":"Resource details","detailhtml":"<p>Web</p>"}
 }}
 <div id="smu-tools-{{uniqid}}" data-region="resource-tools">
-    {{#hasfields}}
     <button class="btn btn-link btn-icon" type="button"
         data-action="show-details" title="{{details}}" aria-label="{{details}}">
         {{#pix}}i/info, core{{/pix}}
@@ -13,7 +12,6 @@
     <template data-title="{{details}}">
         <div class="mod-smarturl" data-region="dialog-content">{{{detailhtml}}}</div>
     </template>
-    {{/hasfields}}
 </div>
 {{#js}}
 require(['mod_smarturl/resource_tools'], function(Tools) {
