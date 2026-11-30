@@ -56,3 +56,7 @@ Choose the extension distribution for the installed Moodle line. Install each on
 ### Loading on request
 
 **Load on click** delays resolving the resource in the browser until the learner opens it. Moodle checks access and then hands the request to the source. The destination is visible to the browser after activation.
+
+## License
+
+GNU GPL v3 or later. See [LICENSE](LICENSE).
