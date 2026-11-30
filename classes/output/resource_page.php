@@ -17,7 +17,6 @@
 namespace mod_smarturl\output;
 
 use core\output\react_component_renderable;
-use mod_smarturl\local\policy\policy_manager;
 use mod_smarturl\local\viewer_data;
 
 /**
@@ -71,8 +70,6 @@ class resource_page implements react_component_renderable, \renderable {
     #[\Override]
     public function get_react_component_props(\renderer_base $renderer): \stdClass {
         $view = viewer_data::prepare($this->smarturl, $this->course, $this->user, $this->context);
-        $canedit = has_capability('moodle/course:manageactivities', $this->context);
-        $policy = $canedit ? policy_manager::get_by_cmid((int)$this->cm->id) : null;
 
         return (object)[
             'cmid' => (int)$this->cm->id,
@@ -94,10 +91,6 @@ class resource_page implements react_component_renderable, \renderable {
             'aspectRatio' => (string)($this->smarturl->aspect_ratio ?: '16:9'),
             'thumbnailUrl' => $view['poster'],
             'durationSeconds' => $this->smarturl->duration_seconds !== null ? (int)$this->smarturl->duration_seconds : null,
-            'policy' => [
-                'managedBy' => $policy->managed_by ?? null,
-                'lockedFields' => policy_manager::locked_fields($policy),
-            ],
             'strings' => [
                 'playresource' => get_string('playresource', 'smarturl'),
                 'openresource' => get_string('openexternal', 'smarturl'),
@@ -120,8 +113,6 @@ class resource_page implements react_component_renderable, \renderable {
                 'emptymetadata_hint' => get_string('emptymetadata_hint', 'smarturl'),
                 'showmore' => get_string('showmore', 'smarturl'),
                 'showless' => get_string('showless', 'smarturl'),
-                'managedbadge' => get_string('managedbadge', 'smarturl'),
-                'lockedbadge' => get_string('lockedbadge', 'smarturl'),
             ],
         ];
     }

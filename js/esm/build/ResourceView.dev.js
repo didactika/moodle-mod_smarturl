@@ -36,32 +36,12 @@ const ResourceView = /* @__PURE__ */ __name((props) => {
         columnNumber: 13
       }
     ),
-    (hasDuration || props.policy.managedBy || props.policy.lockedFields.length > 0 || isEmbedStage) && /* @__PURE__ */ jsxDEV("div", { className: "smu-resource-bar", children: [
-      /* @__PURE__ */ jsxDEV("div", { className: "dd-tags", children: [
-        hasDuration && /* @__PURE__ */ jsxDEV("span", { className: "dd-tag", children: formatDuration(props.durationSeconds) }, void 0, false, {
-          fileName: "public/mod/smarturl/js/esm/src/ResourceView.tsx",
-          lineNumber: 34,
-          columnNumber: 25
-        }),
-        props.policy.managedBy && /* @__PURE__ */ jsxDEV("span", { className: "dd-tag dd-tag-primary", children: [
-          props.strings.managedbadge ?? "Managed externally",
-          ": ",
-          props.policy.managedBy
-        ] }, void 0, true, {
-          fileName: "public/mod/smarturl/js/esm/src/ResourceView.tsx",
-          lineNumber: 37,
-          columnNumber: 25
-        }),
-        props.policy.lockedFields.length > 0 && /* @__PURE__ */ jsxDEV("span", { className: "dd-tag", children: [
-          props.strings.lockedbadge ?? "Protected",
-          ": ",
-          props.policy.lockedFields.join(", ")
-        ] }, void 0, true, {
-          fileName: "public/mod/smarturl/js/esm/src/ResourceView.tsx",
-          lineNumber: 42,
-          columnNumber: 25
-        })
-      ] }, void 0, true, {
+    (hasDuration || isEmbedStage) && /* @__PURE__ */ jsxDEV("div", { className: "smu-resource-bar", children: [
+      /* @__PURE__ */ jsxDEV("div", { className: "dd-tags", children: hasDuration && /* @__PURE__ */ jsxDEV("span", { className: "dd-tag", children: formatDuration(props.durationSeconds) }, void 0, false, {
+        fileName: "public/mod/smarturl/js/esm/src/ResourceView.tsx",
+        lineNumber: 34,
+        columnNumber: 25
+      }) }, void 0, false, {
         fileName: "public/mod/smarturl/js/esm/src/ResourceView.tsx",
         lineNumber: 32,
         columnNumber: 17
@@ -79,29 +59,29 @@ const ResourceView = /* @__PURE__ */ __name((props) => {
         false,
         {
           fileName: "public/mod/smarturl/js/esm/src/ResourceView.tsx",
-          lineNumber: 48,
+          lineNumber: 38,
           columnNumber: 21
         }
       )
     ] }, void 0, true, {
       fileName: "public/mod/smarturl/js/esm/src/ResourceView.tsx",
       lineNumber: 31,
-      columnNumber: 113
+      columnNumber: 47
     }),
     props.intro && /* @__PURE__ */ jsxDEV("section", { className: "smu-description", children: [
       /* @__PURE__ */ jsxDEV("h2", { className: "h5", children: props.strings.description }, void 0, false, {
         fileName: "public/mod/smarturl/js/esm/src/ResourceView.tsx",
-        lineNumber: 61,
+        lineNumber: 51,
         columnNumber: 21
       }),
       /* @__PURE__ */ jsxDEV("div", { className: "description", dangerouslySetInnerHTML: { __html: props.intro } }, void 0, false, {
         fileName: "public/mod/smarturl/js/esm/src/ResourceView.tsx",
-        lineNumber: 62,
+        lineNumber: 52,
         columnNumber: 21
       })
     ] }, void 0, true, {
       fileName: "public/mod/smarturl/js/esm/src/ResourceView.tsx",
-      lineNumber: 60,
+      lineNumber: 50,
       columnNumber: 17
     })
   ] }, void 0, true, {

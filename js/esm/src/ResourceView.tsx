@@ -28,20 +28,10 @@ const ResourceView = (props: ResourceViewProps) => {
                 onCloseModal={() => setModalOpen(false)}
             />
 
-            {(hasDuration || props.policy.managedBy || props.policy.lockedFields.length > 0 || isEmbedStage) && <div className="smu-resource-bar">
+            {(hasDuration || isEmbedStage) && <div className="smu-resource-bar">
                 <div className="dd-tags">
                     {hasDuration && (
                         <span className="dd-tag">{formatDuration(props.durationSeconds)}</span>
-                    )}
-                    {props.policy.managedBy && (
-                        <span className="dd-tag dd-tag-primary">
-                            {props.strings.managedbadge ?? 'Managed externally'}: {props.policy.managedBy}
-                        </span>
-                    )}
-                    {props.policy.lockedFields.length > 0 && (
-                        <span className="dd-tag">
-                            {props.strings.lockedbadge ?? 'Protected'}: {props.policy.lockedFields.join(', ')}
-                        </span>
                     )}
                 </div>
                 {isEmbedStage && (

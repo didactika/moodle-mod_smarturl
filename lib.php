@@ -464,7 +464,7 @@ function smarturl_cm_info_view(cm_info $cm): void {
     }
     $profile = presentation::for_instance($instance);
     $name = activity_content::title($instance);
-    $fields = $profile['course'] === 'IMAGE' ? [] : presentation::select_fields(
+    $fields = presentation::select_fields(
         $metadata[$cm->course][$cm->instance] ?? [],
         $profile['coursefields'],
         true

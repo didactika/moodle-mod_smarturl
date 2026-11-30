@@ -26,11 +26,6 @@ export interface MetadataEntry {
     value: string;
 }
 
-export interface PolicySummary {
-    managedBy: string | null;
-    lockedFields: string[];
-}
-
 export interface ResourceViewProps {
     cmid: number;
     courseid: number;
@@ -47,6 +42,5 @@ export interface ResourceViewProps {
     aspectRatio: string;
     thumbnailUrl: string | null;
     durationSeconds: number | null;
-    policy: PolicySummary;
     strings: Record<string, string>;
 }
