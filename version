@@ -1,5 +1,0 @@
-28:$plugin->component = 'mod_smarturl';
-30:$plugin->requires = 2024100700;
-31:$plugin->maturity = MATURITY_STABLE;
-32:$plugin->release = '1.0.0-m405';
-33:$plugin->supported = [405, 405];

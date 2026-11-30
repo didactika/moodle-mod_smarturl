@@ -40,7 +40,7 @@
         }
 
         // The browser draws a cross of its own in a search field, which is not a button and does not follow the theme; the
-        // plugin puts a round icon button in its place.
+        // plugin puts a small icon button in its place.
         & input[type="search"]::-webkit-search-cancel-button {
             display: none;
             appearance: none;
@@ -61,7 +61,7 @@
             min-width: 0;
             height: 1.5rem;
             padding: 0;
-            border-radius: 50%;
+            border-radius: var(--dd-radius-icon-sm);
             background-color: transparent;
             color: var(--dd-muted);
             font-size: 0.75rem;
@@ -165,7 +165,7 @@
         height: 1.75rem;
         padding: 0;
         border: 0;
-        border-radius: 50%;
+        border-radius: var(--dd-radius-icon-sm);
         background-color: transparent;
         color: var(--dd-primary-ink);
         transform: translateY(-50%);
@@ -188,7 +188,7 @@
         }
     }
 
-    // A button that holds only an icon is a circle as wide as it is tall.
+    // A button that holds only an icon is a rounded square as wide as it is tall, with the corners of the other icon containers.
     & .btn-icon {
         display: inline-flex;
         align-items: center;
@@ -197,16 +197,18 @@
         width: var(--dd-h);
         height: var(--dd-h);
         padding: 0;
-        border-radius: 50%;
+        border-radius: var(--dd-radius-icon);
 
         &.btn-sm {
             width: var(--dd-h-sm);
             height: var(--dd-h-sm);
+            border-radius: var(--dd-radius-icon-sm);
         }
 
         &.btn-lg {
             width: var(--dd-h-lg);
             height: var(--dd-h-lg);
+            border-radius: var(--dd-radius-icon-lg);
         }
 
         & .icon {

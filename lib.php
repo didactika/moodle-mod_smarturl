@@ -476,7 +476,7 @@ function smarturl_cm_info_view(cm_info $cm): void {
                 ]);
                 if (!$media || $profile['play']) {
                     $icon = $renderer->render_from_template('mod_smarturl/launch_icon', ['playable' => $media]);
-                    $picture .= html_writer::span($icon, 'btn btn-primary btn-icon btn-lg rounded-circle', [
+                    $picture .= html_writer::span($icon, 'btn btn-primary btn-icon btn-lg', [
                         'data-region' => 'launch',
                     ]);
                 }

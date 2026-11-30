@@ -36,8 +36,11 @@ export const init = id => {
     const error = region('error');
     const empty = region('empty');
     const foot = region('foot');
+    const first = action('first');
     const previous = action('prev');
     const next = action('next');
+    const last = action('last');
+    let lastPage = 0;
     const params = new URLSearchParams(window.location.search);
     let section = data.sections.find(item => item.key === data.tab) ?? data.sections[0];
     let rows = data.rows;
@@ -141,13 +144,13 @@ export const init = id => {
                     holder.append(bar);
                 });
             });
-            // The two actions of a row, as circles of the size of their buttons.
+            // The two actions of a row, as rounded squares of the size of their buttons.
             const actions = line.insertCell();
             actions.className = 'text-end text-right';
             actions.dataset.column = 'actions';
             actions.append(document.createElement('span'), document.createElement('span'));
-            [...actions.children].forEach(circle => {
-                circle.className = 'placeholder';
+            [...actions.children].forEach(square => {
+                square.className = 'placeholder';
             });
         }
         const thead = document.createElement('thead');
@@ -188,7 +191,8 @@ export const init = id => {
         }
         const size = sizes.includes(perPage) ? perPage : sizes.at(-1);
         const span = size || Math.max(1, count);
-        page = Math.min(page, Math.max(0, Math.ceil(count / span) - 1));
+        lastPage = Math.max(0, Math.ceil(count / span) - 1);
+        page = Math.min(page, lastPage);
         const offset = page * span;
 
         // The chips and the toolbar say what narrows the list and offer to undo it.
@@ -206,8 +210,8 @@ export const init = id => {
         // The pager.
         perpage.replaceChildren(...sizes.map(number => new Option(number || t.all, number)));
         perpage.value = String(size);
-        previous.disabled = !offset;
-        next.disabled = offset + span >= count;
+        first.disabled = previous.disabled = !offset;
+        next.disabled = last.disabled = offset + span >= count;
         region('range').textContent = t.pagerange.replace('{$a->from}', count ? offset + 1 : 0)
             .replace('{$a->to}', Math.min(offset + span, count)).replace('{$a->total}', count);
 
@@ -318,12 +322,20 @@ export const init = id => {
         page = 0;
         render();
     });
+    first.addEventListener('click', () => {
+        page = 0;
+        render();
+    });
     previous.addEventListener('click', () => {
         page--;
         render();
     });
     next.addEventListener('click', () => {
         page++;
+        render();
+    });
+    last.addEventListener('click', () => {
+        page = lastPage;
         render();
     });
     action('add').addEventListener('click', event => open(event.currentTarget));

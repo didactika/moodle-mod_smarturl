@@ -135,7 +135,7 @@
 
             // A row that loads is as tall as the row it stands for: a bar takes the height of a line of text (1lh, whatever the
             // line height of the theme); a name holds its two bars in a column, as the name and its short name stand, and the
-            // second is a smaller bar on a line of small text; the actions are circles of the size of their buttons.
+            // second is a smaller bar on a line of small text; the actions are rounded squares of the size of their buttons.
             & tbody .placeholder {
                 margin-block: calc((1lh - 0.875rem) / 2);
             }
@@ -156,7 +156,7 @@
                 height: var(--dd-h-sm);
                 margin-block: 0;
                 margin-inline-start: 0.25rem;
-                border-radius: 50%;
+                border-radius: var(--dd-radius-icon-sm);
                 vertical-align: middle;
 
                 &:first-child {
@@ -328,6 +328,16 @@
         margin-top: -1px;
         border-top: 1px solid var(--dd-hairline);
         background-color: var(--dd-surface);
+    }
+
+    // The four arrows of a pager are a group of rounded squares apart by a gap, so a border never touches another.
+    & [data-region="pager"] .btn-group {
+        gap: 0.25rem;
+
+        & > .btn.btn-icon {
+            margin-left: 0;
+            border-radius: var(--dd-radius-icon-sm);
+        }
     }
 
     // The alert of a list that did not load sits where its rows were.

@@ -21,6 +21,15 @@
             object-fit: cover;
         }
 
+        // The cover takes the corners of the link that holds it, wherever the course page puts it.
+        & > a[data-action="launch"] {
+            overflow: hidden;
+
+            & [data-region="cover-image"] {
+                border-radius: 0;
+            }
+        }
+
         & [data-action="launch"]:focus-visible {
             outline: 2px solid var(--dd-primary);
             outline-offset: -2px;

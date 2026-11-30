@@ -29,10 +29,13 @@
     --dd-radius: 0.625rem;
     --dd-radius-sm: 0.5rem;
     --dd-radius-lg: 0.75rem;
+    --dd-radius-icon: 0.625rem;
+    --dd-radius-icon-sm: 0.5rem;
+    --dd-radius-icon-lg: 0.75rem;
     --dd-table-h: 34rem;
     --dd-h: 2.25rem;
     --dd-h-sm: 1.75rem;
-    --dd-h-lg: 3.25rem;
+    --dd-h-lg: 2.75rem;
     --dd-ease: 140ms cubic-bezier(0.2, 0, 0, 1);
     --dd-shadow-sm: 0 1px 2px rgb(15 23 42 / 6%), 0 1px 3px rgb(15 23 42 / 8%);
     --dd-shadow-md: 0 14px 34px -12px rgb(15 23 42 / 30%), 0 2px 6px rgb(15 23 42 / 8%);
@@ -402,7 +405,7 @@
     height: var(--dd-h-sm);
     margin-block: 0;
     margin-inline-start: 0.25rem;
-    border-radius: 50%;
+    border-radius: var(--dd-radius-icon-sm);
     vertical-align: middle;
 }
 
@@ -561,6 +564,15 @@
     margin-top: -1px;
     border-top: 1px solid var(--dd-hairline);
     background-color: var(--dd-surface);
+}
+
+.mod-smarturl [data-region=pager] .btn-group {
+    gap: 0.25rem;
+}
+
+.mod-smarturl [data-region=pager] .btn-group > .btn.btn-icon {
+    margin-left: 0;
+    border-radius: var(--dd-radius-icon-sm);
 }
 
 .mod-smarturl .card > .alert {
@@ -822,7 +834,7 @@
     min-width: 0;
     height: 1.5rem;
     padding: 0;
-    border-radius: 50%;
+    border-radius: var(--dd-radius-icon-sm);
     background-color: transparent;
     color: var(--dd-muted);
     font-size: 0.75rem;
@@ -963,7 +975,7 @@
     height: 1.75rem;
     padding: 0;
     border: 0;
-    border-radius: 50%;
+    border-radius: var(--dd-radius-icon-sm);
     background-color: transparent;
     color: var(--dd-primary-ink);
     transform: translateY(-50%);
@@ -1006,7 +1018,7 @@
     width: var(--dd-h);
     height: var(--dd-h);
     padding: 0;
-    border-radius: 50%;
+    border-radius: var(--dd-radius-icon);
 }
 
 .mod-smarturl .btn-icon.btn-sm,
@@ -1015,6 +1027,7 @@
 .modal:has(.mod-smarturl[data-region=dialog-content]) .btn-icon.btn-sm {
     width: var(--dd-h-sm);
     height: var(--dd-h-sm);
+    border-radius: var(--dd-radius-icon-sm);
 }
 
 .mod-smarturl .btn-icon.btn-lg,
@@ -1023,6 +1036,7 @@
 .modal:has(.mod-smarturl[data-region=dialog-content]) .btn-icon.btn-lg {
     width: var(--dd-h-lg);
     height: var(--dd-h-lg);
+    border-radius: var(--dd-radius-icon-lg);
 }
 
 .mod-smarturl .btn-icon .icon,
@@ -1332,7 +1346,7 @@
     height: 2.25rem;
     margin: 0 0 0 auto;
     padding: 0;
-    border-radius: 50%;
+    border-radius: var(--dd-radius-icon-sm);
     color: var(--dd-muted);
     opacity: 1;
     text-shadow: none;
@@ -1924,6 +1938,14 @@
     max-height: 26rem;
     aspect-ratio: 2/1;
     object-fit: cover;
+}
+
+.mod-smarturl [data-region=cover] > a[data-action=launch] {
+    overflow: hidden;
+}
+
+.mod-smarturl [data-region=cover] > a[data-action=launch] [data-region=cover-image] {
+    border-radius: 0;
 }
 
 .mod-smarturl [data-region=cover] [data-action=launch]:focus-visible {

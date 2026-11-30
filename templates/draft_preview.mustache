@@ -15,7 +15,7 @@
             <div class="position-relative" data-region="cover">
                 <img class="img-fluid w-100 d-block" data-region="cover-image" src="{{poster}}" alt="">
                 {{#circle}}
-                <button type="button" class="btn btn-primary btn-icon btn-lg rounded-circle" data-region="launch"
+                <button type="button" class="btn btn-primary btn-icon btn-lg" data-region="launch"
                     disabled aria-label="{{launchlabel}}">{{> mod_smarturl/launch_icon }}</button>
                 {{/circle}}
                 {{#hasdetails}}
@@ -29,7 +29,7 @@
             {{/poster}}
             {{^poster}}{{#circle}}
             <div class="d-flex align-items-center justify-content-center bg-light py-5" data-region="cover">
-                <button type="button" class="btn btn-primary btn-icon btn-lg rounded-circle" data-region="launch"
+                <button type="button" class="btn btn-primary btn-icon btn-lg" data-region="launch"
                     disabled aria-label="{{launchlabel}}">{{> mod_smarturl/launch_icon }}</button>
             </div>
             {{/circle}}{{/poster}}
