@@ -18,6 +18,7 @@ import CataloguePager from './components/admin/CataloguePager';
 import CatalogueSkeleton from './components/admin/CatalogueSkeleton';
 import CatalogueTable from './components/admin/CatalogueTable';
 import {useDebouncedValue} from './hooks/useDebouncedValue';
+import {useSkeleton} from './hooks/useSkeleton';
 import {hasStatus, pageOf, PAGE_SIZES, searched} from './lib/catalogue';
 import type {CatalogueRow, CatalogueRows, CatalogueSection, SectionKey, Status} from './lib/catalogue';
 import {openSchemaModal} from './lib/schemaModal';
@@ -68,6 +69,7 @@ const AdminConfig = (props: Props) => {
     const [perPage, setPerPage] = useState(PAGE_SIZES[0]);
     const [failure, setFailure] = useState(null as Failure | null);
     const [pending, startTransition] = useTransition();
+    const skeleton = useSkeleton(pending);
     const root = useRef<HTMLDivElement>(null);
     const debounced = useDebouncedValue(typed.trim(), SEARCH_DELAY);
     // Clearing the search applies at once; only typing waits for the person to stop.
@@ -79,6 +81,7 @@ const AdminConfig = (props: Props) => {
     const matching = useMemo(() => found.filter(row => hasStatus(row, status)), [found, status]);
     const count = matching.length;
     const view = pageOf(count, perPage, page);
+    const lastPage = Math.max(0, Math.ceil(count / view.span) - 1);
     const narrowed = Boolean(query || status);
     const range = t.pagerange.replace('{$a->from}', String(count ? view.offset + 1 : 0))
         .replace('{$a->to}', String(Math.min(view.offset + view.span, count))).replace('{$a->total}', String(count));
@@ -158,26 +161,31 @@ const AdminConfig = (props: Props) => {
                                 onClick={() => failure.retry()}>{t.retry}</button>
                         </div>
                     </div>}
-                    {(count > 0 || pending) && <div className="table-responsive" data-region="tablewrap" aria-busy={pending}>
-                        {pending
+                    {(count > 0 || skeleton) && <div className="table-responsive" data-region="tablewrap" aria-busy={pending}>
+                        {skeleton
                             ? <CatalogueSkeleton section={section} strings={t}
                                 detailed={rows[section.key].some(row => row.detail)}/>
                             : <CatalogueTable section={section} rows={matching.slice(view.offset, view.offset + view.span)}
                                 icons={icons} strings={t} onOpen={open}/>}
                     </div>}
-                    {!count && !pending && <div data-region="empty">
+                    {!count && !skeleton && <div data-region="empty">
                         <CatalogueEmpty section={section} filtered={narrowed} icons={icons} strings={t}
                             onAdd={opener => open(opener)}
                             onClear={clearFilters}/>
                     </div>}
-                    {count > 0 && !pending && <div className="px-3 py-2" data-region="foot">
+                    {count > 0 && !skeleton && <div className="px-3 py-2" data-region="foot">
                         <CataloguePager sizes={view.sizes} size={view.size} range={range} first={view.first} last={view.last}
                             icons={icons} strings={t}
                             onSize={size => update(() => {
                                 setPerPage(size);
                                 setPage(0);
                             })}
-                            onPage={step => update(() => setPage(view.current + step))}/>
+                            onPage={move => update(() => setPage({
+                                first: 0,
+                                prev: view.current - 1,
+                                next: view.current + 1,
+                                last: lastPage,
+                            }[move]))}/>
                     </div>}
                 </div>
             </div>

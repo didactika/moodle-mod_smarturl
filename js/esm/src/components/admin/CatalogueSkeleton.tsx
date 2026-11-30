@@ -2,8 +2,9 @@
  * This file is part of Moodle - https://moodle.org/
  * Moodle is free software under the GNU General Public License, version 3 or later.
  *
- * The columns and the header of a section with rows of placeholders, drawn while its rows are on their way, so a new section
- * never shows the rows of the one before and a filter never shows rows it does not match.
+ * The columns and the header of a section with rows of placeholders, drawn while a slow change of the list is on its way, so
+ * a filter never shows rows it does not match for long. Each placeholder is as tall as what it stands for: the two bars of a
+ * name stand in a column, the second on a line of small text as the short name does, so nothing moves when the rows arrive.
  *
  * @module     mod_smarturl/components/admin/CatalogueSkeleton
  * @copyright  2026 Didactika.org
@@ -39,9 +40,11 @@ const CatalogueSkeleton = ({section, detailed, strings: t}: {
         </thead>
         <tbody>
             {Array.from({length: ROWS}, (_, row) => <tr key={row} aria-hidden="true">
-                {widths.map((cell, index) => <td key={index}>
-                    {cell.filter(Boolean).map(width => <span key={width} className={'placeholder ' + width}/>)}
-                </td>)}
+                {widths.map((cell, index) => {
+                    const bars = cell.filter(Boolean).map((width, line) => <span key={width}
+                        className={'placeholder ' + width + (line ? ' small' : '')}/>);
+                    return <td key={index}>{index ? bars : <span className="d-flex flex-column">{bars}</span>}</td>;
+                })}
                 <td className="text-end" data-column="actions"><span className="placeholder"/><span className="placeholder"/></td>
             </tr>)}
         </tbody>

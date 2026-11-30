@@ -70,49 +70,38 @@ class resource_page implements react_component_renderable, \renderable {
     #[\Override]
     public function get_react_component_props(\renderer_base $renderer): \stdClass {
         $view = viewer_data::prepare($this->smarturl, $this->course, $this->user, $this->context);
+        $displaymode = $view['mode'];
+        $duration = $this->smarturl->duration_seconds !== null ? (int)$this->smarturl->duration_seconds : null;
+        $durationlabel = null;
+        if ($duration !== null && $duration > 0) {
+            $mins = intdiv($duration, 60);
+            $secs = $duration % 60;
+            $durationlabel = $mins > 0 ? "{$mins}m {$secs}s" : "{$secs}s";
+        }
+        $playable = !empty($view['target']['playable']) || in_array($view['target']['kind'], ['video', 'audio'], true);
 
         return (object)[
             'cmid' => (int)$this->cm->id,
-            'courseid' => (int)$this->course->id,
-            'courseurl' => (new \moodle_url('/course/view.php', ['id' => $this->course->id]))->out(false),
-            'coursename' => format_string(
-                $this->course->fullname,
-                true,
-                ['context' => \context_course::instance($this->course->id)],
-            ),
             'name' => $view['name'],
             'intro' => $view['intro'],
-            'playable' => !empty($view['target']['playable']) || in_array($view['target']['kind'], ['video', 'audio'], true),
             'playerHtml' => $view['player'],
             'goUrl' => (new \moodle_url('/mod/smarturl/go.php', ['id' => $this->cm->id, 'fromviewer' => 1]))->out(false),
-            'displayMode' => $view['mode'],
-            'popupWidth' => (int)($this->smarturl->popup_width ?: 1200),
-            'popupHeight' => (int)($this->smarturl->popup_height ?: 800),
-            'aspectRatio' => (string)($this->smarturl->aspect_ratio ?: '16:9'),
-            'thumbnailUrl' => $view['poster'],
-            'durationSeconds' => $this->smarturl->duration_seconds !== null ? (int)$this->smarturl->duration_seconds : null,
+            'displayMode' => $displaymode,
+            'ratio' => viewer_data::aspect_ratio($this->smarturl),
+            'thumbnailUrl' => $view['poster'] ?: null,
+            'durationLabel' => $durationlabel,
+            'primaryLabel' => $displaymode === 'POPUP'
+                ? get_string('launchpopup', 'smarturl')
+                : get_string('openexternal', 'smarturl'),
+            'icons' => [
+                'launch' => $renderer->render_from_template('mod_smarturl/launch_icon', ['playable' => $playable]),
+                'external' => $renderer->pix_icon('i/externallink', ''),
+            ],
             'strings' => [
-                'playresource' => get_string('playresource', 'smarturl'),
                 'openresource' => get_string('openexternal', 'smarturl'),
                 'launchiframe' => get_string('launchiframe', 'smarturl'),
                 'launchmodal' => get_string('launchmodal', 'smarturl'),
-                'launchpopup' => get_string('launchpopup', 'smarturl'),
-                'closepreview' => get_string('closepreview', 'smarturl'),
-                'metadataheading' => get_string('metadataheading', 'smarturl'),
-                'groupname' => get_string('groupname', 'smarturl'),
-                'metadatatypes' => get_string('metadatatypes', 'smarturl'),
-                'metavalue' => get_string('meta_value', 'smarturl'),
                 'description' => get_string('description'),
-                'metadatasearch' => get_string('metadatasearch', 'smarturl'),
-                'metadatasearchplaceholder' => get_string('metadatasearchplaceholder', 'smarturl'),
-                'allgroups' => get_string('allgroups', 'smarturl'),
-                'clearfilters' => get_string('clearfilters', 'smarturl'),
-                'viewcards' => get_string('viewcards', 'smarturl'),
-                'viewtable' => get_string('viewtable', 'smarturl'),
-                'emptymetadata' => get_string('emptymetadata', 'smarturl'),
-                'emptymetadata_hint' => get_string('emptymetadata_hint', 'smarturl'),
-                'showmore' => get_string('showmore', 'smarturl'),
-                'showless' => get_string('showless', 'smarturl'),
             ],
         ];
     }

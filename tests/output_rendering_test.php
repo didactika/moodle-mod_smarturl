@@ -44,8 +44,9 @@ final class output_rendering_test extends \advanced_testcase {
         $smarturl = $this->getDataGenerator()->create_module('smarturl', [
             'course' => $course->id,
             'name' => 'React Stage Demo',
-            'externalurl' => 'https://media.example.org/{{course_shortname}}?u={{user_username}}',
+            'externalurl' => 'https://media.example.org/{{course_shortname}}.pdf?u={{user_username}}',
             'display_mode' => 'EMBED',
+            'aspect_ratio' => '4:3',
         ]);
         $cm = get_coursemodule_from_id('smarturl', $smarturl->cmid, 0, false, MUST_EXIST);
         $context = \context_module::instance($cm->id);
@@ -58,7 +59,10 @@ final class output_rendering_test extends \advanced_testcase {
         $page = new resource_page($record, $course, $cm, $context, $user);
         $this->assertSame('mod_smarturl/ResourceView', $page->get_react_component_name());
         $props = $page->get_react_component_props($renderer);
-        $this->assertStringContainsString('https://media.example.org/DD-REACT?u=rstudent', $props->playerHtml);
+        $this->assertStringContainsString('https://media.example.org/DD-REACT.pdf?u=rstudent', $props->playerHtml);
+        $this->assertSame('4 / 3', $props->ratio);
+        $this->assertSame('EMBED', $props->displayMode);
+        $this->assertStringContainsString('icon', $props->icons['launch']);
         $rendered = $renderer->render($page);
         $this->assertStringContainsString('mod_smarturl/ResourceView', $rendered);
 
@@ -70,12 +74,18 @@ final class output_rendering_test extends \advanced_testcase {
         $this->assertSame(['categories', 'fields', 'variables'], array_column($adminprops->sections, 'key'));
         $this->assertSame('No categories yet', $adminprops->sections[0]['emptytitle']);
         $icons = array_merge(
-            ['monologo', 't/edit', 't/delete', 'i/previous', 'i/next'],
+            ['monologo', 't/edit', 't/delete', 't/angles-left', 'i/previous', 'i/next', 't/angles-right'],
             array_column($adminprops->sections, 'icon')
         );
         foreach ($icons as $icon) {
             $this->assertStringContainsString('icon', $adminprops->icons[$icon]);
         }
         $this->assertSame('Retry', $adminprops->strings['retry']);
+        $this->assertSame('Last page', $adminprops->strings['lastpage']);
+
+        $tools = $renderer->resource_tools([], '<p>About this resource.</p>', 'cover');
+        $this->assertStringContainsString('data-region="resource-tools" data-placement="cover"', $tools);
+        $this->assertStringContainsString('mod_smarturl/ResourceTools', $tools);
+        $this->assertSame('', $renderer->resource_tools([], ''));
     }
 }

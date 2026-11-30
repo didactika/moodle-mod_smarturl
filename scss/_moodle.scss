@@ -39,7 +39,7 @@
             height: 2.25rem;
             margin: 0 0 0 auto;
             padding: 0;
-            border-radius: 50%;
+            border-radius: var(--dd-radius-icon-sm);
             color: var(--dd-muted);
             opacity: 1;
             text-shadow: none;
@@ -106,3 +106,40 @@
         }
     }
 }
+
+.mod-smarturl {
+    // A builder of rows: as wide as a form reads well, one row for each variable or field.
+    & [data-region="builder"] {
+        max-inline-size: 58rem;
+    }
+
+    // The fields of a row share its width; the value of a field takes more of it. The actions keep their size at its end.
+    & [data-region="row"] > :is(.form-control, .form-select, .custom-select) {
+        flex: 1 1 11rem;
+        min-width: 9rem;
+        width: auto;
+    }
+
+    & [data-region="row"] > [data-field="value"] {
+        flex: 1.6 1 14rem;
+    }
+
+    & [data-region="row-actions"] .btn + .btn {
+        margin-inline-start: 0.125rem;
+    }
+
+    // The frame that shows the activity as it will look, in a dialog. On a phone width it narrows to a phone.
+    & [data-region="preview-frame"] {
+        display: block;
+        width: 100%;
+        height: 60vh;
+        min-height: 20rem;
+        margin-inline: auto;
+        background-color: var(--dd-surface);
+
+        &[data-viewport="mobile"] {
+            max-width: 390px;
+        }
+    }
+}
+

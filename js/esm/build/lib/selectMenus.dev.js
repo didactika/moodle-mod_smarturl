@@ -7,7 +7,23 @@ var __name = (target, value) => __defProp(target, "name", { value, configurable:
  * @copyright  2026 Didactika.org
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+import { requireAsync } from "@moodle/lms/core/amd";
+let resources;
+const loadResources = /* @__PURE__ */ __name(() => {
+  resources ??= Promise.all([requireAsync("core/str"), requireAsync("core/templates")]).then(([Str, Templates]) => Promise.all([
+    Str.getStrings([
+      { key: "search", component: "core" },
+      { key: "clearsearch", component: "core" },
+      { key: "noresults", component: "core" }
+    ]),
+    Templates.renderPix("a/search", "core"),
+    Templates.renderPix("e/cancel", "core"),
+    Templates.renderPix("t/check", "core")
+  ])).then(([[searchLabel, clearLabel, noResults], searchIcon, clearIcon, checkIcon]) => ({ searchLabel, clearLabel, noResults, searchIcon, clearIcon, checkIcon }));
+  return resources;
+}, "loadResources");
 const installSelectMenus = /* @__PURE__ */ __name((root) => {
+  loadResources().catch(() => null);
   let menu;
   let control;
   let entries = [];
@@ -33,7 +49,8 @@ const installSelectMenus = /* @__PURE__ */ __name((root) => {
     const parent = menu.offsetParent;
     const origin = parent instanceof HTMLElement ? parent.getBoundingClientRect() : { left: 0, top: 0 };
     menu.style.minWidth = Math.min(box.width, window.innerWidth - 16) + "px";
-    menu.style.left = Math.max(8 - origin.left, Math.min(box.left, window.innerWidth - menu.offsetWidth - 8) - origin.left) + "px";
+    const left = Math.min(box.left, window.innerWidth - menu.offsetWidth - 8) - origin.left;
+    menu.style.left = Math.max(8 - origin.left, left) + "px";
     const above = window.innerHeight - box.bottom < menu.offsetHeight && box.top > window.innerHeight - box.bottom;
     menu.style.top = (above ? box.top - menu.offsetHeight - 2 : box.bottom + 2) - origin.top + "px";
   }, "place");
@@ -61,52 +78,59 @@ const installSelectMenus = /* @__PURE__ */ __name((root) => {
     event.preventDefault();
     event.stopPropagation();
     const visible = entries.filter((entry) => !entry.disabled && !entry.hidden);
+    if (!visible.length) {
+      return;
+    }
     const index = visible.indexOf(document.activeElement);
-    const next = event.key === "Home" ? 0 : event.key === "End" ? visible.length - 1 : (index + (event.key === "ArrowUp" ? -1 : 1) + visible.length) % visible.length;
+    const last = event.key === "End" || index < 0 && event.key === "ArrowUp";
+    let next = (index + (event.key === "ArrowUp" ? -1 : 1) + visible.length) % visible.length;
+    if (event.key === "Home") {
+      next = 0;
+    } else if (last) {
+      next = visible.length - 1;
+    }
     visible[next]?.focus();
   }, "keyboard");
-  const open = /* @__PURE__ */ __name((select) => {
+  const open = /* @__PURE__ */ __name(async (select) => {
     if (select === control) {
       close(true);
       return;
     }
     close();
     control = select;
+    const { searchLabel, clearLabel, noResults, searchIcon, clearIcon, checkIcon } = await loadResources();
+    if (control !== select) {
+      return;
+    }
     menu = document.createElement("div");
-    menu.className = "dropdown-menu show smu-select-menu";
+    menu.className = "mod-smarturl dropdown-menu show";
     menu.id = "smu-select-menu-" + (select.id || Math.random().toString(36).slice(2));
     menu.dataset.region = "select-menu";
     menu.setAttribute("role", "group");
     menu.setAttribute("aria-label", select.labels?.[0]?.textContent?.trim() ?? select.getAttribute("aria-label") ?? "");
-    const label = select.getAttribute("data-search-label") || (document.documentElement.lang.startsWith("es") ? "Buscar opciones" : "Search options");
+    const label = select.getAttribute("data-search-label") || searchLabel;
     const options = [...select.options].filter((option) => !option.hidden);
     if (options.length > 10) {
       search = document.createElement("input");
       search.type = "search";
-      search.className = "form-control form-control-sm rounded-pill";
-      search.setAttribute("aria-label", label ?? select.getAttribute("aria-label") ?? select.labels?.[0]?.textContent?.trim() ?? "");
+      search.className = "form-control";
+      search.setAttribute("aria-label", label);
       if (label) {
         search.placeholder = label;
       }
       const searchBox = document.createElement("div");
-      searchBox.className = "smu-menu-search";
+      searchBox.className = "px-3 py-2";
       const row = document.createElement("div");
+      row.className = "position-relative d-flex align-items-center";
       row.setAttribute("role", "search");
-      const icon = document.createElement("i");
-      icon.className = "fa fa-search smu-search-icon";
-      icon.setAttribute("aria-hidden", "true");
       const clear = document.createElement("button");
       clear.type = "button";
       clear.className = "btn btn-link btn-icon btn-sm";
       clear.dataset.action = "clear-search";
       clear.hidden = true;
-      const clearLabel = document.documentElement.lang.startsWith("es") ? "Borrar b\xFAsqueda" : "Clear search";
       clear.setAttribute("aria-label", clearLabel);
       clear.title = clearLabel;
-      const cross = document.createElement("i");
-      cross.className = "fa fa-times";
-      cross.setAttribute("aria-hidden", "true");
-      clear.append(cross);
+      clear.innerHTML = clearIcon;
       const field = search;
       field.addEventListener("input", () => {
         clear.hidden = field.value === "";
@@ -116,13 +140,14 @@ const installSelectMenus = /* @__PURE__ */ __name((root) => {
         field.dispatchEvent(new Event("input", { bubbles: true }));
         field.focus();
       });
-      row.append(icon, search, clear);
+      row.insertAdjacentHTML("beforeend", searchIcon);
+      row.append(search, clear);
       searchBox.append(row);
       menu.append(searchBox);
     }
     const list = document.createElement("div");
     list.setAttribute("role", "listbox");
-    list.className = "smu-menu-options";
+    list.dataset.region = "menu-options";
     list.setAttribute("aria-label", menu.getAttribute("aria-label") ?? "");
     let group;
     options.forEach((option) => {
@@ -144,10 +169,7 @@ const installSelectMenus = /* @__PURE__ */ __name((root) => {
       text.textContent = option.textContent;
       button.append(text);
       if (option.selected) {
-        const marker = document.createElement("i");
-        marker.className = "fa fa-check";
-        marker.setAttribute("aria-hidden", "true");
-        button.append(marker);
+        button.insertAdjacentHTML("beforeend", checkIcon);
       }
       button.addEventListener("click", () => {
         const changed = select.selectedIndex !== option.index;
@@ -164,7 +186,7 @@ const installSelectMenus = /* @__PURE__ */ __name((root) => {
     const empty = document.createElement("div");
     empty.className = "px-3 py-2 text-body-secondary";
     empty.hidden = true;
-    empty.textContent = select.getAttribute("data-noresults") || (document.documentElement.lang.startsWith("es") ? "No hay opciones que coincidan" : "No matching options");
+    empty.textContent = select.getAttribute("data-noresults") || noResults;
     search?.addEventListener("input", () => {
       const fold = /* @__PURE__ */ __name((value) => value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase(), "fold");
       const words = fold(search?.value.trim() ?? "").split(/\s+/);
@@ -209,7 +231,7 @@ const installSelectMenus = /* @__PURE__ */ __name((root) => {
       return;
     }
     event.preventDefault();
-    open(select);
+    open(select).catch(() => close());
   }, "trigger");
   const outside = /* @__PURE__ */ __name((event) => {
     if (menu && event.target instanceof Node && !menu.contains(event.target) && event.target !== control) {
@@ -235,13 +257,7 @@ const installSelectMenus = /* @__PURE__ */ __name((root) => {
     window.removeEventListener("resize", place);
   };
 }, "installSelectMenus");
-const installSettingsMenus = /* @__PURE__ */ __name(() => {
-  const controls = document.querySelectorAll('select[name^="s_mod_smarturl"], select[id^="id_s_mod_smarturl"], select[name^="s_smarturl"], select[id^="id_s_smarturl"]');
-  const clean = [...controls].map(installSelectMenus);
-  return () => clean.forEach((remove) => remove());
-}, "installSettingsMenus");
 export {
-  installSelectMenus,
-  installSettingsMenus
+  installSelectMenus
 };
 //# sourceMappingURL=selectMenus.dev.js.map

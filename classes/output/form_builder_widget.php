@@ -74,6 +74,10 @@ class form_builder_widget implements react_component_renderable, \renderable {
             'catalog' => array_values($this->catalog),
             'locked' => $this->locked,
             'strings' => $this->strings,
+            'icons' => [
+                'add' => $renderer->pix_icon('t/add', ''),
+                'remove' => $renderer->pix_icon('t/delete', ''),
+            ],
         ];
     }
 }

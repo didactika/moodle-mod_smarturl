@@ -116,6 +116,10 @@ class mod_smarturl_mod_form extends moodleform_mod {
             $mform->addHelpButton($field, 'windowdimensions', 'smarturl');
             $mform->setType($field, PARAM_INT);
             $mform->setDefault($field, (int)get_config('mod_smarturl', 'defaultpopup' . $dimension) ?: $value);
+            $mform->hideIf($field, 'smu_launch', 'in', array_values(array_diff(
+                presentation::OPTIONS['launch'],
+                ['VIEWERWINDOW', 'EXTERNALWINDOW']
+            )));
         }
         foreach (presentation::FLAGS as $key) {
             if (in_array($key, ['protected', 'gateway', 'deferred', 'description'], true)) {
@@ -174,7 +178,7 @@ class mod_smarturl_mod_form extends moodleform_mod {
         $mform->setType('duration_seconds', PARAM_INT);
         $mform->hideIf('duration_seconds', 'smu_viewer', 'eq', 'LINK');
         $mform->addElement('html', html_writer::tag('h3', get_string('presentation_poster', 'smarturl'), [
-            'class' => 'h5 mt-4', 'data-smu-cover-heading' => '1',
+            'class' => 'h5 mt-4', 'data-region' => 'cover-heading',
         ]));
         $present('poster');
         $mform->addElement('text', 'thumbnail_url', get_string('thumbnailurl', 'smarturl'), ['size' => 80]);

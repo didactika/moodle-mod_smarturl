@@ -1,11 +1,12 @@
-import{useState as i}from"react";import d from"./components/viewer/PlayerStage";import{formatDuration as l}from"./lib/metadata";import{jsx as s,jsxs as a}from"react/jsx-runtime";/**
+import n from"./components/viewer/PlayerStage";import i from"./components/common/Pix";import{jsx as a,jsxs as r}from"react/jsx-runtime";/**
  * This file is part of Moodle - https://moodle.org/
  * Moodle is free software under the GNU General Public License, version 3 or later.
  *
- * Main Smart URL view mounted via core/react_autoinit on Moodle 5.3+.
+ * The page of a resource, drawn with the Didactika design system: the stage, a bar with its duration and the link that opens
+ * it elsewhere, and its description.
  *
  * @module     mod_smarturl/ResourceView
  * @copyright  2026 Didactika.org
  * @author     Hector Arrechea <hectorlazaroarrechea@gmail.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- */const c=e=>{const[r,o]=i(!1),n=typeof e.durationSeconds=="number"&&e.durationSeconds>0,t=e.displayMode==="EMBED";return a("div",{className:"smu-resource-shell",children:[s(d,{props:e,modalOpen:r,onOpenModal:()=>o(!0),onCloseModal:()=>o(!1)}),(n||t)&&a("div",{className:"smu-resource-bar",children:[s("div",{className:"dd-tags",children:n&&s("span",{className:"dd-tag",children:l(e.durationSeconds)})}),t&&s("a",{href:e.goUrl,target:"_blank",rel:"noopener noreferrer",className:"btn btn-outline-secondary btn-sm",children:e.strings.openresource??"Open in new tab"})]}),e.intro&&a("section",{className:"smu-description",children:[s("h2",{className:"h5",children:e.strings.description}),s("div",{className:"description",dangerouslySetInnerHTML:{__html:e.intro}})]})]})};var g=c;export{g as default};
+ */const o=e=>{const t=e.displayMode==="EMBED";return r("div",{className:"d-grid gap-3","data-region":"resource",children:[a(n,{props:e}),(e.durationLabel||t)&&r("div",{className:"d-flex flex-wrap align-items-center justify-content-between gap-3","data-region":"resource-bar",children:[a("div",{children:e.durationLabel&&a("span",{className:"badge badge-soft rounded-pill text-bg-secondary",children:e.durationLabel})}),t&&r("a",{className:"btn btn-outline-secondary btn-sm",href:e.goUrl,target:"_blank",rel:"noopener noreferrer",children:[a(i,{html:e.icons.external}),e.strings.openresource]})]}),e.intro&&r("section",{className:"d-grid gap-2","data-region":"description",children:[a("h2",{className:"h5 mb-0",children:e.strings.description}),a("div",{className:"description",dangerouslySetInnerHTML:{__html:e.intro}})]})]})};var l=o;export{l as default};

@@ -4,6 +4,9 @@ import { Fragment, jsxDEV } from "react/jsx-dev-runtime";
 /**
  * This file is part of Moodle - https://moodle.org/
  *
+ * A dialog of Moodle (core/modal) whose body and foot hold React content. The dialog keeps the markup Moodle draws; a dialog
+ * with no foot hides it through the API of the modal.
+ *
  * @module     mod_smarturl/components/common/MoodleModal
  * @copyright  2026 Didactika.org
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
@@ -24,17 +27,13 @@ function MoodleModal({ title, large, children, footer, onClose }) {
     void requireAsync("core/modal").then((Modal) => Modal.create({ title: safe.innerHTML, large, removeOnClose: false, returnElement: opener })).then((modal) => {
       if (!active) {
         modal.destroy();
-        return;
+        return null;
       }
       instance = modal;
-      const root = modal.getRoot();
-      root.find(".modal-dialog").addClass("smu-fixed-modal");
-      root.on("modal:hidden", () => close.current());
-      const body = modal.getBody()[0];
-      const bottom = root.find(".modal-footer")[0];
-      const footerNode = bottom ?? document.createElement("div");
-      setMount({ body, footer: footerNode });
+      modal.getRoot().on("modal:hidden", () => close.current());
+      setMount({ body: modal.getBody()[0], footer: modal.getFooter() });
       modal.show();
+      return modal;
     }).catch(() => close.current());
     return () => {
       active = false;
@@ -46,17 +45,18 @@ function MoodleModal({ title, large, children, footer, onClose }) {
     };
   }, [title, large]);
   useEffect(() => {
-    if (mount) {
-      mount.footer.hidden = !footer;
-      mount.footer.classList.toggle("d-none", !footer);
+    if (footer) {
+      mount?.footer.removeClass("d-none");
+    } else {
+      mount?.footer.addClass("d-none");
     }
   }, [mount, footer]);
   return mount ? /* @__PURE__ */ jsxDEV(Fragment, { children: [
     createPortal(children, mount.body),
-    footer && createPortal(footer, mount.footer)
+    footer && mount.footer[0] && createPortal(footer, mount.footer[0])
   ] }, void 0, true, {
     fileName: "public/mod/smarturl/js/esm/src/components/common/MoodleModal.tsx",
-    lineNumber: 77,
+    lineNumber: 92,
     columnNumber: 20
   }, this) : null;
 }

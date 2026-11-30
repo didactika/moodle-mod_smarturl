@@ -2,59 +2,44 @@
  * This file is part of Moodle - https://moodle.org/
  * Moodle is free software under the GNU General Public License, version 3 or later.
  *
- * Main Smart URL view mounted via core/react_autoinit on Moodle 5.3+.
+ * The page of a resource, drawn with the Didactika design system: the stage, a bar with its duration and the link that opens
+ * it elsewhere, and its description.
  *
  * @module     mod_smarturl/ResourceView
  * @copyright  2026 Didactika.org
  * @author     Hector Arrechea <hectorlazaroarrechea@gmail.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-import {useState} from 'react';
 import PlayerStage from './components/viewer/PlayerStage';
-import {formatDuration} from './lib/metadata';
+import Pix from './components/common/Pix';
 import type {ResourceViewProps} from './types';
 
+/**
+ * Draws the page of a resource.
+ *
+ * @param props What the page draws.
+ * @returns The page.
+ */
 const ResourceView = (props: ResourceViewProps) => {
-    const [modalOpen, setModalOpen] = useState(false);
-    const hasDuration = typeof props.durationSeconds === 'number' && props.durationSeconds > 0;
-    const isEmbedStage = props.displayMode === 'EMBED';
+    const embed = props.displayMode === 'EMBED';
 
-    return (
-        <div className="smu-resource-shell">
-            <PlayerStage
-                props={props}
-                modalOpen={modalOpen}
-                onOpenModal={() => setModalOpen(true)}
-                onCloseModal={() => setModalOpen(false)}
-            />
+    return <div className="d-grid gap-3" data-region="resource">
+        <PlayerStage props={props}/>
 
-            {(hasDuration || isEmbedStage) && <div className="smu-resource-bar">
-                <div className="dd-tags">
-                    {hasDuration && (
-                        <span className="dd-tag">{formatDuration(props.durationSeconds)}</span>
-                    )}
-                </div>
-                {isEmbedStage && (
-                    <a
-                        href={props.goUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="btn btn-outline-secondary btn-sm"
-                    >
-                        {props.strings.openresource ?? 'Open in new tab'}
-                    </a>
-                )}
-            </div>}
+        {(props.durationLabel || embed) && <div className="d-flex flex-wrap align-items-center justify-content-between gap-3"
+            data-region="resource-bar">
+            <div>{props.durationLabel && <span className="badge badge-soft rounded-pill text-bg-secondary">
+                {props.durationLabel}
+            </span>}</div>
+            {embed && <a className="btn btn-outline-secondary btn-sm" href={props.goUrl} target="_blank"
+                rel="noopener noreferrer"><Pix html={props.icons.external}/>{props.strings.openresource}</a>}
+        </div>}
 
-            {props.intro && (
-                <section className="smu-description">
-                    <h2 className="h5">{props.strings.description}</h2>
-                    <div className="description" dangerouslySetInnerHTML={{__html: props.intro}}/>
-                </section>
-            )}
-
-        </div>
-    );
+        {props.intro && <section className="d-grid gap-2" data-region="description">
+            <h2 className="h5 mb-0">{props.strings.description}</h2>
+            <div className="description" dangerouslySetInnerHTML={{__html: props.intro}}/>
+        </section>}
+    </div>;
 };
 
 export default ResourceView;

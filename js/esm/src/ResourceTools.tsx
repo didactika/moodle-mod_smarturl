@@ -1,92 +1,64 @@
 /**
  * This file is part of Moodle - https://moodle.org/
  *
- * @copyright 2026 Didactika.org
- * @license https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * Opens the information of a resource in a Moodle dialog. It is mounted inside the tools a resource draws
+ * (mod_smarturl/resource_tools) and only listens to their button; it changes nothing Moodle draws.
+ *
+ * @module     mod_smarturl/ResourceTools
+ * @copyright  2026 Didactika.org
+ * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 import {useEffect, useRef} from 'react';
 import {requireAsync} from '@moodle/lms/core/amd';
 
+/** The part of the Moodle dialogs the tools use. */
 interface CoreModal {
     create: (options: {title?: string; removeOnClose: boolean; returnElement: HTMLElement; scrollable: boolean}) => Promise<{
         getBody: () => {0: HTMLElement};
-        getRoot: () => {find: (selector: string) => {addClass: (name: string) => void}};
+        getFooter: () => {addClass: (name: string) => void};
         show: () => void;
     }>;
 }
-const loadModal = () => requireAsync<CoreModal>('core/modal');
 
+/**
+ * Opens the dialog of the information when the button of the tools is pressed.
+ *
+ * @param root The tools of a resource.
+ * @returns The cleanup callback.
+ */
 const install = (root: Element) => {
-    const trigger = root.querySelector('[data-smarturl-details]');
-    const button = trigger instanceof HTMLElement ? trigger : null;
+    const trigger = root.querySelector('[data-action="show-details"]');
     const source = root.querySelector('template');
-    const slot = root.querySelector('[data-smarturl-completion-slot]');
-    const grid = slot?.closest('.activity-grid');
-    const show = async (opener: HTMLElement, title: string, content: Node) => {
-        const Modal = await loadModal();
-        const dialog = await Modal.create({title, removeOnClose: true, returnElement: opener, scrollable: true});
-        const body = dialog.getBody()[0];
-        body.replaceChildren(content);
-        body.closest('.modal-dialog')?.classList.add('smu-resource-modal');
-        dialog.getRoot().find('.modal-footer').addClass('d-none');
+    if (!(trigger instanceof HTMLElement) || !source) {
+        return undefined;
+    }
+    const show = async() => {
+        const Modal = await requireAsync<CoreModal>('core/modal');
+        const dialog = await Modal.create({
+            title: source.dataset.title,
+            removeOnClose: true,
+            returnElement: trigger,
+            scrollable: true,
+        });
+        dialog.getBody()[0].replaceChildren(source.content.cloneNode(true));
+        dialog.getFooter().addClass('d-none');
         dialog.show();
     };
-    const relocate = () => {
-        const completion = grid?.querySelector(':scope > .activity-completion');
-        if (!slot || !completion) {
-            return;
-        }
-        const toggle = completion.querySelector('button[data-for="dropdowndialog_button"]');
-        if (toggle instanceof HTMLButtonElement) {
-            const label = (toggle.textContent ?? '').trim();
-            toggle.setAttribute('aria-label', label);
-            toggle.title = label;
-            toggle.classList.add('smu-course-completion-button');
-            const icon = document.createElement('i');
-            icon.className = 'fa fa-list-check';
-            icon.setAttribute('aria-hidden', 'true');
-            const text = document.createElement('span');
-            text.textContent = label;
-            toggle.replaceChildren(icon, text);
-            const content = completion.querySelector('[data-for="dropdowndialog_content"]');
-            if (content) {
-                toggle.classList.remove('dropdown-toggle');
-                toggle.removeAttribute('data-toggle');
-                toggle.removeAttribute('data-bs-toggle');
-                toggle.removeAttribute('aria-expanded');
-                toggle.setAttribute('aria-haspopup', 'dialog');
-                toggle.addEventListener('click', () => {
-                    const copy = content.cloneNode(true);
-                    if (copy instanceof HTMLElement) {
-                        copy.querySelectorAll('[id]').forEach(node => node.removeAttribute('id'));
-                        void show(toggle, label, copy).catch(() => {});
-                    }
-                });
-            }
-        }
-        slot.append(completion);
-    };
-    relocate();
-    const observer = grid ? new MutationObserver(relocate) : null;
-    if (grid && observer) {
-        observer.observe(grid, {childList: true});
-    }
-    if (!button || !source) {
-        return () => observer?.disconnect();
-    }
-    const click = () => void show(button, button.dataset.title || '', source.content.cloneNode(true)).catch(() => {});
-    button.addEventListener('click', click);
-    return () => {
-        observer?.disconnect();
-        button.removeEventListener('click', click);
-    };
+    const click = () => void show().catch(() => undefined);
+    trigger.addEventListener('click', click);
+    return () => trigger.removeEventListener('click', click);
 };
 
+/**
+ * Finds the tools it is mounted in and makes their button open the information.
+ *
+ * @returns A hidden marker.
+ */
 export default function ResourceTools() {
     const marker = useRef<HTMLSpanElement>(null);
     useEffect(() => {
-        const root = marker.current?.parentElement?.previousElementSibling;
-        return root?.matches('[data-smarturl-tools]') ? install(root) : undefined;
+        const root = marker.current?.closest('[data-region="resource-tools"]');
+        return root ? install(root) : undefined;
     }, []);
     return <span ref={marker} hidden/>;
 }

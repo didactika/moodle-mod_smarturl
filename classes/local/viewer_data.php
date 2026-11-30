@@ -124,6 +124,20 @@ final class viewer_data {
     }
 
     /**
+     * Returns a valid CSS aspect ratio for an activity or draft.
+     *
+     * @param \stdClass $instance Activity data.
+     * @return string
+     */
+    public static function aspect_ratio(\stdClass $instance): string {
+        $ratio = $instance->aspect_ratio ?? '';
+        if (!is_string($ratio) || !preg_match('~^[1-9][0-9]*:[1-9][0-9]*$~D', $ratio)) {
+            return '16 / 9';
+        }
+        return str_replace(':', ' / ', $ratio);
+    }
+
+    /**
      * Builds the embeddable markup used by the course and the Moodle 4.5 viewer.
      *
      * @param array $target Resource descriptor.

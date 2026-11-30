@@ -4,42 +4,46 @@
     Example context (json):
     {"name":"Reference document","launchlabel":"Open","description":"About this document","descriptionlabel":"Description"}
 }}
-<div class="mod-smarturl smu-draft-preview">
-    {{#name}}<h2 class="h5">{{{name}}}</h2>{{/name}}
-    {{#message}}<p class="alert alert-info" role="status">{{message}}</p>{{/message}}
-    <div class="smu-preview-capture mb-3 {{#covercard}}card overflow-hidden{{/covercard}}">
-        {{#player}}<div class="smu-player">{{{player}}}</div>{{/player}}
-        {{#poster}}
-        <div class="smu-cover-stage">
-            {{#hasdetails}}
-            <div class="smu-resource-tools smu-preview-info">
-                <button class="btn btn-outline-secondary smu-iconpill smu-info-trigger" type="button" disabled aria-label="{{metadataheading}}">
-                    <i class="fa fa-info" aria-hidden="true"></i>
-                </button>
+<div class="mod-smarturl">
+    <div class="d-grid gap-3">
+        {{#name}}<h2 class="h5 mb-0">{{{name}}}</h2>{{/name}}
+        {{#message}}<p class="alert alert-info mb-0" role="status">{{message}}</p>{{/message}}
+        {{#covercard}}
+        <div class="card overflow-hidden" data-region="stage">
+            {{#player}}<div data-region="player" style="--smu-ratio: {{ratio}}">{{{player}}}</div>{{/player}}
+            {{#poster}}
+            <div class="position-relative" data-region="cover">
+                <img class="img-fluid w-100 d-block" data-region="cover-image" src="{{poster}}" alt="">
+                {{#circle}}
+                <button type="button" class="btn btn-primary btn-icon btn-lg" data-region="launch"
+                    disabled aria-label="{{launchlabel}}">{{> mod_smarturl/launch_icon }}</button>
+                {{/circle}}
+                {{#hasdetails}}
+                <div data-region="resource-tools">
+                    <button class="btn btn-link btn-icon" type="button" disabled aria-label="{{metadataheading}}">
+                        {{#pix}}i/circleinfo, core{{/pix}}
+                    </button>
+                </div>
+                {{/hasdetails}}
             </div>
-            {{/hasdetails}}
-            <img class="smu-viewer-cover" src="{{poster}}" alt="">
-            {{#circle}}
-            <button type="button" class="btn btn-primary smu-launch-circle smu-play-overlay" disabled aria-label="{{launchlabel}}">
-                <i class="fa {{icon}}" aria-hidden="true"></i>
-            </button>
-            {{/circle}}
+            {{/poster}}
+            {{^poster}}{{#circle}}
+            <div class="d-flex align-items-center justify-content-center bg-light py-5" data-region="cover">
+                <button type="button" class="btn btn-primary btn-icon btn-lg" data-region="launch"
+                    disabled aria-label="{{launchlabel}}">{{> mod_smarturl/launch_icon }}</button>
+            </div>
+            {{/circle}}{{/poster}}
         </div>
-        {{/poster}}
-        {{^poster}}{{#circle}}
-        <div class="smu-empty-stage">
-            <button type="button" class="btn btn-primary smu-launch-circle" disabled aria-label="{{launchlabel}}">
-                <i class="fa {{icon}}" aria-hidden="true"></i>
-            </button>
-        </div>
-        {{/circle}}{{/poster}}
-        {{#plainbutton}}<button type="button" class="btn btn-outline-secondary" disabled>{{launchlabel}}</button>{{/plainbutton}}
+        {{/covercard}}
+        {{#plainbutton}}
+        <div><button type="button" class="btn btn-outline-secondary btn-sm" disabled>{{launchlabel}}</button></div>
+        {{/plainbutton}}
+        {{#description}}
+        <section data-region="description">
+            <h2 class="h5">{{descriptionlabel}}</h2>
+            <div class="description">{{{description}}}</div>
+        </section>
+        {{/description}}
+        {{#details}}<section data-region="details"><h2 class="h5">{{metadataheading}}</h2>{{{details}}}</section>{{/details}}
     </div>
-    {{#description}}
-    <section class="smu-description">
-        <h2 class="h5">{{descriptionlabel}}</h2>
-        <div class="description">{{{description}}}</div>
-    </section>
-    {{/description}}
-    {{#details}}<section class="smu-view-details"><h2 class="h5">{{metadataheading}}</h2>{{{details}}}</section>{{/details}}
 </div>

@@ -1,7 +1,10 @@
-import{useEffect as f,useRef as h,useState as y}from"react";import{createPortal as m}from"react-dom";import{requireAsync as C}from"@moodle/lms/core/amd";import{Fragment as p,jsxs as H}from"react/jsx-runtime";/**
+import{useEffect as c,useRef as g,useState as C}from"react";import{createPortal as f}from"react-dom";import{requireAsync as M}from"@moodle/lms/core/amd";import{Fragment as h,jsxs as y}from"react/jsx-runtime";/**
  * This file is part of Moodle - https://moodle.org/
+ *
+ * A dialog of Moodle (core/modal) whose body and foot hold React content. The dialog keeps the markup Moodle draws; a dialog
+ * with no foot hides it through the API of the modal.
  *
  * @module     mod_smarturl/components/common/MoodleModal
  * @copyright  2026 Didactika.org
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- */function L({title:s,large:i,children:u,footer:o,onClose:l}){const[e,v]=y(),d=h(l);return d.current=l,f(()=>{let a=!0,n;const M=document.activeElement instanceof HTMLElement?document.activeElement:void 0,c=document.createElement("span");return c.textContent=s,C("core/modal").then(t=>t.create({title:c.innerHTML,large:i,removeOnClose:!1,returnElement:M})).then(t=>{if(!a){t.destroy();return}n=t;const r=t.getRoot();r.find(".modal-dialog").addClass("smu-fixed-modal"),r.on("modal:hidden",()=>d.current());const g=t.getBody()[0],E=r.find(".modal-footer")[0]??document.createElement("div");v({body:g,footer:E}),t.show()}).catch(()=>d.current()),()=>{a=!1,n&&(n.getRoot().off("modal:hidden"),n.hide(),n.destroy())}},[s,i]),f(()=>{e&&(e.footer.hidden=!o,e.footer.classList.toggle("d-none",!o))},[e,o]),e?H(p,{children:[m(u,e.body),o&&m(o,e.footer)]}):null}export{L as default};
+ */function E({title:s,large:l,children:u,footer:n,onClose:i}){const[o,m]=C(),r=g(i);return r.current=i,c(()=>{let d=!0,t;const v=document.activeElement instanceof HTMLElement?document.activeElement:void 0,a=document.createElement("span");return a.textContent=s,M("core/modal").then(e=>e.create({title:a.innerHTML,large:l,removeOnClose:!1,returnElement:v})).then(e=>d?(t=e,e.getRoot().on("modal:hidden",()=>r.current()),m({body:e.getBody()[0],footer:e.getFooter()}),e.show(),e):(e.destroy(),null)).catch(()=>r.current()),()=>{d=!1,t&&(t.getRoot().off("modal:hidden"),t.hide(),t.destroy())}},[s,l]),c(()=>{n?o?.footer.removeClass("d-none"):o?.footer.addClass("d-none")},[o,n]),o?y(h,{children:[f(u,o.body),n&&o.footer[0]&&f(n,o.footer[0])]}):null}export{E as default};

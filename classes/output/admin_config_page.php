@@ -27,7 +27,10 @@ use mod_smarturl\local\metadata\schema_catalogue;
  */
 final class admin_config_page implements \core\output\react_component_renderable, \renderable {
     /** @var string[] The Moodle icons the catalogue draws, besides the icon of each section. */
-    private const ICONS = ['i/settings', 't/add', 'a/search', 'e/cancel', 'i/reload', 'i/previous', 'i/next', 't/edit', 't/delete'];
+    private const ICONS = [
+        'i/settings', 't/add', 'a/search', 'e/cancel', 'i/reload', 't/angles-left', 'i/previous', 'i/next', 't/angles-right',
+        't/edit', 't/delete',
+    ];
 
     /**
      * Selects the initial catalogue tab.
@@ -65,7 +68,12 @@ final class admin_config_page implements \core\output\react_component_renderable
             $icons[$section['icon']] ??= $renderer->pix_icon($section['icon'], '');
         }
         $props['icons'] = $icons;
-        $props['strings'] += ['retry' => get_string('retry'), 'clear' => get_string('clear')];
+        $props['strings'] += [
+            'retry' => get_string('retry'),
+            'clear' => get_string('clear'),
+            'firstpage' => get_string('firstpage'),
+            'lastpage' => get_string('lastpage'),
+        ];
         return (object)$props;
     }
 }

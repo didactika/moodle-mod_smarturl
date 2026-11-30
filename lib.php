@@ -363,15 +363,10 @@ function smarturl_get_coursemodule_info(\stdClass $coursemodule) {
             $custom['customcompletionrules'] = $decoded;
         }
     }
+    // A resource that hides the name or the icon of its activity draws its own head in its content, as Moodle draws no link
+    // for it (see smarturl_cm_info_dynamic): nothing of the markup of Moodle is hidden or moved.
+    $custom['ownheader'] = !$profile['icon'] || !$profile['title'] || $profile['course'] === 'IMAGE';
     $info->customdata = $custom;
-    $classes = [];
-    if (!$profile['icon'] || $profile['course'] === 'IMAGE') {
-        $classes[] = 'smu-hide-course-icon';
-    }
-    if (!$profile['title'] || $profile['course'] === 'IMAGE') {
-        $classes[] = 'smu-hide-course-title';
-    }
-    $info->extraclasses = implode(' ', $classes);
 
     $gourl = (new moodle_url('/mod/smarturl/go.php', ['id' => $coursemodule->id]))->out(false);
     if ($profile['launch'] === 'VIEWERTAB' || $profile['launch'] === 'VIEWERWINDOW') {
@@ -398,6 +393,9 @@ function smarturl_cm_info_dynamic(cm_info $cm): void {
     $data = (array)$cm->customdata;
     if (!empty($data['titles'][current_language()])) {
         $cm->set_name($data['titles'][current_language()]);
+    }
+    if (!empty($data['ownheader'])) {
+        $cm->set_no_view_link();
     }
 }
 
@@ -450,6 +448,10 @@ function smarturl_cm_info_view(cm_info $cm): void {
         ? get_string('launch_' . strtolower($launch), 'smarturl')
         : get_string('openactivity', 'smarturl');
     $courseintro = activity_content::description($instance, $cm->context, (int)$cm->id);
+    $ownheader = !empty(((array)$cm->customdata)['ownheader']);
+    $titlehidden = !$profile['title'] || $profile['course'] === 'IMAGE';
+    $iconhidden = !$profile['icon'] || $profile['course'] === 'IMAGE';
+    $titletools = '';
     $parts = [];
     $renderer = $PAGE->get_renderer('mod_smarturl');
     if ($profile['course'] !== 'LINK' || $launch === 'INLINE') {
@@ -462,47 +464,86 @@ function smarturl_cm_info_view(cm_info $cm): void {
         $source = ($profile['protected'] || $profile['deferred']) ? 'UPLOAD' : $profile['poster'];
         $poster = viewer_data::poster($instance, $cm->context, $source, $target['poster']);
         if ($profile['course'] !== 'LINK') {
-            $picture = $poster ? html_writer::empty_tag('img', [
-                'src' => $poster, 'class' => 'smu-course-cover', 'alt' => '', 'loading' => 'lazy',
-            ]) : '';
-            $media = !empty($target['playable']) || in_array($target['kind'], ['media', 'video', 'audio'], true);
-            if ($picture && (!$media || $profile['play'])) {
-                $glyph = $media ? 'fa-play' : 'fa-arrow-up-right-from-square';
-                $play = html_writer::tag('i', '', ['class' => 'fa ' . $glyph, 'aria-hidden' => 'true']);
-                $picture = html_writer::div(
-                    $picture . html_writer::span($play, 'btn btn-primary smu-launch-circle smu-play-overlay'),
-                    'smu-cover-stage',
-                );
-            }
             $cover = '';
-            if ($picture) {
-                $cover = html_writer::link($action, $picture, $attributes + [
-                    'class' => 'smu-course-cover-link',
-                    'aria-label' => $name . ' · ' . $actionlabel,
+            if ($poster) {
+                $media = !empty($target['playable']) || in_array($target['kind'], ['media', 'video', 'audio'], true);
+                $picture = html_writer::empty_tag('img', [
+                    'src' => $poster,
+                    'class' => 'img-fluid w-100 d-block',
+                    'data-region' => 'cover-image',
+                    'alt' => '',
+                    'loading' => 'lazy',
                 ]);
+                if (!$media || $profile['play']) {
+                    $icon = $renderer->render_from_template('mod_smarturl/launch_icon', ['playable' => $media]);
+                    $picture .= html_writer::span($icon, 'btn btn-primary btn-icon btn-lg', [
+                        'data-region' => 'launch',
+                    ]);
+                }
+                // The name of the activity is the link of the resource, as in a link of Moodle. The cover is the same link for
+                // those who point at it, so it is left out of the keyboard and of assistive technology while the name shows.
+                $cover = html_writer::link($action, $picture, $attributes + [
+                    'class' => 'd-block rounded',
+                    'data-action' => 'launch',
+                ] + ($titlehidden
+                    ? ['aria-label' => $name . ' · ' . $actionlabel]
+                    : ['tabindex' => '-1', 'aria-hidden' => 'true']));
             }
+            // A resource with no cover has no second way in: its name is the link. A button stands in only when the name is hidden.
             $actions = '';
-            if (!$picture) {
+            if (!$cover && $titlehidden) {
                 $actions = html_writer::link($action, $actionlabel, $attributes + ['class' => 'btn btn-primary btn-sm']);
             }
-            $parts[] = $renderer->course_card([
-                'cover' => $cover,
-                'hasbody' => $actions !== '',
-                'tools' => $renderer->resource_tools($fields, true, '', $courseintro),
-                'actions' => $actions,
-            ]);
+            // Over the cover when there is one. Otherwise beside the name when the resource draws its own head, or on a line of
+            // its own under the name Moodle draws.
+            $tools = $renderer->resource_tools($fields, $courseintro, $cover ? 'cover' : 'title');
+            if (!$cover && !$titlehidden) {
+                $titletools = $tools;
+                $tools = '';
+            }
+            if ($cover || $actions !== '' || $tools !== '') {
+                $parts[] = $renderer->course_card(['cover' => $cover, 'tools' => $tools, 'actions' => $actions]);
+            }
         }
         if ($launch === 'INLINE' && $target['kind'] !== 'link') {
             $embed = viewer_data::player_markup($target, $name, (int)$cm->id, $profile['deferred']);
-            $preview = new \mod_smarturl\output\course_preview((int)$cm->id, $embed);
-            $parts[] = $PAGE->get_renderer('mod_smarturl')->render($preview);
+            $preview = new \mod_smarturl\output\course_preview((int)$cm->id, $embed, viewer_data::aspect_ratio($instance));
+            $parts[] = $renderer->render($preview);
         }
     }
-    if ($profile['course'] === 'LINK' && ($fields || trim($courseintro) !== '')) {
-        $parts[] = html_writer::div($renderer->resource_tools($fields, false, '', $courseintro), 'smu-course-inline-tools');
+    // As Moodle shows the description of an activity, under its name, with the metadata as chips.
+    $summary = $profile['course'] === 'LINK' ? $renderer->resource_summary($fields, $courseintro) : '';
+    $header = '';
+    if ($ownheader && !$titlehidden) {
+        $header = $renderer->course_title([
+            'name' => $name,
+            'url' => $action->out(false),
+            'attributes' => $attributes,
+            'iconurl' => $iconhidden ? '' : $cm->get_icon_url()->out(false),
+            'purpose' => (string)plugin_supports('mod', 'smarturl', FEATURE_MOD_PURPOSE, MOD_PURPOSE_CONTENT),
+            'tools' => $titletools,
+        ]);
+        $titletools = '';
     }
+    $body = $header;
     if ($parts) {
-        $cm->set_after_link(html_writer::div(implode('', $parts), 'smu-course-presentation'));
+        $body .= html_writer::div(implode('', $parts), 'd-grid gap-2');
+    }
+    if ($titletools !== '') {
+        $body .= html_writer::div($titletools, '', ['data-region' => 'title-tools']);
+    }
+    if ($ownheader) {
+        $content = $body !== '' ? html_writer::div($body, 'mod-smarturl d-grid gap-2', ['data-region' => 'course-resource']) : '';
+        if ($content . $summary !== '') {
+            $cm->set_content($content . $summary, true);
+        }
+        return;
+    }
+    if ($summary !== '') {
+        $cm->set_content($summary, true);
+    }
+    if ($body !== '') {
+        $cm->set_after_link(html_writer::div($body, 'mod-smarturl my-2 d-grid gap-2', ['data-region' => 'course-resource']));
     }
 }
 

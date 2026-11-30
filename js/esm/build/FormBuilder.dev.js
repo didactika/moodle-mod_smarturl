@@ -13,6 +13,7 @@ import { Fragment, jsxDEV } from "react/jsx-dev-runtime";
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 import { useEffect, useMemo, useState } from "react";
+import Pix from "./components/common/Pix";
 const makeId = /* @__PURE__ */ __name(() => `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`, "makeId");
 const createEmptyRow = /* @__PURE__ */ __name(() => ({
   id: makeId(),
@@ -22,7 +23,7 @@ const createEmptyRow = /* @__PURE__ */ __name(() => ({
   customKey: "",
   value: ""
 }), "createEmptyRow");
-const FormBuilder = /* @__PURE__ */ __name(({ kind, initialRows, catalog, locked, strings }) => {
+const FormBuilder = /* @__PURE__ */ __name(({ kind, initialRows, catalog, locked, strings, icons }) => {
   const knownKeys = useMemo(() => new Set(catalog.map((c) => c.shortname)), [catalog]);
   const [rows, setRows] = useState(() => {
     if (!Array.isArray(initialRows) || initialRows.length === 0) {
@@ -75,7 +76,7 @@ const FormBuilder = /* @__PURE__ */ __name(({ kind, initialRows, catalog, locked
   const serialized = useMemo(() => {
     if (kind === "params") {
       return JSON.stringify(
-        rows.filter((r) => r.key.trim() !== "" && (r.varName === "__static__" ? r.value.trim() !== "" : r.varName.trim() !== "")).map((r) => r.varName === "__static__" ? { param: r.key.trim(), mode: "static", var: "", value: r.value.trim() } : { param: r.key.trim(), mode: "def", var: r.varName.trim(), value: "" })
+        rows.filter((r) => r.key.trim() !== "" && (r.varName === "__static__" ? r.value.trim() !== "" : r.varName.trim() !== "")).map((r) => r.varName === "__static__" ? { param: r.key.trim(), mode: "static", "var": "", value: r.value.trim() } : { param: r.key.trim(), mode: "def", "var": r.varName.trim(), value: "" })
       );
     }
     return JSON.stringify(
@@ -123,6 +124,88 @@ const FormBuilder = /* @__PURE__ */ __name(({ kind, initialRows, catalog, locked
     }
     setRows((prev) => prev.length <= 1 ? [createEmptyRow()] : prev.filter((r) => r.id !== id));
   }, "removeRow");
+  const valueControl = /* @__PURE__ */ __name((row, datatype) => {
+    const change = /* @__PURE__ */ __name((value) => updateRow(row.id, { value }), "change");
+    if (datatype === "BOOLEAN") {
+      return /* @__PURE__ */ jsxDEV(
+        "select",
+        {
+          className: "form-select",
+          "aria-label": strings.metavalue,
+          "data-field": "value",
+          disabled: locked,
+          value: row.value,
+          onChange: (e) => change(e.target.value),
+          children: [
+            /* @__PURE__ */ jsxDEV("option", { value: "", children: strings.metavalue }, void 0, false, {
+              fileName: "public/mod/smarturl/js/esm/src/FormBuilder.tsx",
+              lineNumber: 191,
+              columnNumber: 17
+            }),
+            /* @__PURE__ */ jsxDEV("option", { value: "1", children: strings.yes }, void 0, false, {
+              fileName: "public/mod/smarturl/js/esm/src/FormBuilder.tsx",
+              lineNumber: 192,
+              columnNumber: 17
+            }),
+            /* @__PURE__ */ jsxDEV("option", { value: "0", children: strings.no }, void 0, false, {
+              fileName: "public/mod/smarturl/js/esm/src/FormBuilder.tsx",
+              lineNumber: 193,
+              columnNumber: 17
+            })
+          ]
+        },
+        void 0,
+        true,
+        {
+          fileName: "public/mod/smarturl/js/esm/src/FormBuilder.tsx",
+          lineNumber: 189,
+          columnNumber: 20
+        }
+      );
+    }
+    if (datatype === "MULTILINE") {
+      return /* @__PURE__ */ jsxDEV(
+        "textarea",
+        {
+          className: "form-control",
+          "aria-label": strings.metavalue,
+          "data-field": "value",
+          disabled: locked,
+          value: row.value,
+          onChange: (e) => change(e.target.value)
+        },
+        void 0,
+        false,
+        {
+          fileName: "public/mod/smarturl/js/esm/src/FormBuilder.tsx",
+          lineNumber: 197,
+          columnNumber: 20
+        }
+      );
+    }
+    const types = { DATE: "date", NUMBER: "number" };
+    return /* @__PURE__ */ jsxDEV(
+      "input",
+      {
+        type: types[datatype ?? ""] ?? "text",
+        step: "any",
+        className: "form-control",
+        "data-field": "value",
+        "aria-label": strings.metavalue,
+        placeholder: strings.metavalue,
+        value: row.value,
+        disabled: locked,
+        onChange: (e) => change(e.target.value)
+      },
+      void 0,
+      false,
+      {
+        fileName: "public/mod/smarturl/js/esm/src/FormBuilder.tsx",
+        lineNumber: 201,
+        columnNumber: 16
+      }
+    );
+  }, "valueControl");
   const previewUrl = useMemo(() => {
     if (kind !== "params") {
       return "";
@@ -141,18 +224,18 @@ const FormBuilder = /* @__PURE__ */ __name(({ kind, initialRows, catalog, locked
     const sep = baseUrl.includes("?") ? "&" : "?";
     return `${baseUrl || "https://..."}${sep}${query.join("&")}`;
   }, [kind, baseUrl, rows]);
-  return /* @__PURE__ */ jsxDEV("div", { className: "smu-form-builder", children: [
-    /* @__PURE__ */ jsxDEV("div", { className: "smu-builder-rows", children: rows.map((row) => {
+  return /* @__PURE__ */ jsxDEV("div", { className: "d-grid gap-3", "data-region": "builder", children: [
+    /* @__PURE__ */ jsxDEV("div", { className: "d-grid gap-2", "data-region": "rows", children: rows.map((row) => {
       const metaDef = kind === "metadata" ? catalog.find((c) => c.shortname === row.key) : void 0;
       const showStatic = kind === "params" && row.varName === "__static__";
       const showCustomKey = kind === "metadata" && row.key === "__custom__";
-      return /* @__PURE__ */ jsxDEV("div", { className: "smu-builder-row", children: [
+      return /* @__PURE__ */ jsxDEV("div", { className: "d-flex flex-wrap align-items-center gap-2", "data-region": "row", children: [
         kind === "params" ? /* @__PURE__ */ jsxDEV(Fragment, { children: [
           /* @__PURE__ */ jsxDEV(
             "input",
             {
               type: "text",
-              className: "form-control smu-builder-input",
+              className: "form-control",
               "aria-label": strings.paramqueryname,
               placeholder: strings.paramqueryname ?? "Parameter name (e.g. uid)",
               value: row.key,
@@ -163,14 +246,14 @@ const FormBuilder = /* @__PURE__ */ __name(({ kind, initialRows, catalog, locked
             false,
             {
               fileName: "public/mod/smarturl/js/esm/src/FormBuilder.tsx",
-              lineNumber: 202,
+              lineNumber: 237,
               columnNumber: 37
             }
           ),
           /* @__PURE__ */ jsxDEV(
             "select",
             {
-              className: "form-select smu-builder-select",
+              className: "form-select",
               "aria-label": strings.paramchoose,
               value: row.varName,
               disabled: locked,
@@ -185,7 +268,7 @@ const FormBuilder = /* @__PURE__ */ __name(({ kind, initialRows, catalog, locked
               children: [
                 /* @__PURE__ */ jsxDEV("option", { value: "", children: strings.paramchoose ?? "Choose variable..." }, void 0, false, {
                   fileName: "public/mod/smarturl/js/esm/src/FormBuilder.tsx",
-                  lineNumber: 225,
+                  lineNumber: 260,
                   columnNumber: 41
                 }),
                 catalog.map((def) => /* @__PURE__ */ jsxDEV("option", { value: def.shortname, children: [
@@ -195,12 +278,12 @@ const FormBuilder = /* @__PURE__ */ __name(({ kind, initialRows, catalog, locked
                   ")"
                 ] }, def.shortname, true, {
                   fileName: "public/mod/smarturl/js/esm/src/FormBuilder.tsx",
-                  lineNumber: 227,
+                  lineNumber: 262,
                   columnNumber: 45
                 })),
                 /* @__PURE__ */ jsxDEV("option", { value: "__static__", children: strings.paramstatic ?? "Custom fixed value" }, void 0, false, {
                   fileName: "public/mod/smarturl/js/esm/src/FormBuilder.tsx",
-                  lineNumber: 231,
+                  lineNumber: 266,
                   columnNumber: 41
                 })
               ]
@@ -209,7 +292,7 @@ const FormBuilder = /* @__PURE__ */ __name(({ kind, initialRows, catalog, locked
             true,
             {
               fileName: "public/mod/smarturl/js/esm/src/FormBuilder.tsx",
-              lineNumber: 211,
+              lineNumber: 246,
               columnNumber: 37
             }
           ),
@@ -217,9 +300,10 @@ const FormBuilder = /* @__PURE__ */ __name(({ kind, initialRows, catalog, locked
             "input",
             {
               type: "text",
-              className: "form-control smu-builder-input",
+              className: "form-control",
               "aria-label": strings.paramstatic,
               placeholder: strings.paramstatic ?? "Fixed value",
+              "data-field": "value",
               value: row.value,
               disabled: locked,
               onChange: (e) => updateRow(row.id, { value: e.target.value })
@@ -228,19 +312,19 @@ const FormBuilder = /* @__PURE__ */ __name(({ kind, initialRows, catalog, locked
             false,
             {
               fileName: "public/mod/smarturl/js/esm/src/FormBuilder.tsx",
-              lineNumber: 234,
+              lineNumber: 269,
               columnNumber: 41
             }
           )
         ] }, void 0, true, {
           fileName: "public/mod/smarturl/js/esm/src/FormBuilder.tsx",
-          lineNumber: 201,
+          lineNumber: 236,
           columnNumber: 33
         }) : /* @__PURE__ */ jsxDEV(Fragment, { children: [
           /* @__PURE__ */ jsxDEV(
             "select",
             {
-              className: "form-select smu-builder-select",
+              className: "form-select",
               "aria-label": strings.choose,
               value: row.key,
               disabled: locked,
@@ -248,21 +332,21 @@ const FormBuilder = /* @__PURE__ */ __name(({ kind, initialRows, catalog, locked
               children: [
                 /* @__PURE__ */ jsxDEV("option", { value: "", children: strings.choose ?? "Choose metadata field..." }, void 0, false, {
                   fileName: "public/mod/smarturl/js/esm/src/FormBuilder.tsx",
-                  lineNumber: 254,
+                  lineNumber: 290,
                   columnNumber: 41
                 }),
                 groupedMeta.map(([group, items]) => /* @__PURE__ */ jsxDEV("optgroup", { label: group, children: items.map((mt) => /* @__PURE__ */ jsxDEV("option", { value: mt.shortname, children: mt.name }, mt.shortname, false, {
                   fileName: "public/mod/smarturl/js/esm/src/FormBuilder.tsx",
-                  lineNumber: 258,
+                  lineNumber: 294,
                   columnNumber: 53
                 })) }, group, false, {
                   fileName: "public/mod/smarturl/js/esm/src/FormBuilder.tsx",
-                  lineNumber: 256,
+                  lineNumber: 292,
                   columnNumber: 45
                 })),
                 /* @__PURE__ */ jsxDEV("option", { value: "__custom__", children: strings.customkey ?? "Custom field name..." }, void 0, false, {
                   fileName: "public/mod/smarturl/js/esm/src/FormBuilder.tsx",
-                  lineNumber: 264,
+                  lineNumber: 300,
                   columnNumber: 41
                 })
               ]
@@ -271,7 +355,7 @@ const FormBuilder = /* @__PURE__ */ __name(({ kind, initialRows, catalog, locked
             true,
             {
               fileName: "public/mod/smarturl/js/esm/src/FormBuilder.tsx",
-              lineNumber: 247,
+              lineNumber: 283,
               columnNumber: 37
             }
           ),
@@ -279,7 +363,7 @@ const FormBuilder = /* @__PURE__ */ __name(({ kind, initialRows, catalog, locked
             "input",
             {
               type: "text",
-              className: "form-control smu-builder-input",
+              className: "form-control",
               "aria-label": strings.customkey,
               placeholder: strings.customkey ?? "custom_key",
               value: row.customKey,
@@ -290,105 +374,37 @@ const FormBuilder = /* @__PURE__ */ __name(({ kind, initialRows, catalog, locked
             false,
             {
               fileName: "public/mod/smarturl/js/esm/src/FormBuilder.tsx",
-              lineNumber: 267,
+              lineNumber: 303,
               columnNumber: 41
             }
           ),
-          metaDef?.datatype === "BOOLEAN" ? /* @__PURE__ */ jsxDEV(
-            "select",
-            {
-              className: "form-select smu-builder-select",
-              "aria-label": strings.metavalue,
-              disabled: locked,
-              value: row.value,
-              onChange: (e) => updateRow(row.id, { value: e.target.value }),
-              children: [
-                /* @__PURE__ */ jsxDEV("option", { value: "", children: strings.metavalue }, void 0, false, {
-                  fileName: "public/mod/smarturl/js/esm/src/FormBuilder.tsx",
-                  lineNumber: 280,
-                  columnNumber: 45
-                }),
-                /* @__PURE__ */ jsxDEV("option", { value: "1", children: strings.yes }, void 0, false, {
-                  fileName: "public/mod/smarturl/js/esm/src/FormBuilder.tsx",
-                  lineNumber: 281,
-                  columnNumber: 45
-                }),
-                /* @__PURE__ */ jsxDEV("option", { value: "0", children: strings.no }, void 0, false, {
-                  fileName: "public/mod/smarturl/js/esm/src/FormBuilder.tsx",
-                  lineNumber: 282,
-                  columnNumber: 45
-                })
-              ]
-            },
-            void 0,
-            true,
-            {
-              fileName: "public/mod/smarturl/js/esm/src/FormBuilder.tsx",
-              lineNumber: 278,
-              columnNumber: 41
-            }
-          ) : metaDef?.datatype === "MULTILINE" ? /* @__PURE__ */ jsxDEV(
-            "textarea",
-            {
-              className: "form-control smu-builder-val",
-              "aria-label": strings.metavalue,
-              disabled: locked,
-              value: row.value,
-              onChange: (e) => updateRow(row.id, { value: e.target.value })
-            },
-            void 0,
-            false,
-            {
-              fileName: "public/mod/smarturl/js/esm/src/FormBuilder.tsx",
-              lineNumber: 285,
-              columnNumber: 41
-            }
-          ) : /* @__PURE__ */ jsxDEV(
-            "input",
-            {
-              type: metaDef?.datatype === "DATE" ? "date" : metaDef?.datatype === "NUMBER" ? "number" : "text",
-              step: "any",
-              className: "form-control smu-builder-input smu-builder-val",
-              "aria-label": strings.metavalue,
-              placeholder: strings.metavalue,
-              value: row.value,
-              disabled: locked,
-              onChange: (e) => updateRow(row.id, { value: e.target.value })
-            },
-            void 0,
-            false,
-            {
-              fileName: "public/mod/smarturl/js/esm/src/FormBuilder.tsx",
-              lineNumber: 288,
-              columnNumber: 41
-            }
-          )
+          valueControl(row, metaDef?.datatype)
         ] }, void 0, true, {
           fileName: "public/mod/smarturl/js/esm/src/FormBuilder.tsx",
-          lineNumber: 246,
+          lineNumber: 282,
           columnNumber: 33
         }),
-        /* @__PURE__ */ jsxDEV("div", { className: "smu-row-actions", children: [
+        /* @__PURE__ */ jsxDEV("div", { className: "d-flex align-items-center flex-shrink-0", "data-region": "row-actions", children: [
           /* @__PURE__ */ jsxDEV(
             "button",
             {
               type: "button",
-              className: "btn btn-outline-secondary smu-iconpill tone-primary",
+              className: "btn btn-link btn-icon text-primary",
               disabled: locked,
               "aria-label": strings.addrow ?? "Add row",
               title: strings.addrow ?? "Add row",
               onClick: () => insertRowAfter(row.id),
-              children: /* @__PURE__ */ jsxDEV("i", { className: "fa fa-plus", "aria-hidden": "true" }, void 0, false, {
+              children: /* @__PURE__ */ jsxDEV(Pix, { html: icons.add }, void 0, false, {
                 fileName: "public/mod/smarturl/js/esm/src/FormBuilder.tsx",
-                lineNumber: 305,
-                columnNumber: 37
+                lineNumber: 320,
+                columnNumber: 76
               })
             },
             void 0,
             false,
             {
               fileName: "public/mod/smarturl/js/esm/src/FormBuilder.tsx",
-              lineNumber: 297,
+              lineNumber: 318,
               columnNumber: 33
             }
           ),
@@ -396,59 +412,63 @@ const FormBuilder = /* @__PURE__ */ __name(({ kind, initialRows, catalog, locked
             "button",
             {
               type: "button",
-              className: "btn btn-outline-secondary smu-iconpill tone-danger",
+              className: "btn btn-link btn-icon text-danger",
               disabled: locked,
               "aria-label": strings.removerow ?? "Remove row",
               title: strings.removerow ?? "Remove row",
               onClick: () => removeRow(row.id),
-              children: /* @__PURE__ */ jsxDEV("i", { className: "fa fa-trash", "aria-hidden": "true" }, void 0, false, {
+              children: /* @__PURE__ */ jsxDEV(Pix, { html: icons.remove }, void 0, false, {
                 fileName: "public/mod/smarturl/js/esm/src/FormBuilder.tsx",
-                lineNumber: 315,
-                columnNumber: 37
+                lineNumber: 323,
+                columnNumber: 71
               })
             },
             void 0,
             false,
             {
               fileName: "public/mod/smarturl/js/esm/src/FormBuilder.tsx",
-              lineNumber: 307,
+              lineNumber: 321,
               columnNumber: 33
             }
           )
         ] }, void 0, true, {
           fileName: "public/mod/smarturl/js/esm/src/FormBuilder.tsx",
-          lineNumber: 296,
+          lineNumber: 317,
           columnNumber: 29
         })
       ] }, row.id, true, {
         fileName: "public/mod/smarturl/js/esm/src/FormBuilder.tsx",
-        lineNumber: 199,
+        lineNumber: 234,
         columnNumber: 25
       });
     }) }, void 0, false, {
       fileName: "public/mod/smarturl/js/esm/src/FormBuilder.tsx",
-      lineNumber: 192,
+      lineNumber: 227,
       columnNumber: 13
     }),
-    kind === "params" && previewUrl && /* @__PURE__ */ jsxDEV("div", { className: "smu-live-preview", children: [
-      /* @__PURE__ */ jsxDEV("span", { className: "smu-live-preview-label", children: strings.previewlabel ?? "Resolved URL preview:" }, void 0, false, {
+    kind === "params" && previewUrl && /* @__PURE__ */ jsxDEV("div", { "data-region": "preview", children: /* @__PURE__ */ jsxDEV("div", { className: "d-flex flex-wrap align-items-baseline gap-2 px-3 py-2 small bg-light border rounded", children: [
+      /* @__PURE__ */ jsxDEV("span", { className: "fw-bold text-body-secondary", children: strings.previewlabel ?? "Resolved URL preview:" }, void 0, false, {
         fileName: "public/mod/smarturl/js/esm/src/FormBuilder.tsx",
-        lineNumber: 325,
+        lineNumber: 332,
         columnNumber: 21
       }),
-      /* @__PURE__ */ jsxDEV("code", { children: previewUrl }, void 0, false, {
+      /* @__PURE__ */ jsxDEV("code", { className: "text-break", children: previewUrl }, void 0, false, {
         fileName: "public/mod/smarturl/js/esm/src/FormBuilder.tsx",
-        lineNumber: 326,
+        lineNumber: 333,
         columnNumber: 21
       })
     ] }, void 0, true, {
       fileName: "public/mod/smarturl/js/esm/src/FormBuilder.tsx",
-      lineNumber: 324,
+      lineNumber: 331,
       columnNumber: 17
+    }) }, void 0, false, {
+      fileName: "public/mod/smarturl/js/esm/src/FormBuilder.tsx",
+      lineNumber: 330,
+      columnNumber: 49
     })
   ] }, void 0, true, {
     fileName: "public/mod/smarturl/js/esm/src/FormBuilder.tsx",
-    lineNumber: 190,
+    lineNumber: 226,
     columnNumber: 9
   });
 }, "FormBuilder");

@@ -77,16 +77,6 @@ class renderer extends plugin_renderer_base {
     }
 
     /**
-     * Provides the theme hook for the site settings controls.
-     *
-     * @param settings_controls $page Presentation data.
-     * @return string
-     */
-    protected function render_settings_controls(settings_controls $page): string {
-        return $this->render_react_component($page->get_react_component_name(), $page->get_react_component_props($this));
-    }
-
-    /**
      * Renders the resource card on a course page.
      *
      * @param array $data Course card template data.
@@ -94,6 +84,26 @@ class renderer extends plugin_renderer_base {
      */
     public function course_card(array $data): string {
         return $this->render_from_template('mod_smarturl/course_card', $data);
+    }
+
+    /**
+     * Renders the head a resource draws for itself in a course when it hides the name or the icon Moodle would draw.
+     *
+     * @param array $data The name, the address and its attributes, the icon (empty for none), its purpose and the tools.
+     * @return string
+     */
+    public function course_title(array $data): string {
+        $icon = '';
+        if ($data['iconurl'] !== '') {
+            $icon = \html_writer::div(
+                \html_writer::empty_tag('img', ['src' => $data['iconurl'], 'class' => 'activityicon', 'alt' => '']),
+                'activityiconcontainer smaller ' . s($data['purpose'])
+            );
+        }
+        $link = \html_writer::link($data['url'], s($data['name']), $data['attributes'] + ['class' => 'fw-bold']);
+        return \html_writer::div($icon . $link . $data['tools'], 'd-flex align-items-center gap-2', [
+            'data-region' => 'course-title',
+        ]);
     }
 
     /**
@@ -107,27 +117,52 @@ class renderer extends plugin_renderer_base {
     }
 
     /**
-     * Renders information and completion tools at the resource.
+     * Renders the button and dialog content for resource information.
      *
      * @param array $fields Visible resource metadata.
-     * @param bool $course Whether this is a course item.
-     * @param string $completion Moodle completion controls.
      * @param string $description Formatted course resource description.
+     * @param string $placement Where it sits: 'cover' over the cover image, or 'title' beside the name or under it.
      * @return string
      */
-    public function resource_tools(array $fields, bool $course = false, string $completion = '', string $description = ''): string {
-        if (!$fields && !$course && $completion === '' && $description === '') {
+    public function resource_tools(array $fields, string $description = '', string $placement = 'title'): string {
+        if (!$fields && trim($description) === '') {
             return '';
         }
         $data = [
+            'placement' => $placement === 'cover' ? 'cover' : 'title',
             'detailhtml' => $this->resource_details($fields, $description),
             'details' => get_string('resourceinformation', 'smarturl'),
-            'hasfields' => !empty($fields) || trim($description) !== '',
-            'completion' => $completion,
-            'course' => $course,
+            'mount' => $this->render_react_component('mod_smarturl/ResourceTools', (object)[]),
         ];
-        return $this->render_from_template('mod_smarturl/resource_tools', $data)
-            . $this->render_react_component('mod_smarturl/ResourceTools', (object)[]);
+        return $this->render_from_template('mod_smarturl/resource_tools', $data);
+    }
+
+    /**
+     * Renders what a resource of the link style shows under its name in a course: its description and its metadata as chips.
+     *
+     * @param array $fields Visible metadata.
+     * @param string $description Formatted resource description.
+     * @return string Empty when there is nothing to show.
+     */
+    public function resource_summary(array $fields, string $description = ''): string {
+        $chips = [];
+        foreach ($fields as $field) {
+            $value = (string)$field['value'];
+            if ($field['datatype'] === 'BOOLEAN') {
+                $value = get_string(in_array(strtolower($value), ['1', 'true', 'yes', 'si'], true) ? 'yes' : 'no');
+            }
+            if ($value !== '') {
+                $chips[] = ['label' => $field['label'], 'value' => $value];
+            }
+        }
+        if ($chips === [] && trim($description) === '') {
+            return '';
+        }
+        return $this->render_from_template('mod_smarturl/resource_summary', [
+            'description' => $description,
+            'haschips' => $chips !== [],
+            'chips' => $chips,
+        ]);
     }
 
     /**
@@ -159,28 +194,5 @@ class renderer extends plugin_renderer_base {
             'description' => $description,
             'descriptionlabel' => get_string('description'),
         ]);
-    }
-
-    /**
-     * Gets the native completion data for the compact activity tools.
-     *
-     * @param \cm_info $cm Activity information.
-     * @param int $userid Current user.
-     * @return string
-     */
-    public function completion_tools(\cm_info $cm, int $userid): string {
-        $output = new \core_course\output\completion_status($cm, $userid);
-        $data = $output->export_for_template($this);
-        if (empty($data['hascompletion']) || empty($data['uservisible'])) {
-            return '';
-        }
-        if (!empty($data['showmanualcompletion'])) {
-            return \core_courseformat\local\linearnavigationsettings::show_navigation_footer($this->page)
-                ? '' : $this->render_from_template('core_course/completion_manual', $data);
-        }
-        if (empty($data['completiondetails'])) {
-            return '';
-        }
-        return $this->render_from_template('mod_smarturl/compact_completion', $data);
     }
 }

@@ -75,6 +75,7 @@ final class preview_widget implements react_component_renderable, \renderable {
             'previewcurrentlanguage' => get_string('previewcurrentlanguage', 'smarturl'),
             'translationlanguage' => get_string('translationlanguage', 'smarturl'),
             'closepreview' => get_string('closepreview', 'smarturl'),
+            'previewicon' => $renderer->pix_icon('t/preview', ''),
         ];
     }
 }

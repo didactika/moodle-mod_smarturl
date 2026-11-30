@@ -21,6 +21,7 @@ import CataloguePager from "./components/admin/CataloguePager";
 import CatalogueSkeleton from "./components/admin/CatalogueSkeleton";
 import CatalogueTable from "./components/admin/CatalogueTable";
 import { useDebouncedValue } from "./hooks/useDebouncedValue";
+import { useSkeleton } from "./hooks/useSkeleton";
 import { hasStatus, pageOf, PAGE_SIZES, searched } from "./lib/catalogue";
 import { openSchemaModal } from "./lib/schemaModal";
 import { installSelectMenus } from "./lib/selectMenus";
@@ -45,6 +46,7 @@ const AdminConfig = /* @__PURE__ */ __name((props) => {
   const [perPage, setPerPage] = useState(PAGE_SIZES[0]);
   const [failure, setFailure] = useState(null);
   const [pending, startTransition] = useTransition();
+  const skeleton = useSkeleton(pending);
   const root = useRef(null);
   const debounced = useDebouncedValue(typed.trim(), SEARCH_DELAY);
   const query = typed.trim() ? debounced : "";
@@ -53,6 +55,7 @@ const AdminConfig = /* @__PURE__ */ __name((props) => {
   const matching = useMemo(() => found.filter((row) => hasStatus(row, status)), [found, status]);
   const count = matching.length;
   const view = pageOf(count, perPage, page);
+  const lastPage = Math.max(0, Math.ceil(count / view.span) - 1);
   const narrowed = Boolean(query || status);
   const range = t.pagerange.replace("{$a->from}", String(count ? view.offset + 1 : 0)).replace("{$a->to}", String(Math.min(view.offset + view.span, count))).replace("{$a->total}", String(count));
   useEffect(() => root.current ? installSelectMenus(root.current) : void 0, []);
@@ -114,7 +117,7 @@ const AdminConfig = /* @__PURE__ */ __name((props) => {
       false,
       {
         fileName: "public/mod/smarturl/js/esm/src/AdminConfig.tsx",
-        lineNumber: 129,
+        lineNumber: 132,
         columnNumber: 13
       }
     ),
@@ -146,7 +149,7 @@ const AdminConfig = /* @__PURE__ */ __name((props) => {
         false,
         {
           fileName: "public/mod/smarturl/js/esm/src/AdminConfig.tsx",
-          lineNumber: 138,
+          lineNumber: 141,
           columnNumber: 17
         }
       ),
@@ -154,7 +157,7 @@ const AdminConfig = /* @__PURE__ */ __name((props) => {
         failure && /* @__PURE__ */ jsxDEV("div", { className: "alert alert-danger", role: "alert", "data-region": "error", children: /* @__PURE__ */ jsxDEV("div", { className: "d-flex flex-wrap align-items-center justify-content-between gap-2", children: [
           /* @__PURE__ */ jsxDEV("span", { children: failure.message }, void 0, false, {
             fileName: "public/mod/smarturl/js/esm/src/AdminConfig.tsx",
-            lineNumber: 156,
+            lineNumber: 159,
             columnNumber: 29
           }),
           /* @__PURE__ */ jsxDEV(
@@ -170,20 +173,20 @@ const AdminConfig = /* @__PURE__ */ __name((props) => {
             false,
             {
               fileName: "public/mod/smarturl/js/esm/src/AdminConfig.tsx",
-              lineNumber: 157,
+              lineNumber: 160,
               columnNumber: 29
             }
           )
         ] }, void 0, true, {
           fileName: "public/mod/smarturl/js/esm/src/AdminConfig.tsx",
-          lineNumber: 155,
+          lineNumber: 158,
           columnNumber: 25
         }) }, void 0, false, {
           fileName: "public/mod/smarturl/js/esm/src/AdminConfig.tsx",
-          lineNumber: 154,
+          lineNumber: 157,
           columnNumber: 33
         }),
-        (count > 0 || pending) && /* @__PURE__ */ jsxDEV("div", { className: "table-responsive", "data-region": "tablewrap", "aria-busy": pending, children: pending ? /* @__PURE__ */ jsxDEV(
+        (count > 0 || skeleton) && /* @__PURE__ */ jsxDEV("div", { className: "table-responsive", "data-region": "tablewrap", "aria-busy": pending, children: skeleton ? /* @__PURE__ */ jsxDEV(
           CatalogueSkeleton,
           {
             section,
@@ -194,7 +197,7 @@ const AdminConfig = /* @__PURE__ */ __name((props) => {
           false,
           {
             fileName: "public/mod/smarturl/js/esm/src/AdminConfig.tsx",
-            lineNumber: 163,
+            lineNumber: 166,
             columnNumber: 31
           }
         ) : /* @__PURE__ */ jsxDEV(
@@ -210,15 +213,15 @@ const AdminConfig = /* @__PURE__ */ __name((props) => {
           false,
           {
             fileName: "public/mod/smarturl/js/esm/src/AdminConfig.tsx",
-            lineNumber: 165,
+            lineNumber: 168,
             columnNumber: 31
           }
         ) }, void 0, false, {
           fileName: "public/mod/smarturl/js/esm/src/AdminConfig.tsx",
-          lineNumber: 161,
-          columnNumber: 48
+          lineNumber: 164,
+          columnNumber: 49
         }),
-        !count && !pending && /* @__PURE__ */ jsxDEV("div", { "data-region": "empty", children: /* @__PURE__ */ jsxDEV(
+        !count && !skeleton && /* @__PURE__ */ jsxDEV("div", { "data-region": "empty", children: /* @__PURE__ */ jsxDEV(
           CatalogueEmpty,
           {
             section,
@@ -232,15 +235,15 @@ const AdminConfig = /* @__PURE__ */ __name((props) => {
           false,
           {
             fileName: "public/mod/smarturl/js/esm/src/AdminConfig.tsx",
-            lineNumber: 169,
+            lineNumber: 172,
             columnNumber: 25
           }
         ) }, void 0, false, {
           fileName: "public/mod/smarturl/js/esm/src/AdminConfig.tsx",
-          lineNumber: 168,
-          columnNumber: 44
+          lineNumber: 171,
+          columnNumber: 45
         }),
-        count > 0 && !pending && /* @__PURE__ */ jsxDEV("div", { className: "px-3 py-2", "data-region": "foot", children: /* @__PURE__ */ jsxDEV(
+        count > 0 && !skeleton && /* @__PURE__ */ jsxDEV("div", { className: "px-3 py-2", "data-region": "foot", children: /* @__PURE__ */ jsxDEV(
           CataloguePager,
           {
             sizes: view.sizes,
@@ -254,37 +257,42 @@ const AdminConfig = /* @__PURE__ */ __name((props) => {
               setPerPage(size);
               setPage(0);
             }),
-            onPage: (step) => update(() => setPage(view.current + step))
+            onPage: (move) => update(() => setPage({
+              first: 0,
+              prev: view.current - 1,
+              next: view.current + 1,
+              last: lastPage
+            }[move]))
           },
           void 0,
           false,
           {
             fileName: "public/mod/smarturl/js/esm/src/AdminConfig.tsx",
-            lineNumber: 174,
+            lineNumber: 177,
             columnNumber: 25
           }
         ) }, void 0, false, {
           fileName: "public/mod/smarturl/js/esm/src/AdminConfig.tsx",
-          lineNumber: 173,
-          columnNumber: 47
+          lineNumber: 176,
+          columnNumber: 48
         })
       ] }, void 0, true, {
         fileName: "public/mod/smarturl/js/esm/src/AdminConfig.tsx",
-        lineNumber: 153,
+        lineNumber: 156,
         columnNumber: 17
       })
     ] }, void 0, true, {
       fileName: "public/mod/smarturl/js/esm/src/AdminConfig.tsx",
-      lineNumber: 137,
+      lineNumber: 140,
       columnNumber: 13
     })
   ] }, void 0, true, {
     fileName: "public/mod/smarturl/js/esm/src/AdminConfig.tsx",
-    lineNumber: 128,
+    lineNumber: 131,
     columnNumber: 9
   }) }, void 0, false, {
     fileName: "public/mod/smarturl/js/esm/src/AdminConfig.tsx",
-    lineNumber: 127,
+    lineNumber: 130,
     columnNumber: 12
   });
 }, "AdminConfig");

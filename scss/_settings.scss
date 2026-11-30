@@ -2,14 +2,14 @@
 // Moodle is free software under the GNU General Public License, version 3 or later.
 
 // The settings pages of Smart URL and of its extensions, as the settings page of the Didactika design system
-// (https://moodle-design.didactika.org/es/patterns/settings-page/): sections as cards with their heading and what they
-// control, rows with the name and what it does next to the control, a hairline between rows, switches and a save bar
-// that appears with the first change. The script of the page lays the form out and marks it with data-region; without it
-// the page stays as Moodle draws it.
+// (https://moodle-design.didactika.org/en/patterns/settings-page/): each heading opens a section with its title and what it
+// controls, the rows are apart by a hairline with the name in the weight of a label, an on or off setting reads as a switch,
+// and the fields are those of the system (see _forms.scss). Moodle draws the page; only its look changes, through the id of
+// the body of these pages.
 // @copyright 2026 Didactika.org
 // @license https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
 
-#adminsettings.mod-smarturl[data-region="dd-settings"] {
+#{$smu-settings} {
     max-width: 64rem;
 
     & > .settingsform > h2 {
@@ -19,69 +19,45 @@
         letter-spacing: -.011em;
     }
 
-    & > .settingsform > fieldset {
-        display: grid;
-        gap: 1rem;
-        min-width: 0;
-        margin: 0;
-        padding: 0;
-        border: 0;
-    }
-
-    & [data-region="dd-settings-section"] {
-        border: 1px solid var(--dd-hairline);
-        border-radius: var(--dd-radius-lg);
-        background-color: var(--dd-surface);
-        box-shadow: var(--dd-shadow-sm);
-    }
-
-    & [data-region="dd-settings-section"] > .card-body {
-        padding: 1.25rem 1.5rem .5rem;
-    }
-
-    & [data-region="dd-settings-head"] h3 {
-        margin: 0;
+    // A heading opens a section: its title, what it controls, and a line above it that parts it from the section before.
+    & h3.main {
+        margin: 1.75rem 0 .25rem;
+        padding-top: 1.25rem;
+        border-top: 1px solid var(--dd-hairline);
         color: var(--dd-ink);
         font-size: 1.0625rem;
         font-weight: 700;
         line-height: 1.35;
     }
 
-    & [data-region="dd-settings-description"] {
-        margin: .25rem 0 .5rem;
+    & fieldset > h3.main:first-of-type {
+        margin-top: .5rem;
+        padding-top: 0;
+        border-top: 0;
+    }
+
+    & .formsettingheading {
+        margin: 0 0 .5rem;
         padding: 0;
         border: 0;
         background: none;
         color: var(--dd-muted);
         font-size: .875rem;
         line-height: 1.5;
+
+        & p:last-child {
+            margin-bottom: 0;
+        }
     }
 
-    & [data-region="dd-settings-description"] p:last-child {
-        margin-bottom: 0;
-    }
-
-    & [data-region="dd-settings-rows"] > .form-item {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) minmax(14rem, 22rem);
-        gap: .5rem 2rem;
-        align-items: start;
-        margin: 0;
-        padding: .875rem 0;
+    & .form-item {
+        margin-inline: 0;
+        padding-block: .875rem;
         border-top: 1px solid var(--dd-hairline);
     }
 
-    & [data-region="dd-settings-rows"] > .form-item:first-child {
+    & :is(h3.main, .formsettingheading) + .form-item {
         border-top: 0;
-    }
-
-    & [data-region="dd-settings-rows"] > .form-item > .form-label,
-    & [data-region="dd-settings-rows"] > .form-item > .form-setting {
-        width: auto;
-        max-width: none;
-        margin: 0;
-        padding: 0;
-        text-align: start;
     }
 
     & .form-item > .form-label > label,
@@ -99,16 +75,20 @@
         font-size: .75rem;
     }
 
-    & .form-item > .form-label > :is(.form-text, .form-description) {
-        margin-top: .25rem;
+    // What a setting does: Moodle 5.3 writes it under the control as the help text of a form (form-text).
+    & .form-item > .form-setting > .form-text {
+        margin-top: .375rem;
         color: var(--dd-muted);
         font-size: .8125rem;
-        font-weight: 400;
         line-height: 1.45;
-    }
 
-    & .form-item > .form-setting > :is(.form-text, .form-description):empty {
-        display: none;
+        & p:last-child {
+            margin-bottom: 0;
+        }
+
+        &:empty {
+            display: none;
+        }
     }
 
     & .form-defaultinfo {
@@ -117,62 +97,22 @@
         font-size: .75rem;
     }
 
-    & .form-control,
-    & .form-select,
-    & .custom-select,
-    & select.form-control,
-    & input[type="text"],
-    & input[type="password"],
-    & input[type="number"],
-    & textarea {
-        width: 100%;
-        max-width: 100%;
-        min-height: var(--dd-h);
-        padding: .4375rem .75rem;
-        border: 1px solid var(--dd-line);
-        border-radius: var(--dd-radius-sm);
-        background-color: var(--dd-surface);
-        box-shadow: none;
-        color: var(--dd-ink);
-        font-size: .9375rem;
-        line-height: 1.5;
-        transition: border-color var(--dd-ease), box-shadow var(--dd-ease);
+    & .form-setting :is(.form-control, .form-select, .custom-select, select, textarea, input[type="text"], input[type="password"], input[type="number"]) {
+        max-width: 28rem;
     }
 
-    & .form-select,
-    & .custom-select,
-    & select.form-control {
-        padding-right: 2.5rem;
-    }
-
-    & textarea {
+    & .form-setting textarea {
         min-height: 6rem;
         resize: vertical;
     }
 
-    & :is(.form-control, .form-select, .custom-select, input, textarea):hover:not(:disabled) {
-        border-color: var(--dd-line-hover);
-    }
-
-    & :is(.form-control, .form-select, .custom-select, input, textarea):focus {
-        border-color: var(--dd-primary);
-        outline: 0;
-        box-shadow: 0 0 0 3px var(--dd-ring);
-    }
-
     // A setting that is only on or off reads as a switch.
-    & [data-region="dd-switch"] {
-        display: flex;
-        align-items: center;
-        min-height: var(--dd-h);
-    }
-
-    & [data-region="dd-switch"] input[type="checkbox"] {
+    & .form-checkbox > input[type="checkbox"] {
         position: relative;
         flex: none;
         width: 2.5rem;
         height: 1.375rem;
-        margin: 0;
+        margin: .4375rem 0;
         border: 1.5px solid var(--dd-line);
         border-radius: 2rem;
         background-color: var(--dd-surface);
@@ -183,55 +123,25 @@
         cursor: pointer;
         appearance: none;
         transition: background-position var(--dd-ease), background-color var(--dd-ease), border-color var(--dd-ease);
-    }
 
-    & [data-region="dd-switch"] input[type="checkbox"]:checked {
-        border-color: var(--dd-primary);
-        background-color: var(--dd-primary);
-        background-image: radial-gradient(circle closest-side, #fff 0 62%, transparent 66%);
-        background-position: right center;
-    }
-
-    & [data-region="dd-switch"] input[type="checkbox"]:focus-visible {
-        outline: 0;
-        box-shadow: 0 0 0 3px var(--dd-ring);
-    }
-
-    // The bar that saves: it appears with the first change and sticks to the foot of the window.
-    & [data-region="dd-savebar"]:not([hidden]) {
-        position: sticky;
-        bottom: 1.5rem;
-        z-index: 3;
-        display: flex;
-        flex-flow: row wrap;
-        align-items: center;
-        gap: .5rem 1rem;
-        margin-top: 1rem;
-        padding: .5rem .5rem .5rem 1.25rem;
-        border: 1px solid var(--dd-hairline);
-        border-radius: var(--dd-radius-lg);
-        background-color: var(--dd-surface);
-        box-shadow: var(--dd-shadow-md);
-    }
-
-    & [data-region="dd-savebar"] > [role="status"] {
-        margin-right: auto;
-        color: var(--dd-ink);
-        font-weight: 600;
-    }
-
-    @media (max-width: 767.98px) {
-        & [data-region="dd-settings-rows"] > .form-item {
-            grid-template-columns: minmax(0, 1fr);
+        &:checked {
+            border-color: var(--dd-primary);
+            background-color: var(--dd-primary);
+            background-image: radial-gradient(circle closest-side, #fff 0 62%, transparent 66%);
+            background-position: right center;
         }
 
-        & [data-region="dd-settings-section"] > .card-body {
-            padding-inline: 1rem;
+        &:focus {
+            outline: 0;
         }
 
-        & [data-region="dd-savebar"]:not([hidden]) {
-            bottom: .75rem;
-            justify-content: center;
+        &:focus-visible {
+            box-shadow: 0 0 0 3px var(--dd-ring);
+        }
+
+        &:disabled {
+            cursor: default;
+            opacity: .5;
         }
     }
 }

@@ -10,6 +10,7 @@
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 import {useEffect, useMemo, useState} from 'react';
+import Pix from './components/common/Pix';
 
 interface CatalogItem {
     shortname: string;
@@ -35,6 +36,7 @@ interface FormBuilderProps {
     catalog: CatalogItem[];
     locked: boolean;
     strings: Record<string, string>;
+    icons: {add: string; remove: string};
 }
 
 const makeId = (): string => `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
@@ -48,7 +50,13 @@ const createEmptyRow = (): BuilderRow => ({
     value: '',
 });
 
-const FormBuilder = ({kind, initialRows, catalog, locked, strings}: FormBuilderProps) => {
+/**
+ * Draws the rows of a builder and keeps the hidden field of the form up to date.
+ *
+ * @param props What the builder holds, what it can choose from, whether it is locked, its texts and its icons.
+ * @returns The builder.
+ */
+const FormBuilder = ({kind, initialRows, catalog, locked, strings, icons}: FormBuilderProps) => {
     const knownKeys = useMemo(() => new Set(catalog.map((c) => c.shortname)), [catalog]);
 
     const [rows, setRows] = useState<BuilderRow[]>(() => {
@@ -106,11 +114,12 @@ const FormBuilder = ({kind, initialRows, catalog, locked, strings}: FormBuilderP
         if (kind === 'params') {
             return JSON.stringify(
                 rows
-                    .filter((r) => r.key.trim() !== '' && (r.varName === '__static__' ? r.value.trim() !== '' : r.varName.trim() !== ''))
+                    .filter((r) => r.key.trim() !== ''
+                        && (r.varName === '__static__' ? r.value.trim() !== '' : r.varName.trim() !== ''))
                     .map((r) => (
                         r.varName === '__static__'
-                            ? {param: r.key.trim(), mode: 'static', var: '', value: r.value.trim()}
-                            : {param: r.key.trim(), mode: 'def', var: r.varName.trim(), value: ''}
+                            ? {param: r.key.trim(), mode: 'static', 'var': '', value: r.value.trim()}
+                            : {param: r.key.trim(), mode: 'def', 'var': r.varName.trim(), value: ''}
                     ))
             );
         }
@@ -167,6 +176,33 @@ const FormBuilder = ({kind, initialRows, catalog, locked, strings}: FormBuilderP
         setRows((prev) => (prev.length <= 1 ? [createEmptyRow()] : prev.filter((r) => r.id !== id)));
     };
 
+    /**
+     * Draws the field of the value of a resource field, as its type asks: yes or no, several lines, a date, a number or text.
+     *
+     * @param row The row.
+     * @param datatype The type of the field chosen in the row.
+     * @returns The field.
+     */
+    const valueControl = (row: BuilderRow, datatype?: string) => {
+        const change = (value: string) => updateRow(row.id, {value});
+        if (datatype === 'BOOLEAN') {
+            return <select className="form-select" aria-label={strings.metavalue} data-field="value" disabled={locked}
+                value={row.value} onChange={e => change(e.target.value)}>
+                <option value="">{strings.metavalue}</option>
+                <option value="1">{strings.yes}</option>
+                <option value="0">{strings.no}</option>
+            </select>;
+        }
+        if (datatype === 'MULTILINE') {
+            return <textarea className="form-control" aria-label={strings.metavalue} data-field="value" disabled={locked}
+                value={row.value} onChange={e => change(e.target.value)}/>;
+        }
+        const types: Record<string, string> = {DATE: 'date', NUMBER: 'number'};
+        return <input type={types[datatype ?? ''] ?? 'text'} step="any" className="form-control" data-field="value"
+            aria-label={strings.metavalue} placeholder={strings.metavalue} value={row.value} disabled={locked}
+            onChange={e => change(e.target.value)}/>;
+    };
+
     const previewUrl = useMemo(() => {
         if (kind !== 'params') {
             return '';
@@ -187,21 +223,20 @@ const FormBuilder = ({kind, initialRows, catalog, locked, strings}: FormBuilderP
     }, [kind, baseUrl, rows]);
 
     return (
-        <div className="smu-form-builder">
-
-            <div className="smu-builder-rows">
+        <div className="d-grid gap-3" data-region="builder">
+            <div className="d-grid gap-2" data-region="rows">
                 {rows.map((row) => {
                     const metaDef = kind === 'metadata' ? catalog.find((c) => c.shortname === row.key) : undefined;
                     const showStatic = kind === 'params' && row.varName === '__static__';
                     const showCustomKey = kind === 'metadata' && row.key === '__custom__';
 
                     return (
-                        <div key={row.id} className="smu-builder-row">
+                        <div key={row.id} className="d-flex flex-wrap align-items-center gap-2" data-region="row">
                             {kind === 'params' ? (
                                 <>
                                     <input
                                         type="text"
-                                        className="form-control smu-builder-input"
+                                        className="form-control"
                                         aria-label={strings.paramqueryname}
                                         placeholder={strings.paramqueryname ?? 'Parameter name (e.g. uid)'}
                                         value={row.key}
@@ -209,7 +244,7 @@ const FormBuilder = ({kind, initialRows, catalog, locked, strings}: FormBuilderP
                                         onChange={(e) => updateRow(row.id, {key: e.target.value})}
                                     />
                                     <select
-                                        className="form-select smu-builder-select"
+                                        className="form-select"
                                         aria-label={strings.paramchoose}
                                         value={row.varName}
                                         disabled={locked}
@@ -233,9 +268,10 @@ const FormBuilder = ({kind, initialRows, catalog, locked, strings}: FormBuilderP
                                     {showStatic && (
                                         <input
                                             type="text"
-                                            className="form-control smu-builder-input"
+                                            className="form-control"
                                             aria-label={strings.paramstatic}
                                             placeholder={strings.paramstatic ?? 'Fixed value'}
+                                            data-field="value"
                                             value={row.value}
                                             disabled={locked}
                                             onChange={(e) => updateRow(row.id, {value: e.target.value})}
@@ -245,7 +281,7 @@ const FormBuilder = ({kind, initialRows, catalog, locked, strings}: FormBuilderP
                             ) : (
                                 <>
                                     <select
-                                        className="form-select smu-builder-select"
+                                        className="form-select"
                                         aria-label={strings.choose}
                                         value={row.key}
                                         disabled={locked}
@@ -266,7 +302,7 @@ const FormBuilder = ({kind, initialRows, catalog, locked, strings}: FormBuilderP
                                     {showCustomKey && (
                                         <input
                                             type="text"
-                                            className="form-control smu-builder-input"
+                                            className="form-control"
                                             aria-label={strings.customkey}
                                             placeholder={strings.customkey ?? 'custom_key'}
                                             value={row.customKey}
@@ -274,58 +310,29 @@ const FormBuilder = ({kind, initialRows, catalog, locked, strings}: FormBuilderP
                                             onChange={(e) => updateRow(row.id, {customKey: e.target.value})}
                                         />
                                     )}
-                                    {metaDef?.datatype === 'BOOLEAN' ? (
-                                        <select className="form-select smu-builder-select" aria-label={strings.metavalue}
-                                            disabled={locked} value={row.value} onChange={e => updateRow(row.id, {value: e.target.value})}>
-                                            <option value="">{strings.metavalue}</option>
-                                            <option value="1">{strings.yes}</option>
-                                            <option value="0">{strings.no}</option>
-                                        </select>
-                                    ) : metaDef?.datatype === 'MULTILINE' ? (
-                                        <textarea className="form-control smu-builder-val" aria-label={strings.metavalue}
-                                            disabled={locked} value={row.value} onChange={e => updateRow(row.id, {value: e.target.value})}/>
-                                    ) : (
-                                        <input type={metaDef?.datatype === 'DATE' ? 'date' : metaDef?.datatype === 'NUMBER' ? 'number' : 'text'}
-                                            step="any" className="form-control smu-builder-input smu-builder-val"
-                                            aria-label={strings.metavalue} placeholder={strings.metavalue} value={row.value}
-                                            disabled={locked} onChange={e => updateRow(row.id, {value: e.target.value})}/>
-                                    )}
+                                    {valueControl(row, metaDef?.datatype)}
                                 </>
                             )}
 
-                            <div className="smu-row-actions">
-                                <button
-                                    type="button"
-                                    className="btn btn-outline-secondary smu-iconpill tone-primary"
-                                    disabled={locked}
-                                    aria-label={strings.addrow ?? 'Add row'}
-                                    title={strings.addrow ?? 'Add row'}
-                                    onClick={() => insertRowAfter(row.id)}
-                                >
-                                    <i className="fa fa-plus" aria-hidden="true"/>
-                                </button>
-                                <button
-                                    type="button"
-                                    className="btn btn-outline-secondary smu-iconpill tone-danger"
-                                    disabled={locked}
-                                    aria-label={strings.removerow ?? 'Remove row'}
-                                    title={strings.removerow ?? 'Remove row'}
-                                    onClick={() => removeRow(row.id)}
-                                >
-                                    <i className="fa fa-trash" aria-hidden="true"/>
-                                </button>
+                            <div className="d-flex align-items-center flex-shrink-0" data-region="row-actions">
+                                <button type="button" className="btn btn-link btn-icon text-primary" disabled={locked}
+                                    aria-label={strings.addrow ?? 'Add row'} title={strings.addrow ?? 'Add row'}
+                                    onClick={() => insertRowAfter(row.id)}><Pix html={icons.add}/></button>
+                                <button type="button" className="btn btn-link btn-icon text-danger" disabled={locked}
+                                    aria-label={strings.removerow ?? 'Remove row'} title={strings.removerow ?? 'Remove row'}
+                                    onClick={() => removeRow(row.id)}><Pix html={icons.remove}/></button>
                             </div>
                         </div>
                     );
                 })}
             </div>
 
-            {kind === 'params' && previewUrl && (
-                <div className="smu-live-preview">
-                    <span className="smu-live-preview-label">{strings.previewlabel ?? 'Resolved URL preview:'}</span>
-                    <code>{previewUrl}</code>
+            {kind === 'params' && previewUrl && <div data-region="preview">
+                <div className="d-flex flex-wrap align-items-baseline gap-2 px-3 py-2 small bg-light border rounded">
+                    <span className="fw-bold text-body-secondary">{strings.previewlabel ?? 'Resolved URL preview:'}</span>
+                    <code className="text-break">{previewUrl}</code>
                 </div>
-            )}
+            </div>}
         </div>
     );
 };

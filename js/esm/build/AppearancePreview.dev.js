@@ -5,12 +5,28 @@ import { Fragment, jsxDEV } from "react/jsx-dev-runtime";
  * This file is part of Moodle - https://moodle.org/
  * Moodle is free software under the GNU General Public License, version 3 or later.
  *
+ * The button of the activity form that previews the activity as it will look, in a Moodle dialog: on the course page, on its
+ * page or in its own window, in a language and at the width of a phone. It reads the form and changes nothing in it.
+ *
+ * @module     mod_smarturl/AppearancePreview
  * @copyright  2026 Didactika.org
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 import { useEffect, useId, useRef, useState } from "react";
 import MoodleModal from "./components/common/MoodleModal";
+import Pix from "./components/common/Pix";
 import { installSelectMenus } from "./lib/selectMenus";
+const DRAFT_FIELDS = [
+  "name",
+  "externalurl",
+  "parameters_json",
+  "metadata_json",
+  "thumbnail_url",
+  "poster_filemanager",
+  "aspect_ratio",
+  "introeditor[text]",
+  "introeditor[format]"
+];
 const AppearancePreview = /* @__PURE__ */ __name((props) => {
   const trigger = useRef(null);
   const iframe = useRef(null);
@@ -33,17 +49,7 @@ const AppearancePreview = /* @__PURE__ */ __name((props) => {
       if (name.startsWith("smu_") && name.endsWith("[]")) {
         const key = name.slice(0, -2);
         draft[key] = [...Array.isArray(draft[key]) ? draft[key] : [], value];
-      } else if (name.startsWith("smu_") || [
-        "name",
-        "externalurl",
-        "parameters_json",
-        "metadata_json",
-        "thumbnail_url",
-        "poster_filemanager",
-        "aspect_ratio",
-        "introeditor[text]",
-        "introeditor[format]"
-      ].includes(name)) {
+      } else if (name.startsWith("smu_") || DRAFT_FIELDS.includes(name)) {
         draft[name] = value;
       }
     }
@@ -71,57 +77,25 @@ const AppearancePreview = /* @__PURE__ */ __name((props) => {
     form.submit();
     form.remove();
   }, [open, previewPane, surface, language, props.url, props.courseid, props.cmid, props.sesskey]);
-  useEffect(() => {
-    const form = trigger.current?.closest("form");
-    if (!form) {
-      return void 0;
-    }
-    const field = /* @__PURE__ */ __name((name) => form.querySelector('[name="' + name + '"]'), "field");
-    const refresh = /* @__PURE__ */ __name(() => {
-      const course = field("smu_course")?.value;
-      const launch = field("smu_launch")?.value ?? "";
-      const useCard = course === "CARD" || course === "IMAGE";
-      const viewer = field("smu_viewer")?.value || "AUTO";
-      const href = field("externalurl")?.value ?? "";
-      const media = /(?:youtube\.com|youtu\.be|vimeo\.com|\.(?:mp4|webm|mp3|wav|ogg)(?:[?#]|$))/i.test(href);
-      const showCover = useCard || !launch.startsWith("EXTERNAL") && (viewer !== "AUTO" || !media) && viewer !== "EMBED";
-      const popup = ["VIEWERWINDOW", "EXTERNALWINDOW"].includes(launch);
-      ["popup_width", "popup_height"].forEach((name) => field(name)?.closest(".fitem")?.classList.toggle("d-none", !popup));
-      form.querySelector("[data-smu-cover-heading]")?.classList.toggle("d-none", !showCover);
-      ["smu_poster", "thumbnail_url", "poster_filemanager"].forEach((name) => {
-        field(name)?.closest(".fitem")?.classList.toggle("d-none", !showCover);
-      });
-      field("smu_play")?.closest(".fitem")?.classList.toggle("d-none", !useCard || !media);
-    }, "refresh");
-    form.addEventListener("change", refresh);
-    form.addEventListener("input", refresh);
-    refresh();
-    const cleanMenus = installSelectMenus(form);
-    return () => {
-      cleanMenus();
-      form.removeEventListener("change", refresh);
-      form.removeEventListener("input", refresh);
-    };
-  }, []);
   return /* @__PURE__ */ jsxDEV(Fragment, { children: [
     /* @__PURE__ */ jsxDEV("div", { className: "d-flex flex-wrap align-items-center gap-2", children: /* @__PURE__ */ jsxDEV("button", { ref: trigger, className: "btn btn-outline-secondary", type: "button", onClick: () => setOpen(true), children: [
-      /* @__PURE__ */ jsxDEV("i", { className: "fa fa-eye me-2", "aria-hidden": "true" }, void 0, false, {
+      /* @__PURE__ */ jsxDEV(Pix, { html: props.previewicon }, void 0, false, {
         fileName: "public/mod/smarturl/js/esm/src/AppearancePreview.tsx",
-        lineNumber: 113,
+        lineNumber: 93,
         columnNumber: 17
       }),
       props.previewresource
     ] }, void 0, true, {
       fileName: "public/mod/smarturl/js/esm/src/AppearancePreview.tsx",
-      lineNumber: 112,
+      lineNumber: 92,
       columnNumber: 13
     }) }, void 0, false, {
       fileName: "public/mod/smarturl/js/esm/src/AppearancePreview.tsx",
-      lineNumber: 111,
+      lineNumber: 91,
       columnNumber: 9
     }),
-    open && /* @__PURE__ */ jsxDEV(MoodleModal, { title: props.previewresource, large: true, onClose: () => setOpen(false), children: /* @__PURE__ */ jsxDEV("div", { ref: setPreviewPane, className: "mod-smarturl smu-preview-pane", children: [
-      /* @__PURE__ */ jsxDEV("div", { className: "smu-preview-toolbar d-flex flex-wrap align-items-center gap-2 pb-3 border-bottom", children: [
+    open && /* @__PURE__ */ jsxDEV(MoodleModal, { title: props.previewresource, large: true, onClose: () => setOpen(false), children: /* @__PURE__ */ jsxDEV("div", { ref: setPreviewPane, className: "mod-smarturl d-grid gap-3", children: [
+      /* @__PURE__ */ jsxDEV("div", { className: "d-flex flex-wrap align-items-center gap-2 pb-3 border-bottom", "data-region": "preview-toolbar", children: [
         /* @__PURE__ */ jsxDEV(
           "select",
           {
@@ -132,18 +106,18 @@ const AppearancePreview = /* @__PURE__ */ __name((props) => {
             children: [
               /* @__PURE__ */ jsxDEV("option", { value: "course", children: props.previewcourse }, void 0, false, {
                 fileName: "public/mod/smarturl/js/esm/src/AppearancePreview.tsx",
-                lineNumber: 121,
-                columnNumber: 21
+                lineNumber: 101,
+                columnNumber: 25
               }),
               /* @__PURE__ */ jsxDEV("option", { value: "activity", children: props.previewactivity }, void 0, false, {
                 fileName: "public/mod/smarturl/js/esm/src/AppearancePreview.tsx",
-                lineNumber: 122,
-                columnNumber: 21
+                lineNumber: 102,
+                columnNumber: 25
               }),
               /* @__PURE__ */ jsxDEV("option", { value: "auxiliary", children: props.previewauxiliary }, void 0, false, {
                 fileName: "public/mod/smarturl/js/esm/src/AppearancePreview.tsx",
-                lineNumber: 123,
-                columnNumber: 21
+                lineNumber: 103,
+                columnNumber: 25
               })
             ]
           },
@@ -151,8 +125,8 @@ const AppearancePreview = /* @__PURE__ */ __name((props) => {
           true,
           {
             fileName: "public/mod/smarturl/js/esm/src/AppearancePreview.tsx",
-            lineNumber: 119,
-            columnNumber: 17
+            lineNumber: 99,
+            columnNumber: 21
           }
         ),
         /* @__PURE__ */ jsxDEV(
@@ -165,13 +139,13 @@ const AppearancePreview = /* @__PURE__ */ __name((props) => {
             children: [
               /* @__PURE__ */ jsxDEV("option", { value: "", children: props.previewcurrentlanguage }, void 0, false, {
                 fileName: "public/mod/smarturl/js/esm/src/AppearancePreview.tsx",
-                lineNumber: 127,
-                columnNumber: 21
+                lineNumber: 107,
+                columnNumber: 25
               }),
               props.languages.map((lang) => /* @__PURE__ */ jsxDEV("option", { value: lang.code, children: lang.name }, lang.code, false, {
                 fileName: "public/mod/smarturl/js/esm/src/AppearancePreview.tsx",
-                lineNumber: 128,
-                columnNumber: 50
+                lineNumber: 108,
+                columnNumber: 54
               }))
             ]
           },
@@ -179,11 +153,11 @@ const AppearancePreview = /* @__PURE__ */ __name((props) => {
           true,
           {
             fileName: "public/mod/smarturl/js/esm/src/AppearancePreview.tsx",
-            lineNumber: 125,
-            columnNumber: 17
+            lineNumber: 105,
+            columnNumber: 21
           }
         ),
-        /* @__PURE__ */ jsxDEV("div", { className: "form-check form-switch smu-preview-switch", children: [
+        /* @__PURE__ */ jsxDEV("div", { className: "form-check form-switch mb-0 ms-2", children: [
           /* @__PURE__ */ jsxDEV(
             "input",
             {
@@ -198,24 +172,24 @@ const AppearancePreview = /* @__PURE__ */ __name((props) => {
             false,
             {
               fileName: "public/mod/smarturl/js/esm/src/AppearancePreview.tsx",
-              lineNumber: 131,
-              columnNumber: 21
+              lineNumber: 111,
+              columnNumber: 25
             }
           ),
           /* @__PURE__ */ jsxDEV("label", { className: "form-check-label", htmlFor: id + "-mobile", children: props.previewmobile }, void 0, false, {
             fileName: "public/mod/smarturl/js/esm/src/AppearancePreview.tsx",
-            lineNumber: 133,
-            columnNumber: 21
+            lineNumber: 113,
+            columnNumber: 25
           })
         ] }, void 0, true, {
           fileName: "public/mod/smarturl/js/esm/src/AppearancePreview.tsx",
-          lineNumber: 130,
-          columnNumber: 17
+          lineNumber: 110,
+          columnNumber: 21
         })
       ] }, void 0, true, {
         fileName: "public/mod/smarturl/js/esm/src/AppearancePreview.tsx",
-        lineNumber: 118,
-        columnNumber: 13
+        lineNumber: 98,
+        columnNumber: 17
       }),
       /* @__PURE__ */ jsxDEV(
         "iframe",
@@ -223,28 +197,30 @@ const AppearancePreview = /* @__PURE__ */ __name((props) => {
           ref: iframe,
           name: "smu-preview" + id,
           title: props.previewresource,
-          className: mobile ? "smu-preview-frame smu-preview-mobile" : "smu-preview-frame"
+          className: "border rounded",
+          "data-region": "preview-frame",
+          "data-viewport": mobile ? "mobile" : void 0
         },
         void 0,
         false,
         {
           fileName: "public/mod/smarturl/js/esm/src/AppearancePreview.tsx",
-          lineNumber: 136,
-          columnNumber: 13
+          lineNumber: 116,
+          columnNumber: 17
         }
       )
     ] }, void 0, true, {
       fileName: "public/mod/smarturl/js/esm/src/AppearancePreview.tsx",
-      lineNumber: 117,
+      lineNumber: 97,
       columnNumber: 13
     }) }, void 0, false, {
       fileName: "public/mod/smarturl/js/esm/src/AppearancePreview.tsx",
-      lineNumber: 116,
+      lineNumber: 96,
       columnNumber: 18
     })
   ] }, void 0, true, {
     fileName: "public/mod/smarturl/js/esm/src/AppearancePreview.tsx",
-    lineNumber: 110,
+    lineNumber: 90,
     columnNumber: 12
   });
 }, "AppearancePreview");

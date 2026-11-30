@@ -40,15 +40,14 @@ if ($hassiteconfig) {
     ));
     $ADMIN->add('modsmarturlfolder', new admin_externalpage(
         'modsmarturlplugins',
-        get_string('manageplugins', 'smarturl'),
+        get_string('managepluginslink', 'smarturl'),
         new moodle_url('/mod/smarturl/plugins.php'),
     ));
     \mod_smarturl\local\subplugins::register_settings($ADMIN, 'modsmarturlfolder');
 }
 
 if ($ADMIN->fulltree) {
-    // This heading also loads the design-system select menus for the page.
-    $settings->add(new \mod_smarturl\local\settings_heading(
+    $settings->add(new admin_setting_heading(
         'mod_smarturl/defaultappearance_heading',
         get_string('defaultappearance', 'smarturl'),
         get_string('defaultappearance_desc', 'smarturl'),
@@ -101,7 +100,7 @@ if ($ADMIN->fulltree) {
     }
     $pages = [
         'adminconfiglink' => ['/mod/smarturl/admin.php', 'settingscatalogue_help'],
-        'manageplugins' => ['/mod/smarturl/plugins.php', 'manageplugins_help'],
+        'managepluginslink' => ['/mod/smarturl/plugins.php', 'manageplugins_help'],
     ];
     $items = [];
     foreach ($pages as $title => [$url, $description]) {

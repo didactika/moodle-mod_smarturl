@@ -10,37 +10,30 @@
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-export type MetaDatatype = 'TEXT' | 'BADGE' | 'TAGS' | 'URL' | 'DATE' | 'NUMBER' | 'DURATION' | 'BOOLEAN' | 'MULTILINE';
-export type DisplayPriority = 'PRIMARY' | 'SECONDARY' | 'HIDDEN';
-
-export interface MetadataEntry {
-    id: number;
-    key: string;
-    label: string;
-    group: string;
-    datatype: MetaDatatype | string;
-    priority: DisplayPriority | string;
-    icon?: string | null;
-    searchable: boolean;
-    filterable: boolean;
-    value: string;
-}
-
+/** What the page of a resource draws: its stage, the bar under it and its description. */
 export interface ResourceViewProps {
+    /** The course module. */
     cmid: number;
-    courseid: number;
-    courseurl: string;
-    coursename: string;
+    /** The name of the resource. */
     name: string;
+    /** The description, already formatted by Moodle. */
     intro: string;
-    playable: boolean;
+    /** The player, already rendered by Moodle. */
     playerHtml: string;
+    /** The address that opens the resource elsewhere. */
     goUrl: string;
+    /** How the page shows the resource: EMBED, INLINE_IFRAME, MODAL or a direct launch. */
     displayMode: string;
-    popupWidth: number;
-    popupHeight: number;
-    aspectRatio: string;
+    /** The ratio of the player, as CSS reads it ("16 / 9"). */
+    ratio: string;
+    /** The cover of the resource, if it has one. */
     thumbnailUrl: string | null;
-    durationSeconds: number | null;
+    /** How long the resource lasts, ready to read, if it says so. */
+    durationLabel: string | null;
+    /** The label of a launch that opens the resource elsewhere. */
+    primaryLabel: string;
+    /** The icons Moodle rendered: the one of the launch and the one of a link that opens elsewhere. */
+    icons: {launch: string; external: string};
+    /** The texts of the page. */
     strings: Record<string, string>;
 }

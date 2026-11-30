@@ -2,7 +2,8 @@
  * This file is part of Moodle - https://moodle.org/
  * Moodle is free software under the GNU General Public License, version 3 or later.
  *
- * The pager of the catalogue: the page size, the rows on show and the previous and next pages.
+ * The pager of the catalogue: the page size, the rows on show and the four arrows to the first, the previous, the next and the
+ * last page.
  *
  * @module     mod_smarturl/components/admin/CataloguePager
  * @copyright  2026 Didactika.org
@@ -20,8 +21,11 @@ interface Props {
     icons: Record<string, string>;
     strings: Record<string, string>;
     onSize: (size: number) => void;
-    onPage: (step: -1 | 1) => void;
+    onPage: (to: Move) => void;
 }
+
+/** Where an arrow of the pager goes. */
+export type Move = 'first' | 'prev' | 'next' | 'last';
 
 /**
  * Draws the pager.
@@ -32,7 +36,15 @@ interface Props {
 const CataloguePager = ({sizes, size, range, first, last, icons, strings: t, onSize, onPage}: Props) => {
     const id = useId();
 
-    return <div className="d-flex flex-wrap align-items-center justify-content-between gap-3 small text-body-secondary">
+    const arrows: [Move, boolean, string, string][] = [
+        ['first', first, t.firstpage, 't/angles-left'],
+        ['prev', first, t.previous, 'i/previous'],
+        ['next', last, t.next, 'i/next'],
+        ['last', last, t.lastpage, 't/angles-right'],
+    ];
+
+    return <div className="d-flex flex-wrap align-items-center justify-content-between gap-3 small text-body-secondary"
+        data-region="pager">
         <div className="d-none d-sm-flex align-items-center gap-2">
             <label htmlFor={id} className="mb-0">{t.pagerlabel}</label>
             <select className="form-select form-select-sm" id={id} data-region="perpage" value={size}
@@ -42,11 +54,10 @@ const CataloguePager = ({sizes, size, range, first, last, icons, strings: t, onS
         </div>
         <div className="d-flex flex-wrap align-items-center gap-3 ms-auto">
             <span className="text-body text-nowrap" role="status" data-region="range">{range}</span>
-            <div className="d-flex gap-1">
-                <button type="button" className="btn btn-outline-secondary btn-sm btn-icon" data-action="prev" disabled={first}
-                    title={t.previous} aria-label={t.previous} onClick={() => onPage(-1)}><Pix html={icons['i/previous']}/></button>
-                <button type="button" className="btn btn-outline-secondary btn-sm btn-icon" data-action="next" disabled={last}
-                    title={t.next} aria-label={t.next} onClick={() => onPage(1)}><Pix html={icons['i/next']}/></button>
+            <div className="btn-group">
+                {arrows.map(([move, disabled, label, icon]) => <button key={move} type="button"
+                    className="btn btn-outline-secondary btn-sm btn-icon" data-action={move} disabled={disabled} title={label}
+                    aria-label={label} onClick={() => onPage(move)}><Pix html={icons[icon]}/></button>)}
             </div>
         </div>
     </div>;

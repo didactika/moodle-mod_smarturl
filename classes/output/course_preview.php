@@ -29,12 +29,15 @@ final class course_preview implements \core\output\react_component_renderable, \
      *
      * @param int $cmid Activity ID.
      * @param string $player Moodle-generated player markup.
+     * @param string $ratio CSS aspect ratio.
      */
     public function __construct(
         /** @var int Course module ID. */
         private readonly int $cmid,
         /** @var string Moodle-generated player markup. */
         private readonly string $player,
+        /** @var string CSS aspect ratio. */
+        private readonly string $ratio,
     ) {
     }
 
@@ -57,6 +60,7 @@ final class course_preview implements \core\output\react_component_renderable, \
             'cmid' => $this->cmid,
             'label' => get_string('launchiframe', 'smarturl'),
             'player' => $this->player,
+            'ratio' => $this->ratio,
         ];
     }
 }
