@@ -17,7 +17,7 @@
 namespace mod_smarturl\local;
 
 /**
- * Adds the design-system select menu to the site settings.
+ * Lays the settings page of Smart URL or of one of its extensions out with the design system and adds its select menu.
  *
  * @package mod_smarturl
  * @copyright 2026 Didactika.org
@@ -33,6 +33,11 @@ final class settings_heading extends \admin_setting_heading {
      */
     public function output_html($data, $query = '') {
         global $PAGE;
+        $PAGE->requires->js_call_amd('mod_smarturl/settings_layout', 'installSettingsLayout', [[
+            'unsaved' => get_string('settingsunsaved', 'smarturl'),
+            'discard' => get_string('settingsdiscard', 'smarturl'),
+            'save' => get_string('savechanges'),
+        ]]);
         $PAGE->requires->js_call_amd('mod_smarturl/select_menus', 'installSettingsMenus');
         return parent::output_html($data, $query);
     }
