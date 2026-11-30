@@ -27,7 +27,7 @@ defined('MOODLE_INTERNAL') || die();
 
 $string['addmetatype'] = 'Save field';
 $string['addparamdef'] = 'Save variable';
-$string['adminconfiglink'] = 'Smart URL configuration';
+$string['adminconfiglink'] = 'Configuration';
 $string['adminconfigsubtitle'] = 'Manage categories, resource fields and URL variables for this site.';
 $string['adminconfigtitle'] = 'Smart URL configuration';
 $string['allgroups'] = 'All';
@@ -139,6 +139,7 @@ $string['launchmodal'] = 'Open preview';
 $string['launchpopup'] = 'Open pop-up window';
 $string['manageplugins'] = 'Smart URL extensions';
 $string['manageplugins_help'] = 'Enable or disable installed extensions and open their settings.';
+$string['managepluginslink'] = 'Extensions';
 $string['mediaheader'] = 'Cover image';
 $string['meta_addmore'] = 'Add field';
 $string['meta_customkey'] = 'Custom field';

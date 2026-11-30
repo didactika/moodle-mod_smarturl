@@ -27,7 +27,7 @@ defined('MOODLE_INTERNAL') || die();
 
 $string['addmetatype'] = 'Guardar campo';
 $string['addparamdef'] = 'Guardar variable';
-$string['adminconfiglink'] = 'Configuración de Smart URL';
+$string['adminconfiglink'] = 'Configuración';
 $string['adminconfigsubtitle'] = 'Gestiona las categorías, los campos y las variables de URL del sitio.';
 $string['adminconfigtitle'] = 'Configuración de Smart URL';
 $string['appearance'] = 'Apariencia';
@@ -120,6 +120,7 @@ $string['launch_viewertab'] = 'Pestaña del visor';
 $string['launch_viewerwindow'] = 'Ventana del visor';
 $string['manageplugins'] = 'Extensiones de Smart URL';
 $string['manageplugins_help'] = 'Activa o desactiva las extensiones instaladas y abre sus ajustes.';
+$string['managepluginslink'] = 'Extensiones';
 $string['mediaheader'] = 'Imagen de portada';
 $string['meta_addmore'] = 'Añadir campo';
 $string['meta_customkey'] = 'Campo personalizado';

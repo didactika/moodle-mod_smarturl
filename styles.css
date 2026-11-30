@@ -225,11 +225,12 @@
 }
 
 .mod-smarturl [data-region=filters] {
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
+    row-gap: 0.75rem;
 }
 
 .mod-smarturl [data-region=filters] > :first-child {
-    flex: 1 1 auto;
+    flex: 1 1 14rem;
     flex-wrap: nowrap;
     min-width: 0;
 }
@@ -241,6 +242,7 @@
 
 .mod-smarturl [data-region=filters] > :last-child:not(:first-child) {
     flex: none;
+    margin-inline-start: auto;
 }
 
 @media (max-width: 400px) {
@@ -252,10 +254,13 @@
 
 .mod-smarturl .table-responsive {
     margin: 0;
+}
+
+.mod-smarturl .table-responsive tbody tr {
     transition: opacity var(--dd-ease);
 }
 
-.mod-smarturl .table-responsive[aria-busy=true] {
+.mod-smarturl .table-responsive[aria-busy=true] tbody tr:not([aria-hidden=true]) {
     opacity: 0.6;
 }
 
@@ -281,7 +286,7 @@
 
 .mod-smarturl .table-responsive[data-region=tablewrap] .table {
     table-layout: fixed;
-    min-width: 48rem;
+    min-width: var(--dd-table-min, 48rem);
 }
 
 .mod-smarturl .table-responsive[data-region=tablewrap] col[data-column=name] {
@@ -293,7 +298,7 @@
 }
 
 .mod-smarturl .table-responsive[data-region=tablewrap] col[data-column=actions] {
-    width: 6.5rem;
+    width: 7.5rem;
 }
 
 .mod-smarturl .table-responsive[data-region=tablewrap] thead th {
@@ -302,12 +307,16 @@
 }
 
 .mod-smarturl .table-responsive[data-region=tablewrap] tbody .placeholder {
-    margin-block: calc((1.5em - 0.875rem) / 2);
+    margin-block: calc((1lh - 0.875rem) / 2);
 }
 
-.mod-smarturl .table-responsive[data-region=tablewrap] tbody .placeholder + .placeholder {
+.mod-smarturl .table-responsive[data-region=tablewrap] tbody .flex-column > .placeholder + .placeholder {
     height: 0.625rem;
-    margin-block: calc((1.5em - 0.875rem) / 2 + (1.3125em - 0.625rem) / 2) calc((1.3125em - 0.625rem) / 2);
+    margin-block: calc((1lh - 0.625rem) / 2);
+}
+
+.mod-smarturl .table-responsive[data-region=tablewrap] tbody code {
+    line-height: 1;
 }
 
 .mod-smarturl .table-responsive[data-region=tablewrap] tbody [data-column=actions] .placeholder {
@@ -318,6 +327,10 @@
     margin-inline-start: 0.25rem;
     border-radius: 50%;
     vertical-align: middle;
+}
+
+.mod-smarturl .table-responsive[data-region=tablewrap] tbody [data-column=actions] .placeholder:first-child {
+    margin-inline-start: 0;
 }
 
 .mod-smarturl .table-responsive[data-region=tablewrap] tbody tr:last-child > * {
@@ -505,12 +518,12 @@
 @media (max-width: 575.98px) {
 
     .mod-smarturl .nav-tabs.nav-tabs {
-        overflow-x: visible;
+        overflow-x: auto;
+        scrollbar-width: thin;
     }
 
     .mod-smarturl .nav-tabs.nav-tabs .nav-item {
         flex: 1 1 auto;
-        min-width: 0;
     }
 
     .mod-smarturl .nav-tabs.nav-tabs .nav-link.nav-link {

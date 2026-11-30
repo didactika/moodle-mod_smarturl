@@ -12,7 +12,8 @@ import {installSelectMenus} from './select_menus';
 
 const PAGE_SIZES = [12, 24, 48, 96];
 const SKELETON_ROWS = 8;
-const SKELETON_DELAY = 150;
+const SKELETON_DELAY = 300;
+const SKELETON_MIN = 300;
 
 /**
  * Mounts the catalogue: the tabs of its sections, the status chips, the search, the table, its empty state, the pager and the
@@ -102,8 +103,9 @@ export const init = id => {
 
     /**
      * Draws the columns and the header of the section and rows of placeholders, while its rows are rendered, so a new tab never
-     * shows the rows of the one before and a filter never shows rows it does not match. The columns are the ones of the rows
-     * (mod_smarturl/admin_config_table), so nothing moves when they arrive. The pager waits for the rows.
+     * shows the rows of the one before and a slow filter never shows rows it does not match for long. The columns are the ones
+     * of the rows (mod_smarturl/admin_config_table) and each placeholder is as tall as what it stands for, so nothing moves when
+     * they arrive. The pager waits for the rows.
      */
     const skeleton = () => {
         const columns = document.createElement('colgroup');
@@ -130,12 +132,18 @@ export const init = id => {
         for (let row = 0; row < SKELETON_ROWS; row++) {
             const line = body.insertRow();
             line.setAttribute('aria-hidden', 'true');
-            [['w-75', detailed ? 'w-50' : ''], ...section.columns.map(() => ['w-75']), ['w-50']].forEach(widths => {
+            [['w-75', detailed ? 'w-50' : ''], ...section.columns.map(() => ['w-75']), ['w-50']].forEach((widths, index) => {
                 const cell = line.insertCell();
-                widths.filter(Boolean).forEach(width => {
+                // The bars of a name stand in a column, as the name and its short name do.
+                const holder = index ? cell : cell.appendChild(document.createElement('span'));
+                if (!index) {
+                    holder.className = 'd-flex flex-column';
+                }
+                // The second bar of a name stands on a line of small text, as the short name does.
+                widths.filter(Boolean).forEach((width, line) => {
                     const bar = document.createElement('span');
-                    bar.className = 'placeholder ' + width;
-                    cell.append(bar);
+                    bar.className = 'placeholder ' + width + (line ? ' small' : '');
+                    holder.append(bar);
                 });
             });
             // The two actions of a row, as circles of the size of their buttons.
@@ -157,14 +165,18 @@ export const init = id => {
 
     const render = async(fresh = false) => {
         const ticket = ++pending;
-        // A new section shows its placeholders at once; a search, a filter or a page shows them only when its rows are slow.
+        // A new section shows its placeholders at once, as the rows on show belong to another one. A search, a filter or a page
+        // dims the rows on show and shows the placeholders only when its rows are slow, and then for a moment at least, so they
+        // never flash.
         let slow = null;
+        let shown = 0;
         if (fresh) {
             skeleton();
         } else {
             slow = setTimeout(() => {
                 if (ticket === pending) {
                     skeleton();
+                    shown = Date.now();
                 }
             }, SKELETON_DELAY);
         }
@@ -245,6 +257,9 @@ export const init = id => {
             }),
         ]);
         clearTimeout(slow);
+        if (shown) {
+            await new Promise(resolve => setTimeout(resolve, Math.max(0, shown + SKELETON_MIN - Date.now())));
+        }
         if (ticket !== pending) {
             return;
         }
