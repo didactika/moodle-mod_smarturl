@@ -40,14 +40,14 @@ $functions = [
     ],
     'mod_smarturl_create_instances' => [
         'classname' => \mod_smarturl\external\create_instances::class,
-        'description' => 'Creates one or more Smart URL module instances with policy, parameters and metadata.',
+        'description' => 'Creates one or more Smart URL module instances with their availability, parameters and metadata.',
         'type' => 'write',
         'capabilities' => 'mod/smarturl:manageexternal, mod/smarturl:addinstance',
         'ajax' => false,
     ],
     'mod_smarturl_update_instances' => [
         'classname' => \mod_smarturl\external\update_instances::class,
-        'description' => 'Updates one or more Smart URL module instances with policy, availability and metadata.',
+        'description' => 'Updates one or more Smart URL module instances with their availability and metadata.',
         'type' => 'write',
         'capabilities' => 'mod/smarturl:manageexternal',
         'ajax' => false,
@@ -61,14 +61,7 @@ $functions = [
     ],
     'mod_smarturl_get_instances' => [
         'classname' => \mod_smarturl\external\get_instances::class,
-        'description' => 'Lists Smart URL module instances for one or more courses including policy and metadata.',
-        'type' => 'read',
-        'capabilities' => 'mod/smarturl:manageexternal',
-        'ajax' => false,
-    ],
-    'mod_smarturl_get_overrides' => [
-        'classname' => \mod_smarturl\external\get_overrides::class,
-        'description' => 'Returns instances whose local_revision exceeds acked_revision for manual recovery.',
+        'description' => 'Lists Smart URL module instances for one or more courses including availability and metadata.',
         'type' => 'read',
         'capabilities' => 'mod/smarturl:manageexternal',
         'ajax' => false,

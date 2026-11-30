@@ -41,13 +41,13 @@ final class migration_service_test extends \advanced_testcase {
         $course = $this->getDataGenerator()->create_course(['enablecompletion' => 1]);
         $student = $this->getDataGenerator()->create_and_enrol($course, 'student');
 
-        // Two URLs: one managed by Ekko (idnumber prefix ekko-) and one manual teacher URL.
-        $ekkourl = $this->getDataGenerator()->create_module('url', [
+        // Two URLs: one from a catalogue (idnumber prefix catalogue-) and one manual teacher URL.
+        $catalogueurl = $this->getDataGenerator()->create_module('url', [
             'course' => $course->id,
-            'name' => 'Ekko Video',
+            'name' => 'Catalogue Video',
             'externalurl' => 'https://cdn.example.org/video/1',
             'completion' => COMPLETION_TRACKING_MANUAL,
-        ], ['idnumber' => 'ekko-abc-123']);
+        ], ['idnumber' => 'catalogue-abc-123']);
 
         $manualurl = $this->getDataGenerator()->create_module('url', [
             'course' => $course->id,
@@ -55,18 +55,18 @@ final class migration_service_test extends \advanced_testcase {
             'externalurl' => 'https://example.org/manual',
         ], ['idnumber' => 'teacher-link']);
 
-        // Mark Ekko URL completed for the student.
+        // Mark the catalogue URL completed for the student.
         $completion = new \completion_info($course);
-        $ekkocm = get_fast_modinfo($course)->get_cm($ekkourl->cmid);
-        $completion->update_state($ekkocm, COMPLETION_COMPLETE, (int)$student->id, true);
+        $cataloguecm = get_fast_modinfo($course)->get_cm($catalogueurl->cmid);
+        $completion->update_state($cataloguecm, COMPLETION_COMPLETE, (int)$student->id, true);
 
-        // Downstream page depending on Ekko URL completion.
+        // Downstream page depending on the catalogue URL completion.
         $page = $this->getDataGenerator()->create_module('page', [
             'course' => $course->id,
             'name' => 'Follow-up Quiz Prep',
             'availability' => json_encode([
                 'op' => '&',
-                'c' => [['type' => 'completion', 'cm' => (int)$ekkourl->cmid, 'e' => 1]],
+                'c' => [['type' => 'completion', 'cm' => (int)$catalogueurl->cmid, 'e' => 1]],
                 'showc' => [true],
             ]),
         ]);
@@ -74,7 +74,7 @@ final class migration_service_test extends \advanced_testcase {
         // Dry run first.
         $dry = url_migrator::run([
             'courseid' => (int)$course->id,
-            'idnumberprefix' => 'ekko-',
+            'idnumberprefix' => 'catalogue-',
             'dryrun' => true,
         ]);
         $this->assertSame(1, $dry['matched']);
@@ -85,8 +85,7 @@ final class migration_service_test extends \advanced_testcase {
         $sink = $this->redirectEvents();
         $live = url_migrator::run([
             'courseid' => (int)$course->id,
-            'idnumberprefix' => 'ekko-',
-            'managedby' => 'ekko',
+            'idnumberprefix' => 'catalogue-',
         ]);
         $events = $sink->get_events();
         $sink->close();
@@ -97,10 +96,10 @@ final class migration_service_test extends \advanced_testcase {
         $this->assertSame(1, $live['rewired']);
 
         $newcmid = $live['items'][0]['newcmid'];
-        $this->assertNotEquals((int)$ekkourl->cmid, $newcmid);
+        $this->assertNotEquals((int)$catalogueurl->cmid, $newcmid);
 
-        // Old Ekko URL gone, manual URL untouched.
-        $this->assertFalse($DB->record_exists('course_modules', ['id' => $ekkourl->cmid]));
+        // Old catalogue URL gone, manual URL untouched.
+        $this->assertFalse($DB->record_exists('course_modules', ['id' => $catalogueurl->cmid]));
         $this->assertTrue($DB->record_exists('course_modules', ['id' => $manualurl->cmid]));
 
         // Student completion migrated cleanly onto new cmid.

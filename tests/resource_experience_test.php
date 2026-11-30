@@ -129,9 +129,9 @@ final class resource_experience_test extends \advanced_testcase {
     }
 
     /**
-     * A retried managed write updates the same activity.
+     * A retried write of the same idnumber updates the same activity.
      */
-    public function test_batch_save_reuses_a_managed_reference(): void {
+    public function test_batch_save_reuses_an_idnumber(): void {
         $this->resetAfterTest();
         $this->setAdminUser();
         $course = $this->getDataGenerator()->create_course();
@@ -140,8 +140,7 @@ final class resource_experience_test extends \advanced_testcase {
             'section' => 0,
             'name' => 'Managed example',
             'externalurl' => 'https://example.org/doc.pdf',
-            'managedby' => 'integration',
-            'externalkey' => 'document',
+            'idnumber' => 'document',
         ];
         $result = \mod_smarturl\external\save_instances::execute([['reference' => 'document', 'data' => json_encode($resource)]]);
         $this->assertTrue($result[0]['saved'], $result[0]['error']);

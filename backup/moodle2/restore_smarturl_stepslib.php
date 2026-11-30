@@ -28,9 +28,6 @@ class restore_smarturl_activity_structure_step extends restore_activity_structur
     /** @var array<int, array{key: string, value: string}> */
     private array $metadatabuffer = [];
 
-    /** @var object|null */
-    private ?object $policybuffer = null;
-
     /**
      * Defines restore paths.
      *
@@ -39,11 +36,10 @@ class restore_smarturl_activity_structure_step extends restore_activity_structur
     protected function define_structure(): array {
         $smarturl = new restore_path_element('smarturl', '/activity/smarturl');
         $metavalue = new restore_path_element('metavalue', '/activity/smarturl/metavalues/metavalue');
-        $policy = new restore_path_element('policy', '/activity/smarturl/policies/policy');
 
         $this->add_subplugin_structure('smarturlcomp', $smarturl);
 
-        return $this->prepare_activity_structure([$smarturl, $metavalue, $policy]);
+        return $this->prepare_activity_structure([$smarturl, $metavalue]);
     }
 
     /**
@@ -77,16 +73,7 @@ class restore_smarturl_activity_structure_step extends restore_activity_structur
     }
 
     /**
-     * Buffers policy record.
-     *
-     * @param array $data Backup policy row.
-     */
-    protected function process_policy($data): void {
-        $this->policybuffer = (object)$data;
-    }
-
-    /**
-     * Restores files, metadata entries and policy linkage with the newly assigned cmid.
+     * Restores files and metadata entries.
      */
     protected function after_execute(): void {
         global $DB;
@@ -113,17 +100,6 @@ class restore_smarturl_activity_structure_step extends restore_activity_structur
                     ]);
                 }
             }
-        }
-
-        if ($smarturlid > 0 && $this->policybuffer !== null) {
-            $cmid = (int)$this->task->get_moduleid();
-            $rec = clone $this->policybuffer;
-            unset($rec->id);
-            $rec->smarturlid = $smarturlid;
-            $rec->cmid = $cmid;
-            $rec->last_modified_by = null;
-            $rec->timemodified = time();
-            $DB->insert_record('smarturl_policy', $rec);
         }
     }
 }

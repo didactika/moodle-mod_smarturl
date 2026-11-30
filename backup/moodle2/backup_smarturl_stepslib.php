@@ -24,7 +24,7 @@
  */
 class backup_smarturl_activity_structure_step extends backup_activity_structure_step {
     /**
-     * Defines backup XML tree including normalized metadata and external policy.
+     * Defines backup XML tree including normalized metadata.
      *
      * @return backup_nested_element
      */
@@ -41,17 +41,8 @@ class backup_smarturl_activity_structure_step extends backup_activity_structure_
             'key', 'value_text', 'archived', 'sortorder', 'timemodified',
         ]);
 
-        $policies = new backup_nested_element('policies');
-        $policy = new backup_nested_element('policy', ['id'], [
-            'managed_by', 'external_key', 'mandatory', 'locked_fields_json',
-            'managed_availability_json', 'custom_availability_json',
-            'local_revision', 'acked_revision', 'timemodified',
-        ]);
-
         $smarturl->add_child($metavalues);
         $metavalues->add_child($metavalue);
-        $smarturl->add_child($policies);
-        $policies->add_child($policy);
 
         $smarturl->set_source_table('smarturl', ['id' => backup::VAR_ACTIVITYID]);
         $metavalue->set_source_sql(
@@ -61,7 +52,6 @@ class backup_smarturl_activity_structure_step extends backup_activity_structure_
               WHERE v.smarturlid = ?",
             [backup::VAR_PARENTID]
         );
-        $policy->set_source_table('smarturl_policy', ['smarturlid' => backup::VAR_PARENTID]);
 
         $smarturl->annotate_files('mod_smarturl', 'intro', null);
         $smarturl->annotate_files('mod_smarturl', 'poster', null);

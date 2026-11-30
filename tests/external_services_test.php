@@ -20,13 +20,11 @@ use mod_smarturl\external\create_instances;
 use mod_smarturl\external\delete_instances;
 use mod_smarturl\external\get_instances;
 use mod_smarturl\external\get_metadata;
-use mod_smarturl\external\get_overrides;
 use mod_smarturl\external\list_meta_types;
 use mod_smarturl\external\list_param_defs;
 use mod_smarturl\external\set_metadata;
 use mod_smarturl\external\track_view;
 use mod_smarturl\external\update_instances;
-use mod_smarturl\local\policy\policy_manager;
 
 /**
  * Tests Smart URL external web services.
@@ -43,7 +41,7 @@ use mod_smarturl\local\policy\policy_manager;
  */
 final class external_services_test extends \advanced_testcase {
     /**
-     * Tests full WS lifecycle: create, get, update preserving custom availability, metadata query, track_view, overrides, delete.
+     * Tests full WS lifecycle: create, create again by idnumber, get, update availability, metadata, track_view, delete.
      */
     public function test_external_lifecycle_roundtrip(): void {
         global $DB;
@@ -58,17 +56,13 @@ final class external_services_test extends \advanced_testcase {
             'section' => 1,
             'name' => 'IA Chapter 1',
             'externalurl' => 'https://example.org/watch?u={{user_username}}',
-            'idnumber' => 'ekko-item-1',
+            'idnumber' => 'catalogue-item-1',
             'displaymode' => 'POPUP',
             'popupwidth' => 1200,
             'popupheight' => 800,
             'completion' => 2,
             'completionview' => 1,
-            'managedavailability' => '{"op":"|","c":[{"type":"date","d":">=","t":1700000000}],"show":false}',
-            'managedby' => 'ekko',
-            'externalkey' => 'ext-item-1',
-            'mandatory' => true,
-            'lockedfields' => ['externalurl', 'display', 'completion'],
+            'availability' => '{"op":"|","c":[{"type":"date","d":">=","t":1700000000}],"show":false}',
             'metadata' => [
                 ['key' => 'category', 'value' => 'campus-capitulo IA'],
                 ['key' => 'language', 'value' => 'es'],
@@ -77,8 +71,22 @@ final class external_services_test extends \advanced_testcase {
         ]]);
 
         $this->assertCount(1, $created);
+        $this->assertTrue($created[0]['created']);
         $cmid = $created[0]['cmid'];
-        $smarturlid = $created[0]['smarturlid'];
+
+        $again = create_instances::execute([[
+            'courseid' => (int)$course->id,
+            'section' => 1,
+            'name' => 'IA Chapter 1',
+            'externalurl' => 'https://example.org/other',
+            'idnumber' => 'catalogue-item-1',
+        ]]);
+        $this->assertFalse($again[0]['created']);
+        $this->assertSame($cmid, $again[0]['cmid']);
+        $this->assertSame(
+            json_decode('{"op":"|","c":[{"type":"date","d":">=","t":1700000000}],"show":false}', true),
+            json_decode((string)$DB->get_field('course_modules', 'availability', ['id' => $cmid]), true),
+        );
 
         $listed = get_instances::execute([(int)$course->id], 0, 10);
         $this->assertSame(1, $listed['total']);
@@ -86,6 +94,8 @@ final class external_services_test extends \advanced_testcase {
         $this->assertCount(1, $listed['items']);
         $this->assertEquals('POPUP', $listed['items'][0]['displaymode']);
         $this->assertCount(3, $listed['items'][0]['metadata']);
+        $this->assertArrayNotHasKey('lockedfields', $listed['items'][0]);
+        $this->assertArrayNotHasKey('managedby', $listed['items'][0]);
 
         // Schema catalog endpoints support pagination cleanly.
         $mtypes = list_meta_types::execute(true, 0, 5);
@@ -98,30 +108,18 @@ final class external_services_test extends \advanced_testcase {
         $this->assertTrue($pdefs['hasmore']);
         $this->assertCount(5, $pdefs['items']);
 
-        // Simulate a local course override on custom availability.
-        policy_manager::record_local_override(
-            $smarturlid,
-            $cmid,
-            (int)$user->id,
-            '{"op":"&","c":[{"type":"date","d":"<","t":1900000000}],"showc":[true]}',
-        );
-        $overrides = get_overrides::execute((int)$course->id, 0, 10);
-        $this->assertSame(1, $overrides['total']);
-        $this->assertCount(1, $overrides['items']);
-        $this->assertSame(1, $overrides['items'][0]['localrevision']);
-
-        // External update preserves custom availability branch while acknowledging revision.
+        // The availability sent replaces the one of the course module, and an empty one clears it.
         $updated = update_instances::execute([[
             'cmid' => $cmid,
             'name' => 'IA Chapter 1 Updated',
-            'managedavailability' => '{"op":"|","c":[{"type":"date","d":">=","t":1750000000}],"show":false}',
+            'availability' => '{"op":"&","c":[{"type":"date","d":">=","t":1750000000}],"showc":[false]}',
         ]]);
-        $this->assertSame(1, $updated[0]['ackedrevision']);
-        $this->assertSame(0, get_overrides::execute((int)$course->id)['total']);
-
+        $this->assertTrue($updated[0]['updated']);
         $avail = json_decode((string)$DB->get_field('course_modules', 'availability', ['id' => $cmid]), true);
         $this->assertSame('&', $avail['op']);
-        $this->assertCount(2, $avail['c']);
+        $this->assertCount(1, $avail['c']);
+        update_instances::execute([['cmid' => $cmid, 'availability' => '']]);
+        $this->assertNull($DB->get_field('course_modules', 'availability', ['id' => $cmid]));
 
         // Metadata filtering & merge/replace WS.
         $merged = set_metadata::execute($cmid, [['key' => 'reviewer', 'value' => 'QA Team']], 'merge');

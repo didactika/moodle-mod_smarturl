@@ -23,16 +23,19 @@ use mod_smarturl\completion\rule_registry;
 use mod_smarturl\local\metadata\metadata_repository;
 use mod_smarturl\local\metadata\metadata_type_manager;
 use mod_smarturl\local\metadata\param_def_manager;
-use mod_smarturl\local\policy\availability_composer;
 use mod_smarturl\local\activity_content;
-use mod_smarturl\local\policy\policy_manager;
+use mod_smarturl\local\field_access;
 use mod_smarturl\local\presentation;
 use mod_smarturl\local\url\resource_target;
 use mod_smarturl\local\url\url_resolver;
 use mod_smarturl\output\form_builder_widget;
 
 /**
- * Activity settings form for mod_smarturl with conditional fields, Didactika row builders, and policy locks.
+ * Activity settings form for mod_smarturl with conditional fields and Didactika row builders.
+ *
+ * Another plugin may freeze elements of this form through the core callback `coursemodule_standard_elements`, or
+ * prohibit the capabilities of the plugin on the module. The parameter builder shows read-only when `externalurl` is
+ * frozen or `mod/smarturl:editurl` is missing, and the metadata builder when `mod/smarturl:editmetadata` is missing.
  *
  * @package    mod_smarturl
  * @copyright  2026 Didactika.org
@@ -40,8 +43,17 @@ use mod_smarturl\output\form_builder_widget;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class mod_smarturl_mod_form extends moodleform_mod {
-    /** @var \stdClass|null */
-    private ?\stdClass $policy = null;
+    /** @var \HTML_QuickForm_html|null The element that holds the parameter builder. */
+    private ?\HTML_QuickForm_html $paramsholder = null;
+
+    /** @var \HTML_QuickForm_html|null The element that holds the metadata builder. */
+    private ?\HTML_QuickForm_html $metaholder = null;
+
+    /** @var array The parameter builder, before it knows whether it is read-only. */
+    private array $paramsbuilder = [];
+
+    /** @var array The metadata builder, before it knows whether it is read-only. */
+    private array $metabuilder = [];
 
     /**
      * Defines all standard and Smart URL fields.
@@ -52,21 +64,6 @@ class mod_smarturl_mod_form extends moodleform_mod {
         $output = $PAGE->get_renderer('mod_smarturl');
 
         $mform = $this->_form;
-
-        if (!empty($this->_cm->id)) {
-            $this->policy = policy_manager::get_by_cmid((int)$this->_cm->id);
-        }
-
-        if ($this->policy && !empty($this->policy->managed_by)) {
-            $locked = policy_manager::locked_fields($this->policy);
-            if (!empty($locked)) {
-                $notice = get_string('policylocknotice', 'smarturl', (object)[
-                    'managedby' => s($this->policy->managed_by),
-                    'fields' => implode(', ', $locked),
-                ]);
-                $mform->addElement('html', html_writer::div($notice, 'alert alert-info'));
-            }
-        }
 
         // General.
         $mform->addElement('header', 'general', get_string('general', 'form'));
@@ -210,12 +207,10 @@ class mod_smarturl_mod_form extends moodleform_mod {
         $mform->setType('parameters_json', PARAM_RAW);
 
         $ctx = $this->form_context();
-        $paramslocked = !policy_manager::can_edit_field('externalurl', $this->policy, $ctx, $this->userid());
-        $paramswidget = new form_builder_widget(
+        $this->paramsbuilder = [
             'params',
             $existingparams,
             $paramdefs,
-            $paramslocked,
             [
                 'paramqueryname' => get_string('param_queryname', 'smarturl'),
                 'paramchoose' => get_string('param_choose', 'smarturl'),
@@ -223,9 +218,9 @@ class mod_smarturl_mod_form extends moodleform_mod {
                 'addrow' => get_string('param_addmore', 'smarturl'),
                 'removerow' => get_string('param_remove', 'smarturl'),
                 'previewlabel' => get_string('param_preview', 'smarturl'),
-            ]
-        );
-        $mform->addElement('html', html_writer::div($output->render($paramswidget), 'mod-smarturl my-2'));
+            ],
+        ];
+        $this->paramsholder = $mform->addElement('html', '');
 
         // Structured Metadata (single-line Didactika builder, starts with 1 row).
         $mform->addElement('header', 'metadatahdr', get_string('metadatasection', 'smarturl'));
@@ -243,12 +238,10 @@ class mod_smarturl_mod_form extends moodleform_mod {
         $mform->addElement('hidden', 'metadata_json', '');
         $mform->setType('metadata_json', PARAM_RAW);
 
-        $metalocked = !policy_manager::can_edit_field('metadata', $this->policy, $ctx, $this->userid());
-        $metawidget = new form_builder_widget(
+        $this->metabuilder = [
             'metadata',
             $existingmeta,
             $metatypes,
-            $metalocked,
             [
                 'choose' => get_string('choose', 'moodle'),
                 'customkey' => get_string('meta_customkey', 'smarturl'),
@@ -257,9 +250,9 @@ class mod_smarturl_mod_form extends moodleform_mod {
                 'no' => get_string('no'),
                 'addrow' => get_string('meta_addmore', 'smarturl'),
                 'removerow' => get_string('param_remove', 'smarturl'),
-            ]
-        );
-        $mform->addElement('html', html_writer::div($output->render($metawidget), 'mod-smarturl my-2'));
+            ],
+        ];
+        $this->metaholder = $mform->addElement('html', '');
 
         $mform->addElement('header', 'translationshdr', get_string('translate', 'smarturl'));
         $mform->setExpanded('translationshdr', false);
@@ -315,7 +308,7 @@ class mod_smarturl_mod_form extends moodleform_mod {
         $mform = $this->_form;
         $suffix = $this->get_suffix();
         $context = $this->form_context();
-        $locked = !policy_manager::can_edit_field('completion', $this->policy, $context, $this->userid());
+        $locked = !field_access::can_edit('completion', $context, $this->userid());
 
         $elements = [];
         foreach (rule_registry::providers() as $provider) {
@@ -343,7 +336,7 @@ class mod_smarturl_mod_form extends moodleform_mod {
     }
 
     /**
-     * Preprocesses draft poster area, dynamic parameters JSON, metadata JSON, and custom availability.
+     * Preprocesses draft poster area, dynamic parameters JSON and metadata JSON.
      *
      * @param array $defaultvalues Default form values.
      */
@@ -372,32 +365,22 @@ class mod_smarturl_mod_form extends moodleform_mod {
                 'value' => $e['value'],
             ], $entries), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
         }
-
-        if (!empty($this->_cm->id)) {
-            $policy = policy_manager::get_by_cmid((int)$this->_cm->id);
-            if (
-                $policy && !empty($policy->managed_availability_json) && !has_capability(
-                    'mod/smarturl:overrideavailability',
-                    $this->context,
-                )
-            ) {
-                $defaultvalues['availabilityconditionsjson'] = $policy->custom_availability_json ?? '';
-            }
-        }
     }
 
     /**
-     * Enforces granular capabilities, administrator restrictions, and external policy field locks after data load.
+     * Freezes what the capabilities of the person do not let them change, and draws the builders, read-only when
+     * their elements are frozen, whoever froze them.
      */
     public function definition_after_data(): void {
+        global $PAGE;
+
         parent::definition_after_data();
 
         $mform = $this->_form;
         $ctx = $this->form_context();
-        $policy = !empty($this->_cm->id) ? policy_manager::get_by_cmid((int)$this->_cm->id) : null;
         $uid = $this->userid();
 
-        if (!policy_manager::can_edit_field('general', $policy, $ctx, $uid)) {
+        if (!field_access::can_edit('general', $ctx, $uid)) {
             foreach (['name', 'introeditor', 'showdescription', 'thumbnail_url', 'poster_filemanager'] as $el) {
                 if ($mform->elementExists($el)) {
                     $mform->hardFreeze($el);
@@ -405,7 +388,7 @@ class mod_smarturl_mod_form extends moodleform_mod {
             }
         }
 
-        if (!policy_manager::can_edit_field('externalurl', $policy, $ctx, $uid)) {
+        if (!field_access::can_edit('externalurl', $ctx, $uid)) {
             foreach (['externalurl', 'parameters_json'] as $el) {
                 if ($mform->elementExists($el)) {
                     $mform->hardFreeze($el);
@@ -413,7 +396,7 @@ class mod_smarturl_mod_form extends moodleform_mod {
             }
         }
 
-        if (!policy_manager::can_edit_field('display', $policy, $ctx, $uid)) {
+        if (!field_access::can_edit('display', $ctx, $uid)) {
             $fields = ['display_mode', 'popup_width', 'popup_height', 'aspect_ratio', 'duration_seconds',
                 'smu_coursefields', 'smu_coursefieldsmode', 'smu_viewerfields', 'smu_viewerfieldsmode'];
             foreach (array_merge(array_keys(presentation::OPTIONS), presentation::FLAGS) as $key) {
@@ -426,13 +409,13 @@ class mod_smarturl_mod_form extends moodleform_mod {
             }
         }
 
-        if (!policy_manager::can_edit_field('metadata', $policy, $ctx, $uid)) {
+        if (!field_access::can_edit('metadata', $ctx, $uid)) {
             if ($mform->elementExists('metadata_json')) {
                 $mform->hardFreeze('metadata_json');
             }
         }
 
-        if (!policy_manager::can_edit_field('completion', $policy, $ctx, $uid)) {
+        if (!field_access::can_edit('completion', $ctx, $uid)) {
             foreach (['completion', 'completionview', 'completionexpected', 'completionusegrade'] as $el) {
                 $name = $el . $this->get_suffix();
                 if ($mform->elementExists($name)) {
@@ -443,11 +426,34 @@ class mod_smarturl_mod_form extends moodleform_mod {
             }
         }
 
-        if (!policy_manager::can_edit_field('availability', $policy, $ctx, $uid)) {
+        if (!field_access::can_edit('availability', $ctx, $uid)) {
             if ($mform->elementExists('availabilityconditionsjson')) {
                 $mform->hardFreeze('availabilityconditionsjson');
             }
         }
+
+        $output = $PAGE->get_renderer('mod_smarturl');
+        $urlfrozen = $mform->elementExists('externalurl') && $mform->isElementFrozen('externalurl');
+        $this->draw_builder($output, $this->paramsholder, $this->paramsbuilder, $urlfrozen);
+        $this->draw_builder($output, $this->metaholder, $this->metabuilder, !field_access::can_edit('metadata', $ctx, $uid));
+    }
+
+    /**
+     * Draws a row builder in its place.
+     *
+     * @param \renderer_base $output The renderer of the plugin.
+     * @param \HTML_QuickForm_html|null $holder The element that holds it.
+     * @param array $builder Its kind, rows, definitions and strings.
+     * @param bool $locked Whether it shows read-only.
+     */
+    private function draw_builder(\renderer_base $output, ?\HTML_QuickForm_html $holder, array $builder, bool $locked): void {
+        if ($holder === null || $builder === []) {
+            return;
+        }
+
+        [$kind, $rows, $definitions, $strings] = $builder;
+        $widget = new form_builder_widget($kind, $rows, $definitions, $locked, $strings);
+        $holder->setText(html_writer::div($output->render($widget), 'mod-smarturl my-2'));
     }
 
     /**

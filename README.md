@@ -14,7 +14,7 @@ Smart URL is a Moodle activity for websites, documents, images, audio, video, an
 
 Open **Site administration → Plugins → Activity modules → Smart URL** for display defaults, popup dimensions, and file type icons. Follow **Smart URL configuration** to manage the catalogue.
 
-Editing permissions use the standard Moodle capabilities. An integration with `mod/smarturl:manageexternal` can set locks on externally managed activities. A user with `mod/smarturl:bypasspolicy` can edit those fields. Moodle site administrators use their normal administrative access.
+Editing permissions use the standard Moodle capabilities. An integration with `mod/smarturl:manageexternal` creates, reads and updates Smart URLs through the web services. The plugin stores no external governance: an integration that manages activities uses the standard Moodle mechanisms (the idnumber of the course module, its availability, capabilities, and form elements frozen from the `coursemodule_standard_elements` callback). The parameter builder shows read-only when `externalurl` is frozen or `mod/smarturl:editurl` is prohibited on the module, and the metadata builder when `mod/smarturl:editmetadata` is. Moodle site administrators use their normal administrative access.
 
 ## Resource display
 

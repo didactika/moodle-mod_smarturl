@@ -22,7 +22,6 @@ use core_external\external_multiple_structure;
 use core_external\external_single_structure;
 use core_external\external_value;
 use mod_smarturl\local\metadata\metadata_repository;
-use mod_smarturl\local\policy\policy_manager;
 
 /**
  * Replaces or merges structured metadata entries on a Smart URL instance.
@@ -58,8 +57,6 @@ class set_metadata extends external_api {
      * @return array<string, mixed>
      */
     public static function execute(int $cmid, array $entries, string $mode = 'replace'): array {
-        global $USER;
-
         $params = self::validate_parameters(self::execute_parameters(), [
             'cmid' => $cmid,
             'entries' => $entries,
@@ -72,10 +69,6 @@ class set_metadata extends external_api {
 
         if (!has_capability('mod/smarturl:manageexternal', \context_system::instance())) {
             require_capability('mod/smarturl:editmetadata', $context);
-            $policy = policy_manager::get_by_cmid((int)$cm->id);
-            if (!policy_manager::can_edit_field('metadata', $policy, $context, (int)$USER->id)) {
-                throw new \required_capability_exception($context, 'mod/smarturl:editmetadata', 'nopermissions', '');
-            }
         }
 
         if ($params['mode'] === 'merge') {

@@ -73,5 +73,13 @@ function xmldb_smarturl_upgrade(int $oldversion): bool {
         unset_config('defaultdisplay', 'mod_smarturl');
         upgrade_mod_savepoint(true, 2026112700, 'smarturl');
     }
+    if ($oldversion < 2026112701) {
+        $manager = $DB->get_manager();
+        $table = new xmldb_table('smarturl_policy');
+        if ($manager->table_exists($table)) {
+            $manager->drop_table($table);
+        }
+        upgrade_mod_savepoint(true, 2026112701, 'smarturl');
+    }
     return true;
 }

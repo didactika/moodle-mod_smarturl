@@ -17,14 +17,14 @@
 namespace mod_smarturl\local\migration;
 
 use mod_smarturl\local\compat\course_module_actions;
-use mod_smarturl\local\policy\policy_manager;
 
 /**
  * Selective event-emitting migrator from core mod_url to mod_smarturl.
  *
  * Creates replacement Smart URL instances via add_moduleinfo(), replays student completions through
  * completion_info::update_state(), rewires completion dependencies, and deletes legacy mod_url records
- * via core deletion APIs so Moodle Event Bus / Overwatch observe every lifecycle change cleanly.
+ * via core deletion APIs, so every observer of Moodle events sees each lifecycle change. The idnumber and the
+ * availability of each URL move to its Smart URL.
  *
  * @package    mod_smarturl
  * @copyright  2026 Didactika.org
@@ -58,7 +58,6 @@ final class url_migrator {
         }
 
         $dryrun = !empty($options['dryrun']);
-        $managedby = !empty($options['managedby']) ? (string)$options['managedby'] : null;
 
         $urlmoduleid = (int)$DB->get_field('modules', 'id', ['name' => 'url'], MUST_EXIST);
         $clauses = ['module = :urlmoduleid', 'deletioninprogress = 0'];
@@ -243,15 +242,6 @@ final class url_migrator {
 
             self::place_before_legacy((int)$row->section, $newcmid, $oldcmid);
             self::copy_intro_files(\context_module::instance($oldcmid), \context_module::instance($newcmid));
-
-            if ($managedby !== null || $savedidnumber !== '') {
-                policy_manager::upsert_external($newinstanceid, $newcmid, [
-                    'managedby' => $managedby,
-                    'externalkey' => $savedidnumber !== '' ? $savedidnumber : null,
-                    'managedavailability' => $row->availability ?: null,
-                    'lockedfields' => $managedby ? ['externalurl'] : [],
-                ]);
-            }
 
             // Replay student completion records through official Moodle API so completion events fire cleanly.
             $completioninfo = new \completion_info($course);
