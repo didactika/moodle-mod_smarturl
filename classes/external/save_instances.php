@@ -69,23 +69,17 @@ final class save_instances extends external_api {
                 if (!is_array($data)) {
                     throw new \invalid_parameter_exception('Expected an object for the resource.');
                 }
-                $ismanaged = !empty($data['managedby']) && !empty($data['externalkey']) && !empty($data['courseid']);
-                if (empty($data['cmid']) && $ismanaged) {
-                    $key = hash('sha256', json_encode([$data['courseid'], $data['managedby'], $data['externalkey']]));
+                $named = !empty($data['courseid']) && trim((string)($data['idnumber'] ?? '')) !== '';
+                if (empty($data['cmid']) && $named) {
+                    $key = hash('sha256', json_encode([(int)$data['courseid'], (string)$data['idnumber']]));
                     $lock = \core\lock\lock_config::get_lock_factory('mod_smarturl')->get_lock($key, 5);
                     if (!$lock) {
                         throw new \moodle_exception('locktimeout');
                     }
-                    $policies = $DB->get_records(
-                        'smarturl_policy',
-                        ['managed_by' => $data['managedby'], 'external_key' => $data['externalkey']]
-                    );
-                    foreach ($policies as $policy) {
-                        if ($DB->record_exists('smarturl', ['id' => $policy->smarturlid, 'course' => $data['courseid']])) {
-                            $data['cmid'] = $policy->cmid;
-                            unset($data['courseid'], $data['idnumber']);
-                            break;
-                        }
+                    $existing = create_instances::existing_cmid((int)$data['courseid'], (string)$data['idnumber']);
+                    if ($existing !== null) {
+                        $data['cmid'] = $existing;
+                        unset($data['courseid'], $data['idnumber']);
                     }
                 }
                 $updated = empty($data['cmid']) ? create_instances::execute([$data]) : update_instances::execute([$data]);

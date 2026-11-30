@@ -26,11 +26,13 @@ use core_external\external_function_parameters;
 use core_external\external_multiple_structure;
 use core_external\external_single_structure;
 use core_external\external_value;
-use mod_smarturl\local\policy\availability_composer;
-use mod_smarturl\local\policy\policy_manager;
+use mod_smarturl\local\availability_tree;
 
 /**
- * External web service creating batch Smart URL instances with policy locks and metadata.
+ * External web service creating batch Smart URL instances with their availability and metadata.
+ *
+ * An item whose idnumber already names a Smart URL of the course is not created again: its course module is returned
+ * with `created` false, so a caller that retries a batch gets the same activities.
  *
  * @package    mod_smarturl
  * @copyright  2026 Didactika.org
@@ -63,19 +65,15 @@ class create_instances extends external_api {
                 'completion' => new external_value(PARAM_INT, 'Completion tracking mode (0/1/2)', VALUE_DEFAULT, 0),
                 'completionview' => new external_value(PARAM_INT, 'Completion on view (0/1)', VALUE_DEFAULT, 0),
                 'completionexpected' => new external_value(PARAM_INT, 'Completion expected timestamp', VALUE_DEFAULT, 0),
-                'managedavailability' => new external_value(PARAM_RAW, 'Managed availability JSON', VALUE_DEFAULT, ''),
+                'availability' => new external_value(
+                    PARAM_RAW,
+                    'Moodle availability JSON of the course module; empty for no restriction',
+                    VALUE_DEFAULT,
+                    ''
+                ),
                 'presentationjson' => new external_value(PARAM_RAW, 'Presentation settings JSON', VALUE_DEFAULT, ''),
                 'translationsjson' => new external_value(PARAM_RAW, 'Translations by language JSON', VALUE_DEFAULT, ''),
                 'parametersjson' => new external_value(PARAM_RAW, 'Dynamic URL parameters JSON', VALUE_DEFAULT, ''),
-                'managedby' => new external_value(PARAM_ALPHANUMEXT, 'External manager name', VALUE_DEFAULT, ''),
-                'externalkey' => new external_value(PARAM_RAW_TRIMMED, 'External correlation key', VALUE_DEFAULT, ''),
-                'mandatory' => new external_value(PARAM_BOOL, 'Mandatory policy flag', VALUE_DEFAULT, false),
-                'lockedfields' => new external_multiple_structure(
-                    new external_value(PARAM_ALPHA, 'Locked field group'),
-                    'Locked field groups',
-                    VALUE_DEFAULT,
-                    []
-                ),
                 'metadata' => new external_multiple_structure(
                     new external_single_structure([
                         'key' => new external_value(PARAM_ALPHANUMEXT, 'Metadata type shortname or custom key'),
@@ -110,8 +108,18 @@ class create_instances extends external_api {
             $coursecontext = \context_course::instance($course->id);
             require_capability('mod/smarturl:addinstance', $coursecontext);
 
-            availability_composer::validate_external($item['managedavailability']);
-            $combinedavail = availability_composer::compose($item['managedavailability'] ?: null, null);
+            $availability = availability_tree::normalise($item['availability']);
+            $existing = self::existing_cmid((int)$course->id, (string)$item['idnumber']);
+            if ($existing !== null) {
+                $results[] = [
+                    'cmid' => $existing,
+                    'smarturlid' => (int)$DB->get_field('course_modules', 'instance', ['id' => $existing]),
+                    'idnumber' => (string)$item['idnumber'],
+                    'created' => false,
+                ];
+                continue;
+            }
+
             $moduleinfo = (object)[
                 'modulename' => 'smarturl',
                 'module' => (int)$module->id,
@@ -136,34 +144,48 @@ class create_instances extends external_api {
                 'visible' => (int)$item['visible'],
                 'visibleoncoursepage' => 1,
                 'cmidnumber' => (string)$item['idnumber'],
-                'availabilityconditionsjson' => $combinedavail ?? '',
+                'availabilityconditionsjson' => $availability ?? '',
                 'completion' => (int)$item['completion'],
                 'completionview' => (int)$item['completionview'],
                 'completionexpected' => (int)$item['completionexpected'],
             ];
 
             $created = add_moduleinfo($moduleinfo, $course);
-            $cmid = (int)$created->coursemodule;
-            $smarturlid = (int)$created->instance;
-
-            $policy = policy_manager::upsert_external($smarturlid, $cmid, [
-                'managedby' => $item['managedby'] ?: null,
-                'externalkey' => $item['externalkey'] ?: null,
-                'mandatory' => !empty($item['mandatory']),
-                'lockedfields' => $item['lockedfields'],
-                'managedavailability' => $item['managedavailability'] ?: null,
-                'syncacknowledges' => true,
-            ]);
-
             $results[] = [
-                'cmid' => $cmid,
-                'smarturlid' => $smarturlid,
+                'cmid' => (int)$created->coursemodule,
+                'smarturlid' => (int)$created->instance,
                 'idnumber' => (string)$item['idnumber'],
-                'localrevision' => (int)$policy->local_revision,
+                'created' => true,
             ];
         }
 
         return $results;
+    }
+
+    /**
+     * The Smart URL of a course an idnumber already names.
+     *
+     * @param int $courseid The course.
+     * @param string $idnumber The idnumber; empty names none.
+     * @return int|null Its course module, or null.
+     */
+    public static function existing_cmid(int $courseid, string $idnumber): ?int {
+        global $DB;
+
+        if (trim($idnumber) === '') {
+            return null;
+        }
+
+        $cmid = $DB->get_field_sql(
+            'SELECT cm.id
+               FROM {course_modules} cm
+               JOIN {modules} m ON m.id = cm.module AND m.name = :modname
+              WHERE cm.course = :courseid AND cm.idnumber = :idnumber AND cm.deletioninprogress = 0',
+            ['modname' => 'smarturl', 'courseid' => $courseid, 'idnumber' => $idnumber],
+            IGNORE_MULTIPLE
+        );
+
+        return $cmid ? (int)$cmid : null;
     }
 
     /**
@@ -173,10 +195,10 @@ class create_instances extends external_api {
      */
     public static function execute_returns(): external_multiple_structure {
         return new external_multiple_structure(new external_single_structure([
-            'cmid' => new external_value(PARAM_INT, 'Created course module ID'),
-            'smarturlid' => new external_value(PARAM_INT, 'Created smarturl instance ID'),
+            'cmid' => new external_value(PARAM_INT, 'Course module ID'),
+            'smarturlid' => new external_value(PARAM_INT, 'Smart URL instance ID'),
             'idnumber' => new external_value(PARAM_RAW_TRIMMED, 'Module idnumber'),
-            'localrevision' => new external_value(PARAM_INT, 'Policy revision'),
+            'created' => new external_value(PARAM_BOOL, 'False when the idnumber already named a Smart URL of the course'),
         ]));
     }
 }

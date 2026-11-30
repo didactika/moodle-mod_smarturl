@@ -26,12 +26,11 @@ use core_external\external_function_parameters;
 use core_external\external_multiple_structure;
 use core_external\external_single_structure;
 use core_external\external_value;
+use mod_smarturl\local\availability_tree;
 use mod_smarturl\local\compat\course_module_actions;
-use mod_smarturl\local\policy\availability_composer;
-use mod_smarturl\local\policy\policy_manager;
 
 /**
- * External web service updating Smart URL instances, two-branch availability, policies, and metadata.
+ * External web service updating Smart URL instances, their availability and their metadata.
  *
  * @package    mod_smarturl
  * @copyright  2026 Didactika.org
@@ -63,18 +62,14 @@ class update_instances extends external_api {
                 'completion' => new external_value(PARAM_INT, 'Completion tracking', VALUE_OPTIONAL),
                 'completionview' => new external_value(PARAM_INT, 'Completion on view', VALUE_OPTIONAL),
                 'completionexpected' => new external_value(PARAM_INT, 'Completion expected timestamp', VALUE_OPTIONAL),
-                'managedavailability' => new external_value(PARAM_RAW, 'Managed availability branch JSON', VALUE_OPTIONAL),
+                'availability' => new external_value(
+                    PARAM_RAW,
+                    'Moodle availability JSON of the course module; empty clears it',
+                    VALUE_OPTIONAL
+                ),
                 'presentationjson' => new external_value(PARAM_RAW, 'Presentation settings JSON', VALUE_OPTIONAL),
                 'translationsjson' => new external_value(PARAM_RAW, 'Translations by language JSON', VALUE_OPTIONAL),
                 'parametersjson' => new external_value(PARAM_RAW, 'Dynamic URL parameters JSON', VALUE_OPTIONAL),
-                'managedby' => new external_value(PARAM_ALPHANUMEXT, 'Managed by', VALUE_OPTIONAL),
-                'externalkey' => new external_value(PARAM_RAW_TRIMMED, 'External correlation key', VALUE_OPTIONAL),
-                'mandatory' => new external_value(PARAM_BOOL, 'Mandatory flag', VALUE_OPTIONAL),
-                'lockedfields' => new external_multiple_structure(
-                    new external_value(PARAM_ALPHA, 'Locked field group'),
-                    'Locked field groups',
-                    VALUE_OPTIONAL
-                ),
                 'metadata' => new external_multiple_structure(
                     new external_single_structure([
                         'key' => new external_value(PARAM_ALPHANUMEXT, 'Metadata key'),
@@ -88,7 +83,7 @@ class update_instances extends external_api {
     }
 
     /**
-     * Updates instances in batch and acknowledges external sync revision.
+     * Updates instances in batch; only what an item sends changes.
      *
      * @param array $instances Update payloads.
      * @return array<int, array<string, mixed>> Results.
@@ -109,10 +104,10 @@ class update_instances extends external_api {
             $course = $DB->get_record('course', ['id' => $cm->course], '*', MUST_EXIST);
             $instance = $DB->get_record('smarturl', ['id' => $cm->instance], '*', MUST_EXIST);
 
-            if (array_key_exists('managedavailability', $item)) {
-                availability_composer::validate_external($item['managedavailability']);
-            }
-            $update = (object)['instance' => (int)$instance->id, 'coursemodule' => $cmid, '_skippolicycheck' => true];
+            $availability = array_key_exists('availability', $item)
+                ? availability_tree::normalise($item['availability'])
+                : false;
+            $update = (object)['instance' => (int)$instance->id, 'coursemodule' => $cmid, '_skipfieldaccess' => true];
             if (array_key_exists('name', $item)) {
                 $update->name = $item['name'];
             }
@@ -195,29 +190,15 @@ class update_instances extends external_api {
                 }
             }
 
-            $policy = policy_manager::get_by_cmid($cmid);
-            $managedavail = array_key_exists('managedavailability', $item)
-                ? ($item['managedavailability'] ?: null)
-                : ($policy->managed_availability_json ?? null);
-            $customavail = $policy->custom_availability_json ?? null;
-            if (array_key_exists('managedavailability', $item)) {
-                $combined = availability_composer::compose($managedavail, $customavail);
-                $DB->set_field('course_modules', 'availability', $combined, ['id' => $cmid]);
+            if ($availability !== false) {
+                $DB->set_field('course_modules', 'availability', $availability, ['id' => $cmid]);
             }
-
-            $policyinput = ['syncacknowledges' => true];
-            foreach (['managedby', 'externalkey', 'mandatory', 'lockedfields', 'managedavailability'] as $pk) {
-                if (array_key_exists($pk, $item)) {
-                    $policyinput[$pk] = $item[$pk];
-                }
-            }
-            $savedpolicy = policy_manager::upsert_external((int)$instance->id, $cmid, $policyinput);
 
             $dirtycourses[(int)$course->id] = true;
             $results[] = [
                 'cmid' => $cmid,
                 'smarturlid' => (int)$instance->id,
-                'ackedrevision' => (int)$savedpolicy->acked_revision,
+                'updated' => true,
             ];
         }
 
@@ -237,7 +218,7 @@ class update_instances extends external_api {
         return new external_multiple_structure(new external_single_structure([
             'cmid' => new external_value(PARAM_INT, 'Updated course module ID'),
             'smarturlid' => new external_value(PARAM_INT, 'Updated instance ID'),
-            'ackedrevision' => new external_value(PARAM_INT, 'Acknowledged policy revision'),
+            'updated' => new external_value(PARAM_BOOL, 'Whether the instance was written'),
         ]));
     }
 }

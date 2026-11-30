@@ -90,13 +90,6 @@ $capabilities = [
             'manager' => CAP_ALLOW,
         ],
     ],
-    'mod/smarturl:overrideavailability' => [
-        'captype' => 'write',
-        'contextlevel' => CONTEXT_MODULE,
-        'archetypes' => [
-            'manager' => CAP_ALLOW,
-        ],
-    ],
     'mod/smarturl:editmetadata' => [
         'captype' => 'write',
         'contextlevel' => CONTEXT_MODULE,
@@ -128,12 +121,6 @@ $capabilities = [
             'editingteacher' => CAP_ALLOW,
             'manager' => CAP_ALLOW,
         ],
-    ],
-    'mod/smarturl:bypasspolicy' => [
-        'riskbitmask' => RISK_CONFIG,
-        'captype' => 'write',
-        'contextlevel' => CONTEXT_COURSE,
-        'archetypes' => [],
     ],
     'mod/smarturl:manageexternal' => [
         'riskbitmask' => RISK_CONFIG | RISK_DATALOSS,

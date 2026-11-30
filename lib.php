@@ -25,13 +25,12 @@
 
 use mod_smarturl\completion\rule_registry;
 use mod_smarturl\local\activity_content;
+use mod_smarturl\local\field_access;
 use mod_smarturl\local\metadata\metadata_repository;
 use mod_smarturl\local\presentation;
 use mod_smarturl\local\protected_resource;
 use mod_smarturl\local\viewer_data;
 use mod_smarturl\local\url\resource_target;
-use mod_smarturl\local\policy\availability_composer;
-use mod_smarturl\local\policy\policy_manager;
 
 /**
  * Declares features supported by mod_smarturl.
@@ -139,7 +138,6 @@ function smarturl_add_instance(\stdClass $data, $mform = null): int {
         if (presentation::for_instance($record)['protected']) {
             file_save_draft_area_files($data->smu_resourcefile, $context->id, 'mod_smarturl', protected_resource::AREA, 0);
         }
-        $DB->set_field('smarturl_policy', 'cmid', $cmid, ['smarturlid' => $id]);
     }
 
     metadata_repository::replace_for_instance($id, smarturl_extract_metadata_entries($data));
@@ -148,7 +146,7 @@ function smarturl_add_instance(\stdClass $data, $mform = null): int {
 }
 
 /**
- * Updates an existing Smart URL instance, respecting external policy locks and 2-branch availability.
+ * Updates an existing Smart URL instance; from the form, each group of settings only with its capability.
  *
  * @param \stdClass $data Form or API data.
  * @param mixed $mform Optional form instance.
@@ -160,12 +158,10 @@ function smarturl_update_instance(\stdClass $data, $mform = null): bool {
     $id = (int)$data->instance;
     $existing = $DB->get_record('smarturl', ['id' => $id], '*', MUST_EXIST);
     $cmid = (int)($data->coursemodule ?? 0);
-    $policy = $cmid > 0 ? policy_manager::get_by_cmid($cmid) : policy_manager::get_by_smarturlid($id);
     $context = $cmid > 0 ? \context_module::instance($cmid) : \context_course::instance((int)$existing->course);
 
-    $can = static fn(string $field): bool => empty($data->_skippolicycheck)
-        ? policy_manager::can_edit_field($field, $policy, $context, (int)$USER->id)
-        : true;
+    $can = static fn(string $field): bool => !empty($data->_skipfieldaccess)
+        || field_access::can_edit($field, $context, (int)$USER->id);
 
     $record = clone $existing;
     $record->timemodified = time();
@@ -257,46 +253,11 @@ function smarturl_update_instance(\stdClass $data, $mform = null): bool {
         }
     }
 
-    if (empty($data->_skippolicycheck) && $cmid > 0) {
-        $cm = $DB->get_record('course_modules', ['id' => $cmid], 'id, course, availability');
-        if ($cm && $policy !== null) {
-            $managedavail = $policy->managed_availability_json;
-            $newavail = $cm->availability;
-            if (!empty($managedavail) && !policy_manager::can_edit_field('availability', $policy, $context, (int)$USER->id)) {
-                $newavail = availability_composer::compose($managedavail, $policy->custom_availability_json);
-                $DB->set_field('course_modules', 'availability', $newavail, ['id' => $cmid]);
-            } else if (!empty($managedavail) && !has_capability('mod/smarturl:overrideavailability', $context)) {
-                $custombranch = availability_composer::extract_custom($cm->availability, $managedavail);
-                $combined = availability_composer::compose($managedavail, $custombranch);
-                $DB->set_field('course_modules', 'availability', $combined, ['id' => $cmid]);
-                policy_manager::record_local_override($id, $cmid, (int)$USER->id, $custombranch);
-            } else {
-                policy_manager::record_local_override($id, $cmid, (int)$USER->id, $cm->availability);
-            }
-
-            if (!empty($policy->managed_by)) {
-                $updatedpolicy = policy_manager::get_by_cmid($cmid);
-                $event = \mod_smarturl\event\resource_overridden::create([
-                    'objectid' => $id,
-                    'context' => \context_module::instance($cmid),
-                    'courseid' => (int)$record->course,
-                    'other' => [
-                        'cmid' => $cmid,
-                        'managedby' => (string)$policy->managed_by,
-                        'externalkey' => (string)($policy->external_key ?? ''),
-                        'localrevision' => $updatedpolicy ? (int)$updatedpolicy->local_revision : 1,
-                    ],
-                ]);
-                $event->trigger();
-            }
-        }
-    }
-
     return true;
 }
 
 /**
- * Deletes a Smart URL instance and all related metadata/policy rows.
+ * Deletes a Smart URL instance and its metadata.
  *
  * @param int $id Instance ID.
  * @return bool True if deleted.
@@ -309,7 +270,6 @@ function smarturl_delete_instance(int $id): bool {
     }
 
     $DB->delete_records('smarturl_meta_value', ['smarturlid' => $id]);
-    $DB->delete_records('smarturl_policy', ['smarturlid' => $id]);
     $DB->delete_records('smarturl', ['id' => $id]);
 
     return true;

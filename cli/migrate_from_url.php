@@ -39,7 +39,6 @@ use mod_smarturl\local\migration\url_migrator;
         'cmids' => '',
         'idnumber-prefix' => '',
         'url-pattern' => '',
-        'managed-by' => '',
         'all-urls' => false,
     ],
     ['h' => 'help']
@@ -56,9 +55,8 @@ if (!empty($options['help'])) {
         . "  --courseid=<id>            Filter by course ID.\n"
         . "  --categoryid=<id>          Filter by course category ID.\n"
         . "  --cmids=1,2,3              Filter explicit course module IDs.\n"
-        . "  --idnumber-prefix=<str>    Migrate only mod_url rows with matching cm.idnumber prefix (e.g. ekko-).\n"
+        . "  --idnumber-prefix=<str>    Migrate only mod_url rows with matching cm.idnumber prefix (e.g. catalogue-).\n"
         . "  --url-pattern=<str|regex>  Filter by external URL substring or PCRE regex.\n"
-        . "  --managed-by=<name>        Populate smarturl_policy.managed_by (e.g. ekko).\n"
         . "  --all-urls                 Required explicitly to run without any selector filter.\n"
         . "  -h, --help                 Show this help.\n";
     exit(0);
@@ -73,7 +71,6 @@ $report = url_migrator::run([
     'cmids' => $cmids,
     'idnumberprefix' => (string)$options['idnumber-prefix'],
     'urlpattern' => (string)$options['url-pattern'],
-    'managedby' => (string)$options['managed-by'],
     'allurls' => !empty($options['all-urls']),
 ]);
 

@@ -22,7 +22,6 @@ use core_external\external_multiple_structure;
 use core_external\external_single_structure;
 use core_external\external_value;
 use mod_smarturl\local\metadata\metadata_repository;
-use mod_smarturl\local\policy\policy_manager;
 
 /**
  * Paginated reader of Smart URL instances across one or more courses using Moodle modinfo and DML APIs.
@@ -96,13 +95,6 @@ class get_instances extends external_api {
 
         $instanceids = array_map(static fn($cm) => (int)$cm->instance, $slice);
         $instances = $DB->get_records_list('smarturl', 'id', $instanceids);
-        $policies = $DB->get_records_list(
-            'smarturl_policy',
-            'smarturlid',
-            $instanceids,
-            '',
-            'smarturlid, managed_by, external_key, locked_fields_json, custom_availability_json, local_revision, acked_revision',
-        );
         $metabyid = $params['includedetails'] ? metadata_repository::for_instances($instanceids, true) : [];
 
         $items = [];
@@ -111,7 +103,6 @@ class get_instances extends external_api {
             if (!$s) {
                 continue;
             }
-            $pol = $policies[(int)$s->id] ?? null;
             $secinfo = $cm->get_modinfo()->get_section_info((int)$cm->sectionnum);
             $items[] = [
                 'cmid' => (int)$cm->id,
@@ -132,12 +123,6 @@ class get_instances extends external_api {
                 'completionview' => (int)$cm->completionview,
                 'completionexpected' => (int)$cm->completionexpected,
                 'availability' => (string)($cm->availability ?? ''),
-                'managedby' => $pol ? (string)($pol->managed_by ?? '') : '',
-                'externalkey' => $pol ? (string)($pol->external_key ?? '') : '',
-                'lockedfields' => policy_manager::locked_fields($pol),
-                'customavailability' => $pol ? (string)($pol->custom_availability_json ?? '') : '',
-                'localrevision' => $pol ? (int)$pol->local_revision : 0,
-                'ackedrevision' => $pol ? (int)$pol->acked_revision : 0,
                 'parametersjson' => (string)($s->parameters_json ?? ''),
                 'presentationjson' => (string)($s->presentation_json ?? ''),
                 'translationsjson' => (string)($s->translations_json ?? ''),
@@ -188,12 +173,6 @@ class get_instances extends external_api {
                 'completionview' => new external_value(PARAM_INT, 'Completion view flag'),
                 'completionexpected' => new external_value(PARAM_INT, 'Completion expected timestamp'),
                 'availability' => new external_value(PARAM_RAW, 'Combined availability JSON'),
-                'managedby' => new external_value(PARAM_RAW_TRIMMED, 'Managed by'),
-                'externalkey' => new external_value(PARAM_RAW_TRIMMED, 'External key'),
-                'lockedfields' => new external_multiple_structure(new external_value(PARAM_ALPHA, 'Locked field')),
-                'customavailability' => new external_value(PARAM_RAW, 'Custom availability branch JSON'),
-                'localrevision' => new external_value(PARAM_INT, 'Local override revision'),
-                'ackedrevision' => new external_value(PARAM_INT, 'Acknowledged revision'),
                 'parametersjson' => new external_value(PARAM_RAW, 'Dynamic URL parameters JSON'),
                 'presentationjson' => new external_value(PARAM_RAW, 'Presentation settings JSON'),
                 'translationsjson' => new external_value(PARAM_RAW, 'Translations by language JSON'),

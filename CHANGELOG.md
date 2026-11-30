@@ -6,8 +6,8 @@ All notable changes to this project will be documented in this file.
 
 ### Added
 - Initial release of `mod_smarturl` for Moodle 5.3 (`main` line).
-- Normalized database schema for activity instances, dynamic URL parameter definitions, configurable metadata types, high-volume metadata values, and external policy governance.
-- Native `moodleform_mod` with policy field-locking, granular capabilities, and two-branch `availability` composition.
+- Normalized database schema for activity instances, dynamic URL parameter definitions, configurable metadata types, and high-volume metadata values.
+- Native `moodleform_mod` with granular capabilities.
 - Didactika Design System UI in React + TypeScript (`ResourceView` and `AdminConfig`) built for Moodle 5.3 ESM.
 - Extensible completion architecture via `smarturlcomp_*` subplugins and PSR-14 hooks.
 - Full external REST Web Services, backup/restore, Privacy API, PHPUnit tests, and selective event-emitting `cli/migrate_from_url.php`.
@@ -18,6 +18,6 @@ All notable changes to this project will be documented in this file.
 - Manage installed player, metadata, catalogue and completion extensions from site administration.
 - Consolidate editor reads and batch resource writes while preserving existing integration calls.
 - Load external resources on click after Moodle checks access.
-- Add `policy_manager::raise_local_revision()`, so another plugin that counts the changes of the same course module raises the local revision of its policy, never lowering it.
 - Show the description in the course information dialog and group metadata on the resource page.
 - Stop showing the integration that manages a resource and its count of protected fields on the resource page: they are for the integration, not for teachers or students; an image card now opens the details chosen for the course page from its information button.
+- Store no external governance: no policy table, field locks, revisions or override events. An integration governs a Smart URL through standard Moodle mechanisms (idnumber, availability, capabilities and form elements frozen from `coursemodule_standard_elements`); the parameter builder shows read-only when `externalurl` is frozen, and each builder when its capability is prohibited on the module. The web services take and return the standard `availability` of the course module, and `create_instances` returns the existing activity of an idnumber instead of creating it again.

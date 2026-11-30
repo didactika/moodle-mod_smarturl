@@ -38,7 +38,7 @@ interface rule_provider {
      * @param \MoodleQuickForm $mform Form object.
      * @param string $suffix Form suffix returned by moodleform_mod::get_suffix().
      * @param \context $context Course or module context.
-     * @param bool $locked Whether completion editing is locked by policy or capabilities.
+     * @param bool $locked Whether completion editing is locked by capabilities.
      * @return string[] Element names added to the completion section.
      */
     public function extend_form(\MoodleQuickForm $mform, string $suffix, \context $context, bool $locked): array;

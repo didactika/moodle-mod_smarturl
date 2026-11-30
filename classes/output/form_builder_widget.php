@@ -33,7 +33,7 @@ class form_builder_widget implements react_component_renderable, \renderable {
      * @param string $kind Builder mode (`params` or `metadata`).
      * @param array $initialrows Existing rows.
      * @param array $catalog Parameter definitions or metadata types.
-     * @param bool $locked Whether editing is locked by permissions or policy.
+     * @param bool $locked Whether editing is locked, by capabilities or because another plugin froze it.
      * @param array $strings Localized UI strings.
      */
     public function __construct(
