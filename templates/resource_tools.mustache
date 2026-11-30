@@ -4,10 +4,10 @@
     Example context (json):
     {"details":"Resource details","detailhtml":"<p>Web</p>"}
 }}
-<div id="smu-tools-{{uniqid}}" data-region="resource-tools">
+<div id="smu-tools-{{uniqid}}" data-region="resource-tools" data-placement="{{placement}}">
     <button class="btn btn-link btn-icon" type="button"
         data-action="show-details" title="{{details}}" aria-label="{{details}}">
-        {{#pix}}i/info, core{{/pix}}
+        {{#pix}}i/circleinfo, core{{/pix}}
     </button>
     <template data-title="{{details}}">
         <div class="mod-smarturl" data-region="dialog-content">{{{detailhtml}}}</div>

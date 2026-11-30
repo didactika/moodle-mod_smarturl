@@ -96,5 +96,5 @@ if ($auxiliary) {
     }
 }
 $classes = 'mod-smarturl' . ($auxiliary ? ' container py-3' : '');
-echo html_writer::div(html_writer::div($heading . $body . $details, 'd-grid gap-3'), $classes);
+echo html_writer::div(html_writer::div($heading . $body . $details, 'd-grid gap-3'), $classes, ['data-region' => 'viewer']);
 echo $OUTPUT->footer();

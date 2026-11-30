@@ -101,17 +101,47 @@ class renderer extends plugin_renderer_base {
      *
      * @param array $fields Visible resource metadata.
      * @param string $description Formatted course resource description.
+     * @param string $placement Where it sits: 'cover' over the cover image, or 'title' beside the name of the activity.
      * @return string
      */
-    public function resource_tools(array $fields, string $description = ''): string {
+    public function resource_tools(array $fields, string $description = '', string $placement = 'title'): string {
         if (!$fields && trim($description) === '') {
             return '';
         }
         $data = [
+            'placement' => $placement === 'cover' ? 'cover' : 'title',
             'detailhtml' => $this->resource_details($fields, $description),
             'details' => get_string('resourceinformation', 'smarturl'),
         ];
         return $this->render_from_template('mod_smarturl/resource_tools', $data);
+    }
+
+    /**
+     * Renders what a resource of the link style shows under its name in a course: its description and its metadata as chips.
+     *
+     * @param array $fields Visible metadata.
+     * @param string $description Formatted resource description.
+     * @return string Empty when there is nothing to show.
+     */
+    public function resource_summary(array $fields, string $description = ''): string {
+        $chips = [];
+        foreach ($fields as $field) {
+            $value = (string)$field['value'];
+            if ($field['datatype'] === 'BOOLEAN') {
+                $value = get_string(in_array(strtolower($value), ['1', 'true', 'yes', 'si'], true) ? 'yes' : 'no');
+            }
+            if ($value !== '') {
+                $chips[] = ['label' => $field['label'], 'value' => $value];
+            }
+        }
+        if ($chips === [] && trim($description) === '') {
+            return '';
+        }
+        return $this->render_from_template('mod_smarturl/resource_summary', [
+            'description' => $description,
+            'haschips' => $chips !== [],
+            'chips' => $chips,
+        ]);
     }
 
     /**

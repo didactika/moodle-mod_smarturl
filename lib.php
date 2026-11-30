@@ -450,6 +450,8 @@ function smarturl_cm_info_view(cm_info $cm): void {
         ? get_string('launch_' . strtolower($launch), 'smarturl')
         : get_string('openactivity', 'smarturl');
     $courseintro = activity_content::description($instance, $cm->context, (int)$cm->id);
+    $titlehidden = !$profile['title'] || $profile['course'] === 'IMAGE';
+    $titletools = '';
     $parts = [];
     $renderer = $PAGE->get_renderer('mod_smarturl');
     if ($profile['course'] !== 'LINK' || $launch === 'INLINE') {
@@ -478,21 +480,28 @@ function smarturl_cm_info_view(cm_info $cm): void {
                         'data-region' => 'launch',
                     ]);
                 }
+                // The name of the activity is the link of the resource, as in a link of Moodle. The cover is the same link for
+                // those who point at it, so it is left out of the keyboard and of assistive technology while the name shows.
                 $cover = html_writer::link($action, $picture, $attributes + [
                     'class' => 'd-block rounded',
                     'data-action' => 'launch',
-                    'aria-label' => $name . ' · ' . $actionlabel,
-                ]);
+                ] + ($titlehidden ? ['aria-label' => $name . ' · ' . $actionlabel] : ['tabindex' => '-1', 'aria-hidden' => 'true']));
             }
+            // A resource with no cover has no second way in: its name is the link. A button stands in only when the name is hidden.
             $actions = '';
-            if (!$cover) {
+            if (!$cover && $titlehidden) {
                 $actions = html_writer::link($action, $actionlabel, $attributes + ['class' => 'btn btn-primary btn-sm']);
             }
-            $parts[] = $renderer->course_card([
-                'cover' => $cover,
-                'tools' => $renderer->resource_tools($fields, $courseintro),
-                'actions' => $actions,
-            ]);
+            // Over the cover when there is one. Otherwise beside the name, where the page puts it once it loads (see
+            // mod_smarturl/resource_tools), so it waits out of sight; if the name is hidden it stays in view under it.
+            $tools = $renderer->resource_tools($fields, $courseintro, $cover ? 'cover' : 'title');
+            if (!$cover && !$titlehidden) {
+                $titletools = $tools;
+                $tools = '';
+            }
+            if ($cover || $actions !== '' || $tools !== '') {
+                $parts[] = $renderer->course_card(['cover' => $cover, 'tools' => $tools, 'actions' => $actions]);
+            }
         }
         if ($launch === 'INLINE' && $target['kind'] !== 'link') {
             $embed = viewer_data::player_markup($target, $name, (int)$cm->id, $profile['deferred']);
@@ -500,13 +509,24 @@ function smarturl_cm_info_view(cm_info $cm): void {
             $parts[] = $renderer->render($preview);
         }
     }
-    if ($profile['course'] === 'LINK' && ($fields || trim($courseintro) !== '')) {
-        $parts[] = $renderer->resource_tools($fields, $courseintro);
+    if ($profile['course'] === 'LINK') {
+        // As Moodle shows the description of an activity, under its name, with the metadata as chips.
+        $summary = $renderer->resource_summary($fields, $courseintro);
+        if ($summary !== '') {
+            $cm->set_content($summary, true);
+        }
     }
+    $after = '';
     if ($parts) {
-        $cm->set_after_link(html_writer::div(html_writer::div(implode('', $parts), 'd-grid gap-2'), 'mod-smarturl my-2', [
+        $after .= html_writer::div(html_writer::div(implode('', $parts), 'd-grid gap-2'), 'mod-smarturl my-2', [
             'data-region' => 'course-resource',
-        ]));
+        ]);
+    }
+    if ($titletools !== '') {
+        $after .= html_writer::div($titletools, 'mod-smarturl', ['data-region' => 'title-tools', 'hidden' => 'hidden']);
+    }
+    if ($after !== '') {
+        $cm->set_after_link($after);
     }
 }
 

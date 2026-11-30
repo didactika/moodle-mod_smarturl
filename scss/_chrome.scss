@@ -521,6 +521,11 @@
         &[aria-selected="true"] {
             color: var(--dd-primary-ink);
             font-weight: 600;
+
+            // Moodle marks the chosen option with a check of its own before it; the menu marks it after the label.
+            &::before {
+                content: none;
+            }
         }
 
         &[hidden] {
