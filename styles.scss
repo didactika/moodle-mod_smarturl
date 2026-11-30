@@ -9,9 +9,8 @@
 // their length says nothing about how the rules read, so the generated file does not count it.
 /* stylelint-disable max-line-length */
 
-// The dialogs of the pages drawn with the Didactika design system (https://moodle-design.didactika.org/): Moodle puts them at the
-// end of the page, outside the screen, so they are reached by the id Moodle gives the body of each page.
-$smu-modal: "#page-mod-smarturl-admin .modal, #page-mod-smarturl-plugins .modal";
+// Moodle appends its dialogs outside the plugin pages. Scope the layer to the admin pages and to dialogs with Smart URL content.
+$smu-modal: '#page-mod-smarturl-admin .modal, #page-mod-smarturl-plugins .modal, .modal:has(.mod-smarturl[data-region="dialog-content"])';
 
 @import 'scss/tabs';
 @import 'scss/states';
@@ -22,8 +21,8 @@ $smu-modal: "#page-mod-smarturl-admin .modal, #page-mod-smarturl-plugins .modal"
 @import 'scss/components';
 @import 'scss/viewer';
 @import 'scss/admin';
-@import 'scss/form';
 @import 'scss/presentation';
+@import 'scss/resource';
 @import 'scss/settings';
 @import 'scss/bootstrap4';
 

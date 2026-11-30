@@ -149,27 +149,4 @@ class renderer extends plugin_renderer_base {
             'descriptionlabel' => get_string('description'),
         ]);
     }
-
-    /**
-     * Gets the native completion data for the compact activity tools.
-     *
-     * @param \cm_info $cm Activity information.
-     * @param int $userid Current user.
-     * @return string
-     */
-    public function completion_tools(\cm_info $cm, int $userid): string {
-        $details = \core_completion\cm_completion_details::get_instance($cm, $userid);
-        $output = new \core_course\output\activity_completion($cm, $details);
-        $data = (array)$output->export_for_template($this);
-        if (empty($data['hascompletion']) || empty($data['uservisible'])) {
-            return '';
-        }
-        if (!empty($data['showmanualcompletion'])) {
-            return $this->render_from_template('core_course/completion_manual', $data);
-        }
-        if (empty($data['completiondetails'])) {
-            return '';
-        }
-        return $this->render_from_template('mod_smarturl/compact_completion', $data);
-    }
 }

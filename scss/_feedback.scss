@@ -204,6 +204,11 @@
             height: var(--dd-h-sm);
         }
 
+        &.btn-lg {
+            width: var(--dd-h-lg);
+            height: var(--dd-h-lg);
+        }
+
         & .icon {
             margin: 0;
         }

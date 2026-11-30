@@ -44,7 +44,7 @@
         {{/isembed}}
         {{^isembed}}
         <div class="{{^hasthumbnail}}d-flex align-items-center justify-content-center bg-light py-5{{/hasthumbnail}}" data-region="cover">
-            {{#hasthumbnail}}<img src="{{thumbnailurl}}" alt="">{{/hasthumbnail}}
+            {{#hasthumbnail}}<img class="img-fluid w-100 d-block" data-region="cover-image" src="{{thumbnailurl}}" alt="">{{/hasthumbnail}}
             {{#ismodal}}
             <button type="button" class="btn btn-primary btn-icon btn-lg rounded-circle" data-region="launch" data-action="open-modal"
                 aria-label="{{strings.launchmodal}}" title="{{strings.launchmodal}}">{{> mod_smarturl/launch_icon }}</button>
@@ -54,7 +54,7 @@
                 aria-label="{{strings.launchiframe}}" title="{{strings.launchiframe}}">{{> mod_smarturl/launch_icon }}</button>
             {{/isinline}}
             {{#isdirect}}
-            <a class="btn btn-primary btn-icon btn-lg rounded-circle" data-region="launch" href="{{gourl}}" target="_blank"
+            <a class="btn btn-primary btn-icon btn-lg rounded-circle" data-region="launch" data-action="launch" href="{{gourl}}" target="_blank"
                 rel="noopener noreferrer" aria-label="{{primarylabel}}" title="{{primarylabel}}">{{> mod_smarturl/launch_icon }}</a>
             {{/isdirect}}
         </div>
@@ -63,7 +63,7 @@
 
     {{#hasbar}}
     <div class="d-flex flex-wrap align-items-center justify-content-between gap-3" data-region="resource-bar">
-        <div>{{#hasduration}}<span class="badge rounded-pill text-bg-secondary">{{durationlabel}}</span>{{/hasduration}}</div>
+        <div>{{#hasduration}}<span class="badge badge-soft rounded-pill text-bg-secondary">{{durationlabel}}</span>{{/hasduration}}</div>
         {{#isembed}}
         <a class="btn btn-outline-secondary btn-sm" href="{{gourl}}" target="_blank" rel="noopener noreferrer">{{#pix}}i/externallink, core{{/pix}}{{strings.openresource}}</a>
         {{/isembed}}

@@ -106,3 +106,62 @@
         }
     }
 }
+
+.mod-smarturl {
+    // A builder of rows: as wide as a form reads well, one row for each variable or field.
+    & [data-region="builder"] {
+        max-inline-size: 58rem;
+    }
+
+    // The fields of a row share its width; the value of a field takes more of it. The actions keep their size at its end.
+    & [data-region="row"] > :is(.form-control, .form-select, .custom-select) {
+        flex: 1 1 11rem;
+        min-width: 9rem;
+        width: auto;
+    }
+
+    & [data-region="row"] > [data-field="value"] {
+        flex: 1.6 1 14rem;
+    }
+
+    & [data-region="row-actions"] .btn + .btn {
+        margin-inline-start: 0.125rem;
+    }
+
+    // The frame that shows the activity as it will look, in a dialog. On a phone width it narrows to a phone.
+    & [data-region="preview-frame"] {
+        display: block;
+        width: 100%;
+        height: 60vh;
+        min-height: 20rem;
+        margin-inline: auto;
+        background-color: var(--dd-surface);
+
+        &[data-viewport="mobile"] {
+            max-width: 390px;
+        }
+    }
+}
+
+// The dialog of a catalogue item lays its fields one under the other, as a modal form is narrow.
+form:has([data-smarturl-schema-form]) .fitem .felement {
+    max-width: 100%;
+    flex: 1 1 100%;
+}
+
+form:has([data-smarturl-schema-form]) .fitem .col-md-3 {
+    max-width: 100%;
+    flex: 1 1 100%;
+    margin-block-end: 0.25rem;
+}
+
+form:has([data-smarturl-schema-form]) .felement .form-select,
+form:has([data-smarturl-schema-form]) .felement textarea {
+    width: 100%;
+}
+
+// The checkboxes of the Smart URL forms take the primary colour of the theme.
+form:has([name="smu_launch"]) input[type="checkbox"],
+form:has([data-smarturl-schema-form]) input[type="checkbox"] {
+    accent-color: var(--bs-primary, var(--primary));
+}

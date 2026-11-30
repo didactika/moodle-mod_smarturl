@@ -13,5 +13,5 @@ Feature: View a Smart URL document
       | smarturl | RESOURCE | reference | Reference document | Document description.    | https://example.org/reference.pdf    | EMBED        |
     When I am on the "Reference document" "smarturl activity" page logged in as "admin"
     Then I should see "Document description."
-    And ".smu-player iframe" "css_element" should exist
-    And ".smu-description" "css_element" should exist
+    And ".mod-smarturl [data-region='player'] iframe" "css_element" should exist
+    And ".mod-smarturl [data-region='description']" "css_element" should exist

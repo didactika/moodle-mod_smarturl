@@ -66,13 +66,11 @@ if ($auxiliary) {
 }
 $name = format_string(activity_content::title($smarturl), true, ['context' => $context]);
 $PAGE->activityheader->set_description('');
-$PAGE->activityheader->set_hidecompletion(true);
 $PAGE->set_title($name);
 $PAGE->set_heading($auxiliary ? $name : format_string($course->fullname));
 if (!$auxiliary && ($tab = $PAGE->secondarynav->get('modulepage'))) {
     $tab->text = viewer_data::navigation_label($target);
 }
-
 
 $page = new \mod_smarturl\output\resource_page($smarturl, $course, $cm, $context, $USER);
 $renderer = $PAGE->get_renderer('mod_smarturl');
@@ -81,17 +79,22 @@ $fields = presentation::select_fields(
     \mod_smarturl\local\metadata\metadata_repository::for_instance((int)$smarturl->id),
     $profile['viewerfields'],
 );
-$tools = $renderer->resource_tools([], false, $renderer->completion_tools($PAGE->cm, $USER->id));
 $details = $fields ? html_writer::tag(
     'section',
     $OUTPUT->heading(get_string('metadataheading', 'smarturl'), 2, 'h5') . $renderer->resource_details($fields),
-    ['class' => 'smu-view-details'],
+    ['data-region' => 'details'],
 ) : '';
 
 echo $OUTPUT->header();
+$heading = '';
 if ($auxiliary) {
-    echo html_writer::div($OUTPUT->heading($name, 1, 'h3'), 'container py-3 pb-0');
+    $heading = $OUTPUT->heading($name, 1, 'h3 mb-0');
+    $completion = \core_completion\cm_completion_details::get_instance($PAGE->cm, $USER->id);
+    if ($completion->has_completion()) {
+        $activitycompletion = new \core_course\output\activity_completion($PAGE->cm, $completion);
+        $heading .= $OUTPUT->render_from_template('core_course/activity_info', $activitycompletion->export_for_template($OUTPUT));
+    }
 }
-$classes = 'mod-smarturl smu-viewer-layout' . ($auxiliary ? ' smu-auxiliary-viewer container pb-4' : '');
-echo html_writer::div($tools . $body . $details, $classes);
+$classes = 'mod-smarturl' . ($auxiliary ? ' container py-3' : '');
+echo html_writer::div(html_writer::div($heading . $body . $details, 'd-grid gap-3'), $classes);
 echo $OUTPUT->footer();

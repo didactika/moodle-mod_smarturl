@@ -23,6 +23,7 @@
  */
 import Ajax from 'core/ajax';
 import Modal from 'core/modal';
+import Notification from 'core/notification';
 
 /**
  * Mounts the resource player after an intentional launch.
@@ -40,30 +41,32 @@ export const init = rootId => {
         args: {cmid: Number(resource.cmid), fromviewer: true},
     }])[0].catch(() => null);
 
-    root.addEventListener('click', async event => {
+    const launch = async event => {
         const trigger = event.target.closest('[data-action="launch-inline"], [data-action="open-modal"]');
         if (!trigger) {
             return;
         }
-        // The player takes the ratio of the resource ("16:9" is "16 / 9" for CSS).
         const player = document.createElement('div');
         player.dataset.region = 'player';
-        const ratio = /^\d+:\d+$/.test(resource.aspectRatio || '') ? resource.aspectRatio : '16:9';
-        player.style.setProperty('--smu-ratio', ratio.replace(':', ' / '));
+        player.style.setProperty('--smu-ratio', resource.ratio);
         player.innerHTML = resource.playerHtml || '';
         if (trigger.dataset.action === 'launch-inline') {
+            player.tabIndex = -1;
             root.querySelector('[data-region="stage"]')?.replaceChildren(player);
+            player.focus();
         } else {
             const title = document.createElement('span');
             title.textContent = resource.name;
             const modal = await Modal.create({title: title.innerHTML, large: true, removeOnClose: true, returnElement: trigger});
             const wrapper = document.createElement('div');
             wrapper.className = 'mod-smarturl';
+            wrapper.dataset.region = 'dialog-content';
             wrapper.append(player);
             modal.getBody()[0].replaceChildren(wrapper);
-            modal.getRoot().find('.modal-footer').addClass('d-none');
+            modal.getRoot().find('[data-region="footer"]').addClass('d-none');
             modal.show();
         }
         await track();
-    });
+    };
+    root.addEventListener('click', event => launch(event).catch(Notification.exception));
 };

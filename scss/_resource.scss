@@ -1,0 +1,97 @@
+// This file is part of Moodle - https://moodle.org/
+// Moodle is free software under the GNU General Public License, version 3 or later.
+
+.mod-smarturl {
+    &[data-region="course-resource"] {
+        max-width: 45rem;
+    }
+
+    & [data-region="cover"] {
+        position: relative;
+
+        & [data-region="cover-image"] {
+            max-height: 26rem;
+            aspect-ratio: 2 / 1;
+            object-fit: cover;
+        }
+
+        & [data-action="launch"]:focus-visible {
+            outline: 2px solid var(--dd-primary);
+            outline-offset: -2px;
+        }
+
+        & [data-region="resource-tools"] {
+            position: absolute;
+            inset-block-start: 0.75rem;
+            inset-inline-end: 0.75rem;
+
+            & .btn {
+                background-color: var(--dd-surface);
+                box-shadow: var(--dd-shadow-sm);
+            }
+
+            & .btn:hover {
+                background-color: var(--dd-surface-3);
+            }
+        }
+    }
+
+    & [data-region="cover"]:has([data-region="cover-image"]) [data-region="launch"] {
+        position: absolute;
+        inset: 50% auto auto 50%;
+        translate: -50% -50%;
+        box-shadow: 0 0 0 0.25rem var(--dd-ring);
+    }
+
+    & [data-region="launch"] .icon {
+        width: auto;
+        height: auto;
+        font-size: inherit;
+    }
+
+    // A cover is the visible action in a draft, even though the draft cannot launch.
+    & [data-region="cover"] [data-region="launch"]:disabled {
+        opacity: 1;
+    }
+
+    &[data-region="player"],
+    & [data-region="player"] {
+        & iframe,
+        & video,
+        & img {
+            display: block;
+            width: 100%;
+            max-width: 100%;
+            border: 0;
+        }
+
+        & iframe,
+        & video {
+            height: auto;
+            aspect-ratio: var(--smu-ratio, 16 / 9);
+        }
+
+        & audio {
+            width: 100%;
+        }
+    }
+
+    & [data-region="description"] .description > :last-child {
+        margin-bottom: 0;
+    }
+
+    & [data-region="detail-values"] {
+        overflow-wrap: anywhere;
+    }
+}
+
+// Moodle adds these classes to the course module itself, outside the Smart URL content.
+.smu-hide-course-icon .activityiconcontainer,
+.smu-hide-course-icon .activityicon,
+.smu-hide-course-title .activityname {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}

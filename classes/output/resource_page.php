@@ -73,54 +73,18 @@ class resource_page implements named_templatable, \renderable {
         $poster = $view['poster'];
         $duration = $this->smarturl->duration_seconds !== null ? (int)$this->smarturl->duration_seconds : null;
 
-        $displaylabels = [
-            'AUTO' => 'Automatic',
-            'EMBED' => 'Embedded on page',
-            'INLINE_IFRAME' => 'Interactive preview',
-            'MODAL' => 'Preview dialog',
-            'POPUP' => 'Pop-up window',
-            'NEW' => 'New browser tab',
-            'OPEN' => 'Direct redirect',
-            'CARD' => 'Preview card',
-        ];
-
         $primarylabel = $displaymode === 'POPUP'
             ? get_string('launchpopup', 'smarturl')
             : get_string('openexternal', 'smarturl');
 
+        $playable = !empty($view['target']['playable']) || in_array($view['target']['kind'], ['video', 'audio'], true);
+        $ratio = viewer_data::aspect_ratio($this->smarturl);
+        $gourl = new \moodle_url('/mod/smarturl/go.php', ['id' => $this->cm->id, 'fromviewer' => 1]);
         $payload = [
             'cmid' => (int)$this->cm->id,
             'name' => $view['name'],
-            'playable' => !empty($view['target']['playable']) || in_array($view['target']['kind'], ['video', 'audio'], true),
             'playerHtml' => $view['player'],
-            'goUrl' => (new \moodle_url('/mod/smarturl/go.php', ['id' => $this->cm->id, 'fromviewer' => 1]))->out(false),
-            'displayMode' => $displaymode,
-            'aspectRatio' => (string)($this->smarturl->aspect_ratio ?: '16:9'),
-            'popupWidth' => (int)($this->smarturl->popup_width ?: 1200),
-            'popupHeight' => (int)($this->smarturl->popup_height ?: 800),
-            'strings' => [
-                'playresource' => get_string('playresource', 'smarturl'),
-                'openresource' => get_string('openexternal', 'smarturl'),
-                'launchiframe' => get_string('launchiframe', 'smarturl'),
-                'launchmodal' => get_string('launchmodal', 'smarturl'),
-                'launchpopup' => get_string('launchpopup', 'smarturl'),
-                'closepreview' => get_string('closepreview', 'smarturl'),
-                'metadataheading' => get_string('metadataheading', 'smarturl'),
-                'groupname' => get_string('groupname', 'smarturl'),
-                'metadatatypes' => get_string('metadatatypes', 'smarturl'),
-                'metavalue' => get_string('meta_value', 'smarturl'),
-                'description' => get_string('description'),
-                'metadatasearch' => get_string('metadatasearch', 'smarturl'),
-                'metadatasearchplaceholder' => get_string('metadatasearchplaceholder', 'smarturl'),
-                'allgroups' => get_string('allgroups', 'smarturl'),
-                'clearfilters' => get_string('clearfilters', 'smarturl'),
-                'viewcards' => get_string('viewcards', 'smarturl'),
-                'viewtable' => get_string('viewtable', 'smarturl'),
-                'emptymetadata' => get_string('emptymetadata', 'smarturl'),
-                'emptymetadata_hint' => get_string('emptymetadata_hint', 'smarturl'),
-                'showmore' => get_string('showmore', 'smarturl'),
-                'showless' => get_string('showless', 'smarturl'),
-            ],
+            'ratio' => $ratio,
         ];
 
         $durationlabel = null;
@@ -132,12 +96,11 @@ class resource_page implements named_templatable, \renderable {
 
         return [
             'cmid' => (int)$this->cm->id,
-            'name' => $payload['name'],
+            'name' => $view['name'],
             'intro' => $view['intro'],
-            'playable' => !empty($view['target']['playable']) || in_array($view['target']['kind'], ['video', 'audio'], true),
+            'playable' => $playable,
             'playerhtml' => $view['player'],
-            'gourl' => $payload['goUrl'],
-            'displaylabel' => $displaylabels[$displaymode] ?? $displaymode,
+            'gourl' => $gourl->out(false),
             'primarylabel' => $primarylabel,
             'isembed' => $displaymode === 'EMBED',
             'isinline' => $displaymode === 'INLINE_IFRAME',
@@ -149,9 +112,13 @@ class resource_page implements named_templatable, \renderable {
             'hasduration' => $durationlabel !== null,
             // The bar under the stage shows only when it has something: the duration, or the link of an embedded resource.
             'hasbar' => $durationlabel !== null || $displaymode === 'EMBED',
-            // The ratio of the player, as CSS reads it ("16:9" is "16 / 9").
-            'ratio' => preg_match('~^\d+:\d+$~', $payload['aspectRatio']) ? str_replace(':', ' / ', $payload['aspectRatio']) : '16 / 9',
-            'strings' => $payload['strings'],
+            'ratio' => $ratio,
+            'strings' => [
+                'openresource' => get_string('openexternal', 'smarturl'),
+                'launchiframe' => get_string('launchiframe', 'smarturl'),
+                'launchmodal' => get_string('launchmodal', 'smarturl'),
+                'description' => get_string('description'),
+            ],
             'payloadjson' => json_encode($payload, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES),
         ];
     }
