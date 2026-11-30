@@ -58,5 +58,8 @@ $PAGE->set_pagelayout('embedded');
 $PAGE->activityheader->disable();
 $PAGE->set_title($title);
 echo $OUTPUT->header();
-echo html_writer::div(viewer_data::render_target(resource_target::with_markup($target, $title), $title), 'mod-smarturl smu-player');
+echo html_writer::div(viewer_data::render_target(resource_target::with_markup($target, $title), $title), 'mod-smarturl', [
+    'data-region' => 'player',
+    'style' => '--smu-ratio: ' . viewer_data::aspect_ratio($instance),
+]);
 echo $OUTPUT->footer();
