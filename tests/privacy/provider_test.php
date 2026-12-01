@@ -28,8 +28,8 @@ use core_privacy\tests\provider_testcase;
  * @package    mod_smarturl
  * @copyright  2026 Didactika.org
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers     \mod_smarturl\privacy\provider
  */
+#[\PHPUnit\Framework\Attributes\CoversClass(\mod_smarturl\privacy\provider::class)]
 final class provider_test extends provider_testcase {
     /**
      * Declares the external site of a resource with every user field a URL variable can send to it.

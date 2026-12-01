@@ -25,8 +25,8 @@ use mod_smarturl\local\metadata\category_manager;
  * @package    mod_smarturl
  * @copyright  2026 Didactika.org
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers     \mod_smarturl\form\schema_item
  */
+#[\PHPUnit\Framework\Attributes\CoversClass(\mod_smarturl\form\schema_item::class)]
 final class schema_item_form_test extends \advanced_testcase {
     /**
      * Returns the options of the category menu of a new field, and the one chosen.

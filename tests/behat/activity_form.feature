@@ -13,9 +13,9 @@ Feature: Build the URL variables of a Smart URL in its form
       | smarturl | FORM   | form     | Form resource | https://example.org/form.pdf |
     When I am on the "Form resource" "smarturl activity editing" page logged in as "admin"
     And I expand all fieldsets
-    Then "(//div[starts-with(@id, 'smu-builder-params')]//div[@data-region='row'])[1]" "xpath_element" should exist
+    Then "(//*[@id='id_dynamicparamshdr']//div[@data-region='row'])[1]" "xpath_element" should exist
     When I click on "Add parameter" "button"
-    Then "(//div[starts-with(@id, 'smu-builder-params')]//div[@data-region='row'])[2]" "xpath_element" should exist
-    When I click on "Remove row" "button"
-    Then "(//div[starts-with(@id, 'smu-builder-params')]//div[@data-region='row'])[2]" "xpath_element" should not exist
+    Then "(//*[@id='id_dynamicparamshdr']//div[@data-region='row'])[2]" "xpath_element" should exist
+    When I click on "Remove row" "button" in the "#id_dynamicparamshdr" "css_element"
+    Then "(//*[@id='id_dynamicparamshdr']//div[@data-region='row'])[2]" "xpath_element" should not exist
     And I should see "https://example.org/form.pdf" in the "[data-region='preview']" "css_element"

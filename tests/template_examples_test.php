@@ -23,8 +23,8 @@ namespace mod_smarturl;
  * @package    mod_smarturl
  * @copyright  2026 Didactika.org
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @coversNothing
  */
+#[\PHPUnit\Framework\Attributes\CoversNothing]
 final class template_examples_test extends \advanced_testcase {
     /**
      * Lists the templates of the plugin.
@@ -43,9 +43,9 @@ final class template_examples_test extends \advanced_testcase {
     /**
      * Documents a valid example and renders it into markup that keeps the design system: no class of its own.
      *
-     * @dataProvider template_provider
      * @param string $name Template name.
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('template_provider')]
     public function test_example_renders(string $name): void {
         global $PAGE;
         $this->resetAfterTest();
