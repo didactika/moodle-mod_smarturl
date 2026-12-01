@@ -24,6 +24,7 @@ const DRAFT_FIELDS = [
   "thumbnail_url",
   "poster_filemanager",
   "aspect_ratio",
+  "showdescription",
   "introeditor[text]",
   "introeditor[format]"
 ];

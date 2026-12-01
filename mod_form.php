@@ -77,13 +77,14 @@ class mod_smarturl_mod_form extends moodleform_mod {
         $mform->addHelpButton('externalurl', 'externalurl', 'smarturl');
         $mform->addRule('externalurl', null, 'required', null, 'client');
 
-        $mform->addElement('advcheckbox', 'smu_deferred', get_string('presentation_deferred', 'smarturl'));
-        $mform->addHelpButton('smu_deferred', 'presentation_deferred', 'smarturl');
         if (presentation::for_instance((object)$this->current)['gateway']) {
             $mform->addElement('html', html_writer::div(get_string('deliveryretired_edit', 'smarturl'), 'alert alert-info'));
+            $mform->addElement('hidden', 'smu_deferred');
+            $mform->setType('smu_deferred', PARAM_BOOL);
+            $mform->setConstant('smu_deferred', 1);
         }
         $this->standard_intro_elements();
-        $mform->removeElement('showdescription', true);
+        $mform->addElement('html', $output->select_menus());
 
         // Presentation controls use the Moodle form contract on both maintenance lines.
         $mform->addElement('header', 'appearancehdr', get_string('appearance', 'smarturl'));
@@ -109,6 +110,23 @@ class mod_smarturl_mod_form extends moodleform_mod {
         };
         $mform->addElement('html', html_writer::tag('h3', get_string('courseappearance', 'smarturl'), ['class' => 'h5 mt-3']));
         $present('course');
+        $widths = [];
+        foreach (presentation::CARD_WIDTHS as $width) {
+            $widths[$width] = get_string('percents', 'moodle', $width);
+        }
+        $mform->addElement('select', 'smu_cardwidth', get_string('presentation_cardwidth', 'smarturl'), $widths);
+        $mform->addHelpButton('smu_cardwidth', 'presentation_cardwidth', 'smarturl');
+        $mform->setDefault('smu_cardwidth', $defaults['cardwidth']);
+        $ratios = [];
+        foreach (presentation::COVER_RATIOS as $ratio) {
+            $ratios[$ratio] = $ratio === 'ORIGINAL' ? get_string('coverratio_original', 'smarturl') : $ratio;
+        }
+        $mform->addElement('select', 'smu_coverratio', get_string('presentation_coverratio', 'smarturl'), $ratios);
+        $mform->addHelpButton('smu_coverratio', 'presentation_coverratio', 'smarturl');
+        $mform->setDefault('smu_coverratio', $defaults['coverratio']);
+        foreach (['smu_cardwidth', 'smu_coverratio'] as $size) {
+            $mform->hideIf($size, 'smu_course', 'eq', 'LINK');
+        }
         $present('launch');
         foreach (['width' => 1200, 'height' => 800] as $dimension => $value) {
             $field = 'popup_' . $dimension;
@@ -402,7 +420,8 @@ class mod_smarturl_mod_form extends moodleform_mod {
 
         if (!field_access::can_edit('display', $ctx, $uid)) {
             $fields = ['display_mode', 'popup_width', 'popup_height', 'aspect_ratio', 'duration_seconds',
-                'smu_coursefields', 'smu_coursefieldsmode', 'smu_viewerfields', 'smu_viewerfieldsmode'];
+                'smu_coursefields', 'smu_coursefieldsmode', 'smu_viewerfields', 'smu_viewerfieldsmode',
+                'smu_cardwidth', 'smu_coverratio'];
             foreach (array_merge(array_keys(presentation::OPTIONS), presentation::FLAGS) as $key) {
                 $fields[] = 'smu_' . $key;
             }

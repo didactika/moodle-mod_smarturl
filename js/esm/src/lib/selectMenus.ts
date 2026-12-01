@@ -29,6 +29,9 @@ interface Resources {
 
 let resources: Promise<Resources> | undefined;
 
+/** The roots that have the menu, with the callback that takes it away: a root gets it once, however often it is asked. */
+const installed: WeakMap<HTMLElement, () => void> = new WeakMap();
+
 /**
  * Loads once the words and the icons of the menus: the label of their search, of the button that clears it and of a search
  * that finds nothing, and the icons of the search, of that button and of the chosen option.
@@ -52,13 +55,18 @@ const loadResources = (): Promise<Resources> => {
 };
 
 /**
- * Adds the Didactika select menu to the selects the plugin draws itself; a select Moodle draws keeps its native list. The
- * select retains its label, value and change events.
+ * Adds the Didactika select menu to the selects of a form or a component of the plugin. The select stays in its place and
+ * retains its label, validation, value and change events; the menu only adds its own list next to it. A root that already has
+ * the menu keeps it.
  *
  * @param root The markup of the plugin which owns the selects.
  * @returns The cleanup callback.
  */
 export const installSelectMenus = (root: HTMLElement) => {
+    const existing = installed.get(root);
+    if (existing) {
+        return existing;
+    }
     loadResources().catch(() => null);
     let menu: HTMLElement | undefined;
     let control: HTMLSelectElement | undefined;
@@ -288,7 +296,8 @@ export const installSelectMenus = (root: HTMLElement) => {
     document.addEventListener('pointerdown', outside);
     document.addEventListener('scroll', scroll, true);
     window.addEventListener('resize', place);
-    return () => {
+    const remove = () => {
+        installed.delete(root);
         close();
         root.removeEventListener('mousedown', trigger);
         root.removeEventListener('keydown', trigger);
@@ -296,5 +305,7 @@ export const installSelectMenus = (root: HTMLElement) => {
         document.removeEventListener('scroll', scroll, true);
         window.removeEventListener('resize', place);
     };
+    installed.set(root, remove);
+    return remove;
 };
 

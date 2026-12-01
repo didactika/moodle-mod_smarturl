@@ -17,8 +17,9 @@
 {{!
     @template mod_smarturl/resource_summary
 
-    What a resource of the "link" style shows under its name in a course, as Moodle shows the description of an activity: the
-    description, and the metadata of the resource as small chips, one for each field with its name and its value.
+    What a resource of the link layout shows under its name in a course, as Moodle shows the description of an activity: the
+    description, when the activity shows it, and the metadata of the resource as soft badges, each with its name and its value,
+    three at most; when there are more, a badge that counts them opens all the details in a dialog.
 
     @copyright  2026 Didactika.org
     @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
@@ -26,13 +27,15 @@
     Example context (json):
     {
       "description": "<p>About this resource.</p>",
-      "haschips": true,
-      "chips": [{"label": "Level", "value": "Beginner"}]
+      "hasbadges": true,
+      "badges": [{"label": "Level", "value": "Beginner"}],
+      "more": ""
     }
 }}
 {{#description}}<div class="no-overflow">{{{description}}}</div>{{/description}}
-{{#haschips}}
-<div class="mod-smarturl d-flex flex-wrap gap-1 {{#description}}mt-2{{/description}}" data-region="metadata-chips">
-    {{#chips}}<span class="badge rounded-pill text-bg-secondary"><span class="fw-normal font-weight-normal">{{label}}</span> {{value}}</span>{{/chips}}
+{{#hasbadges}}
+<div class="mod-smarturl d-flex flex-wrap align-items-center gap-1 {{#description}}mt-2{{/description}}" data-region="metadata-badges">
+    {{#badges}}<span class="badge rounded-pill text-bg-secondary"><span class="fw-normal font-weight-normal">{{label}}</span> {{value}}</span>{{/badges}}
+    {{{more}}}
 </div>
-{{/haschips}}
+{{/hasbadges}}

@@ -9,6 +9,7 @@ var __name = (target, value) => __defProp(target, "name", { value, configurable:
  */
 import { requireAsync } from "@moodle/lms/core/amd";
 let resources;
+const installed = /* @__PURE__ */ new WeakMap();
 const loadResources = /* @__PURE__ */ __name(() => {
   resources ??= Promise.all([requireAsync("core/str"), requireAsync("core/templates")]).then(([Str, Templates]) => Promise.all([
     Str.getStrings([
@@ -23,6 +24,10 @@ const loadResources = /* @__PURE__ */ __name(() => {
   return resources;
 }, "loadResources");
 const installSelectMenus = /* @__PURE__ */ __name((root) => {
+  const existing = installed.get(root);
+  if (existing) {
+    return existing;
+  }
   loadResources().catch(() => null);
   let menu;
   let control;
@@ -248,14 +253,17 @@ const installSelectMenus = /* @__PURE__ */ __name((root) => {
   document.addEventListener("pointerdown", outside);
   document.addEventListener("scroll", scroll, true);
   window.addEventListener("resize", place);
-  return () => {
+  const remove = /* @__PURE__ */ __name(() => {
+    installed.delete(root);
     close();
     root.removeEventListener("mousedown", trigger);
     root.removeEventListener("keydown", trigger);
     document.removeEventListener("pointerdown", outside);
     document.removeEventListener("scroll", scroll, true);
     window.removeEventListener("resize", place);
-  };
+  }, "remove");
+  installed.set(root, remove);
+  return remove;
 }, "installSelectMenus");
 export {
   installSelectMenus

@@ -314,14 +314,14 @@ const FormBuilder = ({kind, initialRows, catalog, locked, strings, icons}: FormB
                                 </>
                             )}
 
-                            <div className="d-flex align-items-center flex-shrink-0" data-region="row-actions">
-                                <button type="button" className="btn btn-link btn-icon text-primary" disabled={locked}
+                            {!locked && <div className="d-flex align-items-center flex-shrink-0" data-region="row-actions">
+                                <button type="button" className="btn btn-link btn-icon text-primary"
                                     aria-label={strings.addrow ?? 'Add row'} title={strings.addrow ?? 'Add row'}
                                     onClick={() => insertRowAfter(row.id)}><Pix html={icons.add}/></button>
-                                <button type="button" className="btn btn-link btn-icon text-danger" disabled={locked}
+                                <button type="button" className="btn btn-link btn-icon text-danger"
                                     aria-label={strings.removerow ?? 'Remove row'} title={strings.removerow ?? 'Remove row'}
                                     onClick={() => removeRow(row.id)}><Pix html={icons.remove}/></button>
-                            </div>
+                            </div>}
                         </div>
                     );
                 })}

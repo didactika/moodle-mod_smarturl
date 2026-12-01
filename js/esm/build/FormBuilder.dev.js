@@ -384,13 +384,12 @@ const FormBuilder = /* @__PURE__ */ __name(({ kind, initialRows, catalog, locked
           lineNumber: 282,
           columnNumber: 33
         }),
-        /* @__PURE__ */ jsxDEV("div", { className: "d-flex align-items-center flex-shrink-0", "data-region": "row-actions", children: [
+        !locked && /* @__PURE__ */ jsxDEV("div", { className: "d-flex align-items-center flex-shrink-0", "data-region": "row-actions", children: [
           /* @__PURE__ */ jsxDEV(
             "button",
             {
               type: "button",
               className: "btn btn-link btn-icon text-primary",
-              disabled: locked,
               "aria-label": strings.addrow ?? "Add row",
               title: strings.addrow ?? "Add row",
               onClick: () => insertRowAfter(row.id),
@@ -413,7 +412,6 @@ const FormBuilder = /* @__PURE__ */ __name(({ kind, initialRows, catalog, locked
             {
               type: "button",
               className: "btn btn-link btn-icon text-danger",
-              disabled: locked,
               "aria-label": strings.removerow ?? "Remove row",
               title: strings.removerow ?? "Remove row",
               onClick: () => removeRow(row.id),
@@ -434,7 +432,7 @@ const FormBuilder = /* @__PURE__ */ __name(({ kind, initialRows, catalog, locked
         ] }, void 0, true, {
           fileName: "public/mod/smarturl/js/esm/src/FormBuilder.tsx",
           lineNumber: 317,
-          columnNumber: 29
+          columnNumber: 41
         })
       ] }, row.id, true, {
         fileName: "public/mod/smarturl/js/esm/src/FormBuilder.tsx",

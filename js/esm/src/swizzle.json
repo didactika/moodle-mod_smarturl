@@ -14,7 +14,8 @@
     "AppearancePreview.tsx",
     "CoursePreview.tsx",
     "components/common/MoodleModal.tsx",
-    "ResourceTools.tsx"
+    "ResourceTools.tsx",
+    "SelectMenus.tsx"
   ],
   "components/admin/CatalogueEmpty": {
     "eject": "risky",
@@ -65,6 +66,10 @@
     "wrap": "risky"
   },
   "ResourceView": {
+    "eject": "risky",
+    "wrap": "risky"
+  },
+  "SelectMenus": {
     "eject": "risky",
     "wrap": "risky"
   }

@@ -189,7 +189,9 @@
     }
 
     // A button that holds only an icon is a rounded square as wide as it is tall, with the corners of the other icon containers.
-    & .btn-icon {
+    // Moodle rounds its icon buttons into circles (.btn.btn-icon), so the rule says both classes to weigh as much as it does.
+    & .btn-icon,
+    & .btn.btn-icon {
         display: inline-flex;
         align-items: center;
         justify-content: center;

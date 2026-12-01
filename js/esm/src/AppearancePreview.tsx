@@ -32,7 +32,7 @@ interface PreviewProps {
 
 /** The fields of the activity form a draft is made of, besides those of its appearance (smu_*). */
 const DRAFT_FIELDS = ['name', 'externalurl', 'parameters_json', 'metadata_json', 'thumbnail_url', 'poster_filemanager',
-    'aspect_ratio', 'introeditor[text]', 'introeditor[format]'];
+    'aspect_ratio', 'showdescription', 'introeditor[text]', 'introeditor[format]'];
 
 /**
  * Draws the button and, once pressed, the dialog of the preview.

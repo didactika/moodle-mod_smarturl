@@ -81,5 +81,32 @@ function xmldb_smarturl_upgrade(int $oldversion): bool {
         }
         upgrade_mod_savepoint(true, 2026112701, 'smarturl');
     }
+    if ($oldversion < 2026112705) {
+        $moduleid = $DB->get_field('modules', 'id', ['name' => 'smarturl']);
+        $rows = $DB->get_recordset_sql(
+            'SELECT cm.id, cm.course, s.display_mode, s.show_description, s.presentation_json
+               FROM {course_modules} cm
+               JOIN {smarturl} s ON s.id = cm.instance
+              WHERE cm.module = :moduleid AND cm.showdescription = 0',
+            ['moduleid' => $moduleid],
+        );
+        $courses = [];
+        foreach ($rows as $row) {
+            try {
+                $show = \mod_smarturl\local\presentation::for_instance($row)['description'];
+            } catch (\invalid_parameter_exception) {
+                $show = !empty($row->show_description);
+            }
+            if ($show) {
+                $DB->set_field('course_modules', 'showdescription', 1, ['id' => $row->id]);
+                $courses[(int)$row->course] = true;
+            }
+        }
+        $rows->close();
+        foreach (array_keys($courses) as $courseid) {
+            rebuild_course_cache($courseid, true);
+        }
+        upgrade_mod_savepoint(true, 2026112705, 'smarturl');
+    }
     return true;
 }

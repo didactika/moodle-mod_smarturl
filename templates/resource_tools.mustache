@@ -17,21 +17,28 @@
 {{!
     @template mod_smarturl/resource_tools
 
-    The button that shows the information of a resource in a Moodle dialog, over its cover or beside its name. The dialog takes
-    its content from the template; mod_smarturl/ResourceTools, mounted inside, opens it.
+    The button that shows the information of a resource in a Moodle dialog titled with the resource: an icon button over its
+    cover or beside its name, or, after the badges of a link, a badge that counts the details not shown.
+    mod_smarturl/ResourceTools, mounted inside, opens it.
 
     @copyright  2026 Didactika.org
     @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
 
     Example context (json):
-    {"placement":"title","details":"Resource details","detailhtml":"<p>Web</p>","mount":""}
+    {"placement":"badges","details":"Show 2 more details","title":"Reference document","more":"+2","detailhtml":"<p>Web</p>","mount":""}
 }}
 <div data-region="resource-tools" data-placement="{{placement}}">
+    {{#more}}
+    <button class="badge rounded-pill text-bg-primary" type="button"
+        data-action="show-details" title="{{details}}" aria-label="{{details}}">{{more}}</button>
+    {{/more}}
+    {{^more}}
     <button class="btn btn-link btn-icon" type="button"
         data-action="show-details" title="{{details}}" aria-label="{{details}}">
         {{#pix}}i/circleinfo, core{{/pix}}
     </button>
-    <template data-title="{{details}}">
+    {{/more}}
+    <template data-title="{{title}}">
         <div class="mod-smarturl" data-region="dialog-content">{{{detailhtml}}}</div>
     </template>
     {{{mount}}}

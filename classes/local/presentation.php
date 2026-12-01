@@ -35,6 +35,12 @@ final class presentation {
     /** @var array Boolean configuration keys. */
     public const FLAGS = ['title', 'icon', 'description', 'play', 'protected', 'gateway', 'deferred'];
 
+    /** @var int[] Widths of a card or an image on the course page, as a percentage of the room of the activity. */
+    public const CARD_WIDTHS = [100, 75, 66, 50, 33, 25];
+
+    /** @var string[] Proportions of the cover on the course page: the one of the image, or a fixed one it is cropped to. */
+    public const COVER_RATIOS = ['2:1', 'ORIGINAL', '16:9', '4:3', '1:1', '21:9'];
+
     /**
      * Refreshes affected course icons after the administrator changes the setting.
      */
@@ -86,6 +92,8 @@ final class presentation {
             'deferred' => false,
             'coursefields' => null,
             'viewerfields' => null,
+            'cardwidth' => 100,
+            'coverratio' => '2:1',
         ];
     }
 
@@ -109,6 +117,18 @@ final class presentation {
             if (array_key_exists($key, $input)) {
                 $validated[$key] = (bool)$input[$key];
             }
+        }
+        if (array_key_exists('cardwidth', $input)) {
+            if (!is_numeric($input['cardwidth']) || !in_array((int)$input['cardwidth'], self::CARD_WIDTHS, true)) {
+                throw new \invalid_parameter_exception('Invalid presentation option: cardwidth');
+            }
+            $validated['cardwidth'] = (int)$input['cardwidth'];
+        }
+        if (array_key_exists('coverratio', $input)) {
+            if (!in_array($input['coverratio'], self::COVER_RATIOS, true)) {
+                throw new \invalid_parameter_exception('Invalid presentation option: coverratio');
+            }
+            $validated['coverratio'] = $input['coverratio'];
         }
         foreach (['coursefields', 'viewerfields'] as $key) {
             if (!array_key_exists($key, $input)) {
@@ -137,7 +157,7 @@ final class presentation {
         if (property_exists($data, 'presentation_json')) {
             $changes = json_decode($data->presentation_json ?: "{}", true, 512, JSON_THROW_ON_ERROR);
         } else {
-            foreach (array_merge(array_keys(self::OPTIONS), self::FLAGS) as $key) {
+            foreach (array_merge(array_keys(self::OPTIONS), self::FLAGS, ['cardwidth', 'coverratio']) as $key) {
                 $field = 'smu_' . $key;
                 if (property_exists($data, $field)) {
                     $changes[$key] = $data->$field;
@@ -167,18 +187,35 @@ final class presentation {
     }
 
     /**
+     * Returns the CSS variables that size a card or an image on the course page.
+     *
+     * @param array $profile Resolved presentation.
+     * @return string Inline style, empty for the link layout.
+     */
+    public static function course_style(array $profile): string {
+        if ($profile['course'] === 'LINK') {
+            return '';
+        }
+        $ratio = $profile['coverratio'] === 'ORIGINAL' ? 'auto' : str_replace(':', ' / ', $profile['coverratio']);
+        return '--smu-card-width: ' . (int)$profile['cardwidth'] . '%; --smu-cover-ratio: ' . $ratio . ';';
+    }
+
+    /**
      * Selects visible fields in the requested order.
      *
      * @param array $entries Visible metadata.
      * @param array|null $keys Selected field keys, or null for defaults.
      * @param bool $primaryonly Use primary entries only by default.
+     * @param int $limit Most primary entries taken by default, or zero for all of them.
      * @return array
      */
-    public static function select_fields(array $entries, ?array $keys, bool $primaryonly = false): array {
+    public static function select_fields(array $entries, ?array $keys, bool $primaryonly = false, int $limit = 3): array {
         if ($keys === null) {
-            return $primaryonly
-                ? array_slice(array_values(array_filter($entries, static fn($entry) => $entry['priority'] === 'PRIMARY')), 0, 3)
-                : $entries;
+            if (!$primaryonly) {
+                return $entries;
+            }
+            $primary = array_values(array_filter($entries, static fn($entry) => $entry['priority'] === 'PRIMARY'));
+            return $limit > 0 ? array_slice($primary, 0, $limit) : $primary;
         }
 
         $ordered = [];

@@ -67,20 +67,21 @@ const CataloguePager = /* @__PURE__ */ __name(({ sizes, size, range, first, last
             lineNumber: 56,
             columnNumber: 13
           }),
-          /* @__PURE__ */ jsxDEV("div", { className: "btn-group", children: arrows.map(([move, disabled, label, icon]) => /* @__PURE__ */ jsxDEV(
+          /* @__PURE__ */ jsxDEV("div", { className: "btn-group", children: arrows.map(([move, nowhere, label, icon]) => /* @__PURE__ */ jsxDEV(
             "button",
             {
               type: "button",
-              className: "btn btn-outline-secondary btn-sm btn-icon",
+              className: "btn btn-outline-secondary btn-sm btn-icon" + (nowhere ? " invisible" : ""),
               "data-action": move,
-              disabled,
               title: label,
               "aria-label": label,
+              "aria-hidden": nowhere,
+              tabIndex: nowhere ? -1 : void 0,
               onClick: () => onPage(move),
               children: /* @__PURE__ */ jsxDEV(Pix, { html: icons[icon] }, void 0, false, {
                 fileName: "public/mod/smarturl/js/esm/src/components/admin/CataloguePager.tsx",
-                lineNumber: 60,
-                columnNumber: 69
+                lineNumber: 61,
+                columnNumber: 50
               })
             },
             move,
@@ -88,7 +89,7 @@ const CataloguePager = /* @__PURE__ */ __name(({ sizes, size, range, first, last
             {
               fileName: "public/mod/smarturl/js/esm/src/components/admin/CataloguePager.tsx",
               lineNumber: 58,
-              columnNumber: 64
+              columnNumber: 63
             }
           )) }, void 0, false, {
             fileName: "public/mod/smarturl/js/esm/src/components/admin/CataloguePager.tsx",
