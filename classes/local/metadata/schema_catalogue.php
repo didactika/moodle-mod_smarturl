@@ -31,7 +31,7 @@ final class schema_catalogue {
         'variables' => 'smarturl_param_def',
     ];
     /** @var array Catalogue sections. */
-    public const SECTIONS = ['fields', 'categories', 'variables'];
+    public const SECTIONS = ['categories', 'fields', 'variables'];
 
     /**
      * Returns a catalogue record.
@@ -173,7 +173,7 @@ final class schema_catalogue {
         return [
             'sections' => $sections,
             'rows' => self::rows(),
-            'tab' => in_array($tab, self::SECTIONS, true) ? $tab : 'fields',
+            'tab' => in_array($tab, self::SECTIONS, true) ? $tab : 'categories',
             'settingsUrl' => (new \moodle_url('/admin/settings.php', ['section' => 'modsettingsmarturl']))->out(false),
             'adminUrl' => (new \moodle_url('/mod/smarturl/admin.php'))->out(false),
             'strings' => $strings,

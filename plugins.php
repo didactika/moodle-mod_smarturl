@@ -59,11 +59,10 @@ foreach (subplugins::TYPES as $type) {
         $group['plugins'][] = [
             'name' => $plugin->displayname,
             'component' => $plugin->component,
-            'status' => get_string($active ? 'enabled' : 'disabled', 'smarturl'),
             'active' => $active,
             'enabled' => (int)!$active,
-            'togglelabel' => get_string($active ? 'disable' : 'enable') . ' ' . $plugin->displayname,
-            'settingslabel' => get_string('settings') . ' ' . $plugin->displayname,
+            'togglelabel' => get_string('enableextension', 'smarturl', $plugin->displayname),
+            'settingslabel' => get_string('extensionsettings', 'smarturl', $plugin->displayname),
             'settingsurl' => $settings ? $settings->out(false) : '',
         ];
     }

@@ -47,7 +47,7 @@ if ($hassiteconfig) {
 }
 
 if ($ADMIN->fulltree) {
-    $settings->add(new admin_setting_heading(
+    $settings->add(new \mod_smarturl\local\select_menus_setting(
         'mod_smarturl/defaultappearance_heading',
         get_string('defaultappearance', 'smarturl'),
         get_string('defaultappearance_desc', 'smarturl'),

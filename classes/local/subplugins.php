@@ -65,6 +65,7 @@ final class subplugins {
                 if ($adminroot->fulltree) {
                     $ADMIN = $adminroot;
                     require($file);
+                    $settings->add(new select_menus_setting('mod_smarturl/selectmenus_' . $plugin->component, '', ''));
                 }
                 $adminroot->add($parent, $settings);
             }

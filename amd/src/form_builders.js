@@ -209,13 +209,13 @@ export const init = async(rootId) => {
             // The actions of a row, as the quick actions of a list: an icon button in the colour of what it does.
             const addLabel = esc(strings.addrow || 'Add row');
             const removeLabel = esc(strings.removerow || 'Remove row');
-            return `<div class="d-flex flex-wrap align-items-center gap-2" data-region="row">${fields}` +
-                `<div class="d-flex align-items-center flex-shrink-0" data-region="row-actions">` +
+            // A read-only builder has no actions: its rows cannot be added or removed.
+            const actions = locked ? '' : `<div class="d-flex align-items-center flex-shrink-0" data-region="row-actions">` +
                 `<button type="button" class="btn btn-link btn-icon text-primary" data-add="${idx}" ` +
-                `title="${addLabel}" aria-label="${addLabel}"${dis}>${addIcon}</button>` +
+                `title="${addLabel}" aria-label="${addLabel}">${addIcon}</button>` +
                 `<button type="button" class="btn btn-link btn-icon text-danger" data-del="${idx}" ` +
-                `title="${removeLabel}" aria-label="${removeLabel}"${dis}>${removeIcon}</button>` +
-                `</div></div>`;
+                `title="${removeLabel}" aria-label="${removeLabel}">${removeIcon}</button></div>`;
+            return `<div class="d-flex flex-wrap align-items-center gap-2" data-region="row">${fields}${actions}</div>`;
         }).join('');
 
         html += `<div class="d-grid gap-2" data-region="rows">${rowsHtml}</div>`;

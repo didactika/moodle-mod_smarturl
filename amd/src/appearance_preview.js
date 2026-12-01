@@ -30,8 +30,9 @@ export const init = (id) => {
             if (name.startsWith('smu_') && name.endsWith('[]')) {
                 const key = name.slice(0, -2);
                 draft[key] = [...(draft[key] || []), value];
-            } else if (name.startsWith('smu_') || ['name', 'externalurl', 'parameters_json', 'metadata_json',
-                'thumbnail_url', 'poster_filemanager', 'aspect_ratio', 'introeditor[text]', 'introeditor[format]'].includes(name)) {
+            } else if (name.startsWith('smu_') || ['name', 'externalurl', 'parameters_json', 'metadata_json', 'thumbnail_url',
+                'poster_filemanager', 'aspect_ratio', 'showdescription', 'introeditor[text]', 'introeditor[format]',
+            ].includes(name)) {
                 draft[name] = value;
             }
         }

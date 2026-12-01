@@ -37,6 +37,25 @@ An extension should declare a dependency on `mod_smarturl` and test its supporte
 
 `mod_smarturl_get_editor_context` returns the effective editor catalogue in one request. `mod_smarturl_save_instances` accepts complete resources, with an independent result for each item. Existing creation, update, reading, and metadata operations remain available. Create and update accept presentation and translation data. Instance reads accept an optional lightweight metadata projection.
 
+### Presentation
+
+`create_instances`, `update_instances` and `save_instances` take the presentation of a resource as the JSON object `presentationjson`, and `get_instances` and `get_editor_context` return it. Every key is optional: a key that is left out keeps its stored value, or its default for a new resource.
+
+| Key | Values | Default |
+| --- | --- | --- |
+| `course` | `LINK`, `CARD`, `IMAGE` | `LINK` |
+| `launch` | `AUTO`, `ACTIVITY`, `VIEWERTAB`, `VIEWERWINDOW`, `EXTERNAL`, `EXTERNALTAB`, `EXTERNALWINDOW`, `INLINE` | `AUTO` |
+| `viewer` | `AUTO`, `EMBED`, `POSTER`, `LINK`, `MODAL` | `AUTO` |
+| `poster` | `AUTO`, `UPLOAD`, `URL`, `PROVIDER`, `NONE` | `AUTO` |
+| `title`, `icon` | Booleans: whether a card shows the name and the icon of the activity | `true` |
+| `play` | Boolean: a play button over the cover of audio and video | `false` |
+| `deferred` | Boolean: the resource loads when someone opens it, after Moodle checks access | `false` |
+| `coursefields`, `viewerfields` | `null` for the defaults, or the keys of the fields to show, in order | `null` |
+| `cardwidth` | Width of a card or an image on the course page, as a percentage: `100`, `75`, `66`, `50`, `33` or `25` | `100` |
+| `coverratio` | Proportion of the cover of a card or an image on the course page: `ORIGINAL` (the one of the image), `2:1`, `16:9`, `4:3`, `1:1` or `21:9` (the image is cropped to it) | `2:1` |
+
+The description shows on the course page when the standard `showdescription` of the course module is on (the `showdescription` field of `create_instances` and `update_instances`). The `description` key of older presentations is still accepted and has no effect.
+
 The module uses the [Didactika Moodle Design System](https://moodle-design.didactika.org/).
 
 ## Moodle compatibility
@@ -55,7 +74,7 @@ Choose the extension distribution for the installed Moodle line. Install each on
 
 ### Loading on request
 
-**Load on click** delays resolving the resource in the browser until the learner opens it. Moodle checks access and then hands the request to the source. The destination is visible to the browser after activation.
+A resource with `deferred` in its presentation loads when the learner opens it: Moodle checks access and then hands the request to the source, so the destination is visible to the browser only after activation. The activity form no longer offers it; an activity keeps the value it has, and an integration can still set it through the web services.
 
 ## License
 

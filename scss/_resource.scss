@@ -91,7 +91,8 @@
         }
     }
 
-    & [data-region="description"] .description > :last-child {
+    & [data-region="description"] .description > :last-child,
+    & .description[data-region="description"] > :last-child {
         margin-bottom: 0;
     }
 
@@ -119,3 +120,78 @@
         flex: none;
     }
 }
+
+// The launch button over a cover keeps the rounded square and its white icon when the pointer is on it or on its cover: it
+// takes a deeper primary instead of the grey Moodle gives the hover of an icon button.
+.mod-smarturl [data-region="cover"] {
+    & .btn.btn-primary[data-region="launch"] {
+        transition: background-color var(--dd-ease), border-color var(--dd-ease), box-shadow var(--dd-ease);
+    }
+
+    & .btn.btn-primary[data-region="launch"]:hover,
+    & [data-action="launch"]:is(:hover, :focus-visible) .btn.btn-primary[data-region="launch"] {
+        border-color: color-mix(in srgb, var(--dd-primary) 80%, var(--dd-ink));
+        background-color: color-mix(in srgb, var(--dd-primary) 80%, var(--dd-ink));
+        color: var(--bs-btn-hover-color, var(--white, #fff));
+    }
+}
+
+// The size of a card or an image on the course page: a share of the room of the activity, never narrower than a card reads
+// well, and the proportion of its cover, the one of the image or a fixed one the image is cropped to.
+.mod-smarturl[data-region="course-resource"],
+.mod-smarturl [data-region="course-resource"] {
+    width: min(100%, max(var(--smu-card-width, 100%), 16rem));
+
+    & [data-region="cover"] [data-region="cover-image"] {
+        max-height: none;
+        aspect-ratio: var(--smu-cover-ratio, 2 / 1);
+    }
+}
+
+// The badges of a link on the course page: the one that counts the details not shown is a button, with the tint of its colour
+// a step deeper under the pointer and the ring of the system for the keyboard.
+/* stylelint-disable declaration-no-important */
+.mod-smarturl[data-region="metadata-badges"] {
+    & [data-region="resource-tools"] {
+        display: inline-flex;
+    }
+
+    & button.badge {
+        border: 0;
+        cursor: pointer;
+        transition: background-color var(--dd-ease), box-shadow var(--dd-ease);
+
+        &:hover {
+            background-color: color-mix(in srgb, var(--dd-c) 28%, var(--dd-surface)) !important;
+        }
+
+        &:focus {
+            outline: 0;
+        }
+
+        &:focus-visible {
+            box-shadow: 0 0 0 3px var(--dd-ring);
+        }
+    }
+}
+/* stylelint-enable declaration-no-important */
+
+// The details of a resource, compact: a group is its small title and a description list, with no card around it.
+/* stylelint-disable declaration-no-important */
+.mod-smarturl [data-region="resource-details"] {
+    & [data-region="detail-group"] > h3 {
+        font-size: 0.75rem;
+        letter-spacing: 0.05em;
+    }
+
+    & [data-region="detail-values"] > :is(dt, dd) {
+        padding-block: 0.375rem;
+        border-color: var(--dd-hairline);
+    }
+
+    // The last detail of a group closes it with no line, as the next group or the end of the dialog parts it already.
+    & [data-region="detail-values"] > :is(dt, dd):nth-last-child(-n + 2) {
+        border-bottom: 0 !important;
+    }
+}
+/* stylelint-enable declaration-no-important */

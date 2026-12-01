@@ -29,7 +29,7 @@ require_once($CFG->libdir . '/adminlib.php');
 admin_externalpage_setup('modsmarturlschema');
 require_capability('mod/smarturl:manageschema', context_system::instance());
 
-$tab = optional_param('tab', 'fields', PARAM_ALPHA);
+$tab = optional_param('tab', 'categories', PARAM_ALPHA);
 $PAGE->set_title(get_string('adminconfigtitle', 'smarturl'));
 $PAGE->set_heading(get_string('adminconfigtitle', 'smarturl'));
 

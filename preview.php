@@ -141,13 +141,16 @@ foreach (smarturl_extract_metadata_entries($data) as $entry) {
         'datatype' => $definition->datatype ?? 'TEXT'];
 }
 $incourse = $surface === 'course';
+$linkstyle = $incourse && $profile['course'] === 'LINK';
 $imageonly = $incourse && $profile['course'] === 'IMAGE' && $poster;
 $metadata = $imageonly ? [] : presentation::select_fields(
     $metadata,
     $incourse ? $profile['coursefields'] : $profile['viewerfields'],
-    $incourse
+    $incourse,
+    $linkstyle ? 0 : 3,
 );
 $description = trim(activity_content::description($data, $context, 0));
+$showdescription = !empty($data->showdescription) ? $description : '';
 
 $embed = $target && !$incourse && !$profile['deferred'] && in_array($profile['viewer'], ['AUTO', 'EMBED'], true)
     && $target['kind'] !== 'link';
@@ -157,21 +160,29 @@ $launchlabel = $incourse ? get_string('launch_' . strtolower($profile['launch'])
 $playable = !empty($target['playable']) || in_array($target['kind'] ?? '', ['audio', 'video'], true);
 $renderer = $PAGE->get_renderer('mod_smarturl');
 $payload = [
-    'name' => !$imageonly && (!$incourse || $profile['title']) ? $name : '',
+    'link' => $linkstyle ? [
+        'name' => $name,
+        'iconurl' => $OUTPUT->image_url('monologo', 'mod_smarturl')->out(false),
+        'summary' => $renderer->resource_summary($metadata, $showdescription, $name),
+    ] : null,
+    'name' => !$linkstyle && !$imageonly && (!$incourse || $profile['title']) ? $name : '',
     'message' => $message,
+    'coursestyle' => $incourse ? presentation::course_style($profile) : '',
     'poster' => $useposter && !$embed ? $poster : null,
-    'covercard' => $embed || $useposter || ($target && !$incourse),
+    'covercard' => !$linkstyle && ($embed || $useposter || ($target && !$incourse)),
     'player' => $embed ? viewer_data::render_target($target, $name) : '',
     'circle' => $target && !$embed && (!$incourse || ($useposter && (!$playable || $profile['play']))),
-    'plainbutton' => $target && !$useposter && $incourse,
+    'plainbutton' => $target && !$useposter && $incourse && !$linkstyle
+        && (!$profile['title'] || $profile['course'] === 'IMAGE'),
     'launchlabel' => $launchlabel,
     'playable' => $playable,
     'ratio' => viewer_data::aspect_ratio($data),
     'description' => $incourse ? '' : $description,
+    'coursedescription' => $incourse && !$linkstyle ? $showdescription : '',
     'descriptionlabel' => get_string('description'),
     'details' => !$incourse && $metadata ? $renderer->resource_details($metadata) : '',
     'metadataheading' => get_string('metadataheading', 'smarturl'),
-    'hasdetails' => $incourse && (!empty($metadata) || $description !== ''),
+    'hasdetails' => $incourse && !$linkstyle && (!empty($metadata) || $description !== ''),
 ];
 
 echo $OUTPUT->header();

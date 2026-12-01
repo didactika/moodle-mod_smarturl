@@ -10,6 +10,9 @@ import Templates from 'core/templates';
 
 let resources = null;
 
+/** The roots that have the menu, with the callback that takes it away: a root gets it once, however often it is asked. */
+const installed = new WeakMap();
+
 /**
  * Loads once the words and the icons of the menus: the label of their search, of the button that clears it and of a search
  * that finds nothing, and the icons of the search, of that button and of the chosen option.
@@ -32,12 +35,15 @@ const loadResources = () => {
 
 /**
  * Adds the Didactika select menu to a plugin form. The original Moodle control
- * retains its label, validation, value and change events.
+ * retains its label, validation, value and change events. A root that already has the menu keeps it.
  *
  * @param {HTMLElement} root Form or component which owns the controls.
  * @returns The cleanup callback.
  */
 export const installSelectMenus = (root) => {
+    if (installed.has(root)) {
+        return installed.get(root);
+    }
     loadResources().catch(() => null);
     let menu;
     let control;
@@ -266,7 +272,8 @@ export const installSelectMenus = (root) => {
     document.addEventListener('pointerdown', outside);
     document.addEventListener('scroll', scroll, true);
     window.addEventListener('resize', place);
-    return () => {
+    const remove = () => {
+        installed.delete(root);
         close();
         root.removeEventListener('mousedown', trigger);
         root.removeEventListener('keydown', trigger);
@@ -274,4 +281,19 @@ export const installSelectMenus = (root) => {
         document.removeEventListener('scroll', scroll, true);
         window.removeEventListener('resize', place);
     };
+    installed.set(root, remove);
+    return remove;
+};
+
+/**
+ * Adds the menu to the selects of the form or the page that holds a marker: the activity form and the settings pages of the
+ * plugin and of its extensions. Without the marker or its form, nothing changes.
+ *
+ * @param {string} id ID of the hidden marker.
+ */
+export const init = (id) => {
+    const root = document.getElementById(id)?.closest('form');
+    if (root) {
+        installSelectMenus(root);
+    }
 };

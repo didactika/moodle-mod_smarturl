@@ -1,15 +1,44 @@
 {{!
     This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
     @template mod_smarturl/resource_tools
+
+    The button that shows the information of a resource in a Moodle dialog titled with the resource: an icon button over its
+    cover or beside its name, or, after the badges of a link, a badge that counts the details not shown.
+    mod_smarturl/resource_tools opens it.
+
+    @copyright  2026 Didactika.org
+    @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+
     Example context (json):
-    {"details":"Resource details","detailhtml":"<p>Web</p>"}
+    {"placement":"badges","details":"Show 2 more details","title":"Reference document","more":"+2","detailhtml":"<p>Web</p>"}
 }}
 <div id="smu-tools-{{uniqid}}" data-region="resource-tools" data-placement="{{placement}}">
+    {{#more}}
+    <button class="badge rounded-pill text-bg-primary" type="button"
+        data-action="show-details" title="{{details}}" aria-label="{{details}}">{{more}}</button>
+    {{/more}}
+    {{^more}}
     <button class="btn btn-link btn-icon" type="button"
         data-action="show-details" title="{{details}}" aria-label="{{details}}">
         {{#pix}}i/circleinfo, core{{/pix}}
     </button>
-    <template data-title="{{details}}">
+    {{/more}}
+    <template data-title="{{title}}">
         <div class="mod-smarturl" data-region="dialog-content">{{{detailhtml}}}</div>
     </template>
 </div>

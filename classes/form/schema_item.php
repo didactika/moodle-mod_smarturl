@@ -114,11 +114,14 @@ final class schema_item extends dynamic_form {
             return;
         }
 
-        $form->addElement('text', 'name', get_string('name'), ['maxlength' => $section === 'categories' ? 64 : 100]);
+        $form->addElement('text', 'name', get_string('name'), [
+            'maxlength' => $section === 'categories' ? 64 : 100,
+            'size' => 40,
+        ]);
         $form->setType('name', PARAM_TEXT);
         $form->addRule('name', null, 'required', null, 'client');
         if ($section !== 'categories') {
-            $form->addElement('text', 'shortname', get_string('shortname', 'smarturl'), ['maxlength' => 64]);
+            $form->addElement('text', 'shortname', get_string('shortname', 'smarturl'), ['maxlength' => 64, 'size' => 24]);
             $form->setType('shortname', PARAM_ALPHANUMEXT);
             $form->addRule('shortname', null, 'required', null, 'client');
             $form->addElement('textarea', 'description', get_string('description'), ['rows' => 2]);
@@ -131,10 +134,6 @@ final class schema_item extends dynamic_form {
             }
             $form->addElement('select', 'categoryid', get_string('category', 'smarturl'), $choices);
             $form->addElement('select', 'datatype', get_string('datatype', 'smarturl'), schema_catalogue::datatypes());
-            $form->addElement('select', 'display_priority', get_string('priority', 'smarturl'), schema_catalogue::priorities());
-            foreach (['searchable', 'filterable'] as $name) {
-                $form->addElement('advcheckbox', $name, get_string($name, 'smarturl'));
-            }
         } else if ($section === 'variables') {
             $form->addElement('select', 'source_type', get_string('sourcetype', 'smarturl'), schema_catalogue::sources());
             foreach (param_def_manager::source_options() as $type => $values) {
@@ -146,15 +145,24 @@ final class schema_item extends dynamic_form {
                 $form->addElement('select', $name, get_string('sourcekey', 'smarturl'), $options);
                 $form->hideIf($name, 'source_type', 'neq', $type);
             }
-            $form->addElement('text', 'source_static', get_string('constantvalue', 'smarturl'));
+            $form->addElement('text', 'source_static', get_string('constantvalue', 'smarturl'), ['size' => 24]);
             $form->setType('source_static', PARAM_RAW_TRIMMED);
             $form->hideIf('source_static', 'source_type', 'neq', 'STATIC');
-            $form->addElement('text', 'default_query_param', get_string('defaultqueryparam', 'smarturl'));
+            $form->addElement('text', 'default_query_param', get_string('defaultqueryparam', 'smarturl'), ['size' => 16]);
             $form->setType('default_query_param', PARAM_ALPHANUMEXT);
         }
-        $form->addElement('text', 'sortorder', get_string('categorysort', 'smarturl'), ['size' => 6]);
+        if ($section === 'fields') {
+            $form->addElement('select', 'display_priority', get_string('priority', 'smarturl'), schema_catalogue::priorities());
+        }
+        $form->addElement('text', 'sortorder', get_string('categorysort', 'smarturl'), ['size' => 4, 'inputmode' => 'numeric']);
         $form->setType('sortorder', PARAM_INT);
-        $form->addElement('advcheckbox', 'enabled', get_string('enabled', 'smarturl'));
+        $checks = [$form->createElement('advcheckbox', 'enabled', '', get_string('enabled', 'smarturl'))];
+        if ($section === 'fields') {
+            foreach (['searchable', 'filterable'] as $name) {
+                $checks[] = $form->createElement('advcheckbox', $name, '', get_string($name, 'smarturl'));
+            }
+        }
+        $form->addGroup($checks, 'options', get_string('schemaoptions', 'smarturl'), ' ', false);
     }
 
     /**

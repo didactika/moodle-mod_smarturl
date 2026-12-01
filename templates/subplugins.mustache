@@ -18,8 +18,9 @@
     @template mod_smarturl/subplugins
 
     The installed extensions of Smart URL, drawn with the Didactika design system: a card for each type with a table of its
-    extensions, their status and their actions (enable or disable, and settings) in one slot each, so each action is always in
-    the same column. With no extension installed, the empty state says what an extension is.
+    extensions. Every table has the same columns, set by its colgroup, so the switch that enables or disables an extension and
+    the button of its settings stand in the same place in every card. The switch sends the change with the session key; an
+    extension without settings keeps its slot empty. With no extension installed, the empty state says what an extension is.
 
     @copyright  2026 Didactika.org
     @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
@@ -34,8 +35,8 @@
           "name": "Players",
           "plugins": [
             {
-              "name": "YouTube player", "component": "smarturlplayer_youtube", "status": "Enabled", "active": true,
-              "enabled": 0, "togglelabel": "Disable YouTube player", "settingslabel": "Settings YouTube player",
+              "name": "YouTube player", "component": "smarturlplayer_youtube", "active": true,
+              "enabled": 0, "togglelabel": "Enable YouTube player", "settingslabel": "Settings of YouTube player",
               "settingsurl": "/admin/settings.php?section=modsmarturl_smarturlplayer_youtube"
             }
           ]
@@ -43,7 +44,7 @@
       ]
     }
 }}
-<div class="mod-smarturl" data-region="extensions">
+<div class="mod-smarturl" data-region="extensions" id="smu-extensions-{{uniqid}}">
     <div class="d-grid gap-3">
         <p class="text-muted mb-0">{{#str}}manageplugins_help, mod_smarturl{{/str}}</p>
         {{^hasgroups}}
@@ -63,39 +64,36 @@
             <div class="table-responsive">
                 <table class="table w-100">
                     <caption class="sr-only visually-hidden">{{name}}</caption>
+                    <colgroup><col><col data-column="toggle"><col data-column="actions"></colgroup>
                     <thead>
                         <tr>
-                            <th scope="col" data-column="name">{{#str}}plugin{{/str}}</th>
-                            <th scope="col" data-column="status">{{#str}}status{{/str}}</th>
-                            <th scope="col" class="text-end text-right text-nowrap" data-column="actions"><span class="sr-only visually-hidden">{{#str}}actions{{/str}}</span></th>
+                            <th scope="col">{{#str}}plugin{{/str}}</th>
+                            <th scope="col" data-column="toggle">{{#str}}enabled, mod_smarturl{{/str}}</th>
+                            <th scope="col" class="text-end text-right" data-column="actions"><span class="sr-only visually-hidden">{{#str}}actions{{/str}}</span></th>
                         </tr>
                     </thead>
                     <tbody>
                         {{#plugins}}
                         <tr>
-                            <th scope="row" data-column="name">
+                            <th scope="row">
                                 <span class="d-flex flex-column overflow-hidden">
-                                    <span class="fw-bold text-truncate">{{name}}</span>
+                                    <span class="fw-bold text-truncate" title="{{name}}">{{name}}</span>
                                     <span class="small text-muted text-truncate"><code>{{component}}</code></span>
                                 </span>
                             </th>
-                            <td data-column="status">
-                                <span class="badge rounded-pill {{#active}}text-bg-success{{/active}}{{^active}}text-bg-secondary{{/active}}">{{status}}</span>
-                            </td>
-                            <td class="text-end text-right" data-column="actions">
-                                <form method="post" action="{{action}}" class="d-inline">
+                            <td data-column="toggle">
+                                <form method="post" action="{{action}}" class="form-check form-switch mb-0">
                                     <input type="hidden" name="sesskey" value="{{sesskey}}">
                                     <input type="hidden" name="component" value="{{component}}">
                                     <input type="hidden" name="enabled" value="{{enabled}}">
-                                    <button type="submit" class="btn btn-link btn-icon btn-sm" title="{{togglelabel}}" aria-label="{{togglelabel}}">
-                                        {{#active}}{{#pix}}t/hide, core{{/pix}}{{/active}}{{^active}}{{#pix}}t/show, core{{/pix}}{{/active}}
-                                    </button>
+                                    <input type="checkbox" class="form-check-input" role="switch" data-action="toggle-extension"
+                                        id="smu-extension-{{component}}" aria-label="{{togglelabel}}" title="{{togglelabel}}"
+                                        {{#active}}checked{{/active}}>
                                 </form>
+                            </td>
+                            <td class="text-end text-right" data-column="actions">
                                 {{#settingsurl}}
                                 <a href="{{settingsurl}}" class="btn btn-link btn-icon btn-sm text-primary" title="{{settingslabel}}" aria-label="{{settingslabel}}">{{#pix}}i/settings, core{{/pix}}</a>
-                                {{/settingsurl}}
-                                {{^settingsurl}}
-                                <button type="button" class="btn btn-link btn-icon btn-sm text-primary" disabled aria-label="{{settingslabel}}">{{#pix}}i/settings, core{{/pix}}</button>
                                 {{/settingsurl}}
                             </td>
                         </tr>
@@ -107,3 +105,10 @@
         {{/groups}}
     </div>
 </div>
+{{#js}}
+document.querySelectorAll('#smu-extensions-{{uniqid}} [data-action="toggle-extension"]').forEach(function(toggle) {
+    toggle.addEventListener('change', function() {
+        toggle.form.submit();
+    });
+});
+{{/js}}

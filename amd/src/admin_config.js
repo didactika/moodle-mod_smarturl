@@ -6,6 +6,7 @@
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 import ModalForm from 'core_form/modalform';
+import ModalEvents from 'core/modal_events';
 import Templates from 'core/templates';
 import {installSelectMenus} from './select_menus';
 
@@ -88,6 +89,10 @@ export const init = id => {
             saveButtonText: remove ? t.delete : t.savechanges,
             saveButtonClasses: remove ? 'btn-danger' : undefined,
             returnFocus: opener,
+        });
+        form.addEventListener(form.events.LOADED, () => {
+            const clear = installSelectMenus(form.modal.getRoot()[0]);
+            form.modal.getRoot().on(ModalEvents.hidden, clear);
         });
         form.addEventListener(form.events.FORM_SUBMITTED, event => {
             rows = event.detail;
@@ -204,14 +209,18 @@ export const init = id => {
                 .filter(row => !chip.dataset.status || row.enabled === (chip.dataset.status === 'active')).length;
         });
         action('clear-search').hidden = !search.value;
-        action('clearfilters').disabled = !narrowed;
+        action('clearfilters').hidden = !narrowed;
         region('addlabel').textContent = section.add;
 
         // The pager.
         perpage.replaceChildren(...sizes.map(number => new Option(number || t.all, number)));
         perpage.value = String(size);
-        first.disabled = previous.disabled = !offset;
-        next.disabled = last.disabled = offset + span >= count;
+        [[first, !offset], [previous, !offset], [next, offset + span >= count], [last, offset + span >= count]]
+            .forEach(([arrow, nowhere]) => {
+                arrow.hidden = false;
+                arrow.classList.toggle('invisible', nowhere);
+                arrow.setAttribute('aria-hidden', String(nowhere));
+            });
         region('range').textContent = t.pagerange.replace('{$a->from}', count ? offset + 1 : 0)
             .replace('{$a->to}', Math.min(offset + span, count)).replace('{$a->total}', count);
 
