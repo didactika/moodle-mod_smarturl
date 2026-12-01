@@ -71,12 +71,11 @@ const CataloguePager = /* @__PURE__ */ __name(({ sizes, size, range, first, last
             "button",
             {
               type: "button",
-              className: "btn btn-outline-secondary btn-sm btn-icon" + (nowhere ? " invisible" : ""),
+              className: "btn btn-outline-secondary btn-sm btn-icon",
               "data-action": move,
+              disabled: nowhere,
               title: label,
               "aria-label": label,
-              "aria-hidden": nowhere,
-              tabIndex: nowhere ? -1 : void 0,
               onClick: () => onPage(move),
               children: /* @__PURE__ */ jsxDEV(Pix, { html: icons[icon] }, void 0, false, {
                 fileName: "public/mod/smarturl/js/esm/src/components/admin/CataloguePager.tsx",

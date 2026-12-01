@@ -54,8 +54,8 @@ const CatalogueFilters = ({search, status, counts, narrowed, icons, strings: t, 
                     {label} <span className="badge rounded-pill text-bg-primary">{counts[value]}</span>
                 </button>)}
             </div>
-            {narrowed && <button type="button" className="btn btn-link btn-icon" data-action="clearfilters"
-                title={t.clearfilters} aria-label={t.clearfilters} onClick={onClear}><Pix html={icons['i/reload']}/></button>}
+            <button type="button" className="btn btn-link btn-icon" data-action="clearfilters" disabled={!narrowed}
+                title={t.clearfilters} aria-label={t.clearfilters} onClick={onClear}><Pix html={icons['i/reload']}/></button>
         </div>
     </div>;
 };

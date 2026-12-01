@@ -56,8 +56,8 @@ const CataloguePager = ({sizes, size, range, first, last, icons, strings: t, onS
             <span className="text-body text-nowrap" role="status" data-region="range">{range}</span>
             <div className="btn-group">
                 {arrows.map(([move, nowhere, label, icon]) => <button key={move} type="button"
-                    className={'btn btn-outline-secondary btn-sm btn-icon' + (nowhere ? ' invisible' : '')} data-action={move}
-                    title={label} aria-label={label} aria-hidden={nowhere} tabIndex={nowhere ? -1 : undefined}
+                    className="btn btn-outline-secondary btn-sm btn-icon" data-action={move} disabled={nowhere}
+                    title={label} aria-label={label}
                     onClick={() => onPage(move)}><Pix html={icons[icon]}/></button>)}
             </div>
         </div>

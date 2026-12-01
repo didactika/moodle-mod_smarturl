@@ -112,12 +112,13 @@ const CatalogueFilters = /* @__PURE__ */ __name(({ search, status, counts, narro
         lineNumber: 50,
         columnNumber: 13
       }),
-      narrowed && /* @__PURE__ */ jsxDEV(
+      /* @__PURE__ */ jsxDEV(
         "button",
         {
           type: "button",
           className: "btn btn-link btn-icon",
           "data-action": "clearfilters",
+          disabled: !narrowed,
           title: t.clearfilters,
           "aria-label": t.clearfilters,
           onClick: onClear,
@@ -132,7 +133,7 @@ const CatalogueFilters = /* @__PURE__ */ __name(({ search, status, counts, narro
         {
           fileName: "public/mod/smarturl/js/esm/src/components/admin/CatalogueFilters.tsx",
           lineNumber: 57,
-          columnNumber: 26
+          columnNumber: 13
         }
       )
     ] }, void 0, true, {
