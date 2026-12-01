@@ -26,9 +26,13 @@ export const init = (id) => {
     const refresh = (frame, surface, language) => {
         window.tinymce?.triggerSave();
         // The fields of the draft go as the form names them, so the preview cleans each with its own type.
-        const fields = [...new FormData(editor)].filter(([name]) => name.startsWith('smu_') || ['name', 'externalurl',
-            'parameters_json', 'metadata_json', 'thumbnail_url', 'poster_filemanager', 'aspect_ratio', 'showdescription',
-            'introeditor[text]', 'introeditor[format]'].includes(name));
+        // An autocomplete with nothing chosen sends a marker in place of its list, which Moodle reads as a list only when the
+        // whole form is submitted; the preview reads each field on its own, so the marker stays out and no choice is an
+        // empty list.
+        const shared = ['name', 'externalurl', 'parameters_json', 'metadata_json', 'thumbnail_url', 'poster_filemanager',
+            'aspect_ratio', 'showdescription', 'introeditor[text]', 'introeditor[format]'];
+        const fields = [...new FormData(editor)].filter(([name, value]) => value !== '_qf__force_multiselect_submission'
+            && (name.startsWith('smu_') || shared.includes(name)));
         const form = document.createElement('form');
         form.method = 'post';
         form.action = root.dataset.url;
