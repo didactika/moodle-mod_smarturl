@@ -268,6 +268,41 @@
     @include dd-form-controls;
 }
 
+// The dialog of a catalogue item: a narrow form, so every field takes the width of its column and they line up, but a number,
+// which is short. The options of the item (enabled, searchable, filterable) sit in a row with room between them, and the
+// group lines up with the label beside it.
+#{$smu-modal} form:has([data-smarturl-schema-form]) {
+    & .felement > :is(.form-control, .form-select, .custom-select, textarea) {
+        width: 100%;
+    }
+
+    & .felement > input[name="sortorder"] {
+        width: 8rem;
+    }
+
+    & [data-groupname="options"] {
+        & .col-form-label {
+            padding-top: 0;
+        }
+
+        & fieldset > .d-flex {
+            gap: 0.5rem 1.5rem;
+        }
+
+        & .form-check-inline {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin: 0;
+        }
+
+        & .form-check-input {
+            position: static;
+            margin: 0;
+        }
+    }
+}
+
 // A switch, as the design system draws it: a pill of a soft line with a knob that moves to the end and takes the primary colour
 // when it is on. It is applied to the checkbox an on or off control is.
 @mixin dd-switch {

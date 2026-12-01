@@ -128,9 +128,14 @@ final class schema_item extends dynamic_form {
             $form->setType('description', PARAM_TEXT);
         }
         if ($section === 'fields') {
-            $choices = [0 => get_string('defaultcategory', 'smarturl')];
+            // No category saves the field in the General category, so the choice shows only while that category does not
+            // exist yet; once it does, it is listed as any other and never twice.
+            $choices = [];
             foreach (category_manager::all() as $category) {
                 $choices[$category->id] = format_string($category->name);
+            }
+            if (!in_array('general', array_map(static fn($name) => \core_text::strtolower(trim($name)), $choices), true)) {
+                $choices = [0 => get_string('defaultcategory', 'smarturl')] + $choices;
             }
             $form->addElement('select', 'categoryid', get_string('category', 'smarturl'), $choices);
             $form->addElement('select', 'datatype', get_string('datatype', 'smarturl'), schema_catalogue::datatypes());
@@ -175,6 +180,15 @@ final class schema_item extends dynamic_form {
         ];
         $data['section'] = $this->section();
         $data['remove'] = $this->optional_param('remove', false, PARAM_BOOL);
+        // A field with no category belongs to General; when that category exists, the menu starts on it.
+        if ($data['section'] === 'fields' && empty($data['categoryid'])) {
+            foreach (category_manager::all() as $category) {
+                if (\core_text::strtolower(trim($category->name)) === 'general') {
+                    $data['categoryid'] = $category->id;
+                    break;
+                }
+            }
+        }
         $data['source_' . strtolower($data['source_type'])] = $data['source_key'] ?? '';
         $this->set_data($data);
     }
