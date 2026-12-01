@@ -1971,6 +1971,46 @@
     border-radius: var(--dd-radius);
 }
 
+#page-admin-mod-smarturl-admin .modal .felement > :is(.form-control, .form-select, .custom-select, textarea),
+#page-admin-mod-smarturl-plugins .modal .felement > :is(.form-control, .form-select, .custom-select, textarea),
+.modal:has(.mod-smarturl[data-region=dialog-content]) form:has([data-smarturl-schema-form]) .felement > :is(.form-control, .form-select, .custom-select, textarea) {
+    width: 100%;
+}
+
+#page-admin-mod-smarturl-admin .modal .felement > input[name=sortorder],
+#page-admin-mod-smarturl-plugins .modal .felement > input[name=sortorder],
+.modal:has(.mod-smarturl[data-region=dialog-content]) form:has([data-smarturl-schema-form]) .felement > input[name=sortorder] {
+    width: 8rem;
+}
+
+#page-admin-mod-smarturl-admin .modal [data-groupname=options] .col-form-label,
+#page-admin-mod-smarturl-plugins .modal [data-groupname=options] .col-form-label,
+.modal:has(.mod-smarturl[data-region=dialog-content]) form:has([data-smarturl-schema-form]) [data-groupname=options] .col-form-label {
+    padding-top: 0;
+}
+
+#page-admin-mod-smarturl-admin .modal [data-groupname=options] fieldset > .d-flex,
+#page-admin-mod-smarturl-plugins .modal [data-groupname=options] fieldset > .d-flex,
+.modal:has(.mod-smarturl[data-region=dialog-content]) form:has([data-smarturl-schema-form]) [data-groupname=options] fieldset > .d-flex {
+    gap: 0.5rem 1.5rem;
+}
+
+#page-admin-mod-smarturl-admin .modal [data-groupname=options] .form-check-inline,
+#page-admin-mod-smarturl-plugins .modal [data-groupname=options] .form-check-inline,
+.modal:has(.mod-smarturl[data-region=dialog-content]) form:has([data-smarturl-schema-form]) [data-groupname=options] .form-check-inline {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+}
+
+#page-admin-mod-smarturl-admin .modal [data-groupname=options] .form-check-input,
+#page-admin-mod-smarturl-plugins .modal [data-groupname=options] .form-check-input,
+.modal:has(.mod-smarturl[data-region=dialog-content]) form:has([data-smarturl-schema-form]) [data-groupname=options] .form-check-input {
+    position: static;
+    margin: 0;
+}
+
 .mod-smarturl[data-region=course-resource] {
     max-width: 45rem;
 }
@@ -2254,8 +2294,10 @@
     font-size: 0.75rem;
 }
 
-#page-admin-setting-modsettingsmarturl #adminsettings .form-setting :is(.form-control, .form-select, .custom-select, select, textarea, input[type=text], input[type=password], input[type=number]),
-[id^=page-admin-setting-modsmarturl_] #adminsettings .form-setting :is(.form-control, .form-select, .custom-select, select, textarea, input[type=text], input[type=password], input[type=number]) {
+#page-admin-setting-modsettingsmarturl #adminsettings .form-setting :is(.form-control, .form-select, .custom-select, select, textarea),
+#page-admin-setting-modsettingsmarturl #adminsettings .form-setting :is(input[type=text], input[type=password], input[type=number]),
+[id^=page-admin-setting-modsmarturl_] #adminsettings .form-setting :is(.form-control, .form-select, .custom-select, select, textarea),
+[id^=page-admin-setting-modsmarturl_] #adminsettings .form-setting :is(input[type=text], input[type=password], input[type=number]) {
     max-width: 28rem;
 }
 
