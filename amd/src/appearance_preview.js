@@ -25,29 +25,22 @@ export const init = (id) => {
     const trigger = root.querySelector('[data-open]');
     const refresh = (frame, surface, language) => {
         window.tinymce?.triggerSave();
-        const draft = {};
-        for (const [name, value] of new FormData(editor)) {
-            if (name.startsWith('smu_') && name.endsWith('[]')) {
-                const key = name.slice(0, -2);
-                draft[key] = [...(draft[key] || []), value];
-            } else if (name.startsWith('smu_') || ['name', 'externalurl', 'parameters_json', 'metadata_json', 'thumbnail_url',
-                'poster_filemanager', 'aspect_ratio', 'showdescription', 'introeditor[text]', 'introeditor[format]',
-            ].includes(name)) {
-                draft[name] = value;
-            }
-        }
+        // The fields of the draft go as the form names them, so the preview cleans each with its own type.
+        const fields = [...new FormData(editor)].filter(([name]) => name.startsWith('smu_') || ['name', 'externalurl',
+            'parameters_json', 'metadata_json', 'thumbnail_url', 'poster_filemanager', 'aspect_ratio', 'showdescription',
+            'introeditor[text]', 'introeditor[format]'].includes(name));
         const form = document.createElement('form');
         form.method = 'post';
         form.action = root.dataset.url;
         form.target = frame.name;
         form.hidden = true;
-        const values = {draft: JSON.stringify(draft), surface: surface.value, language: language.value,
+        const values = {surface: surface.value, language: language.value,
             sesskey: root.dataset.sesskey, courseid: root.dataset.courseid, cmid: root.dataset.cmid};
-        for (const [key, value] of Object.entries(values)) {
+        for (const [key, value] of [...fields, ...Object.entries(values)]) {
             const field = document.createElement('input');
             field.type = 'hidden';
             field.name = key;
-            field.value = value;
+            field.value = String(value);
             form.append(field);
         }
         document.body.append(form);

@@ -122,7 +122,7 @@ export const init = async(rootId) => {
     const groupedMeta = () => {
         const groups = {};
         catalog.forEach((mt) => {
-            const g = mt.group || 'General';
+            const g = mt.group || strings.general;
             if (!groups[g]) {
                 groups[g] = [];
             }
@@ -174,14 +174,14 @@ export const init = async(rootId) => {
                     `${esc(c.name)} (${esc(c.shortname)})</option>`
                 ).join('');
                 fields = `<input type="text" class="form-control" data-idx="${idx}" data-field="key" ` +
-                    `placeholder="${esc(strings.paramqueryname || 'Parameter name')}" value="${esc(row.key)}"${dis}>` +
+                    `placeholder="${esc(strings.paramqueryname)}" value="${esc(row.key)}"${dis}>` +
                     `<select class="form-select custom-select" data-idx="${idx}" data-field="varName"${dis}>` +
-                    `<option value="">${esc(strings.paramchoose || 'Choose variable...')}</option>${opts}` +
+                    `<option value="">${esc(strings.paramchoose)}</option>${opts}` +
                     `<option value="__static__"${row.varName === '__static__' ? ' selected' : ''}>` +
-                    `${esc(strings.paramstatic || 'Custom fixed value')}</option></select>`;
+                    `${esc(strings.paramstatic)}</option></select>`;
                 if (row.varName === '__static__') {
                     fields += `<input type="text" class="form-control" data-idx="${idx}" ` +
-                        `data-field="value" placeholder="${esc(strings.paramstatic || 'Fixed value')}" ` +
+                        `data-field="value" placeholder="${esc(strings.paramstatic)}" ` +
                         `value="${esc(row.value)}"${dis}>`;
                 }
             } else {
@@ -194,21 +194,21 @@ export const init = async(rootId) => {
                     `</optgroup>`
                 ).join('');
                 fields = `<select class="form-select custom-select" data-idx="${idx}" data-field="key"${dis}>` +
-                    `<option value="">${esc(strings.choose || 'Choose...')}</option>${opts}` +
+                    `<option value="">${esc(strings.choose)}</option>${opts}` +
                     `<option value="__custom__"${row.key === '__custom__' ? ' selected' : ''}>` +
-                    `${esc(strings.customkey || 'Custom key...')}</option></select>`;
+                    `${esc(strings.customkey)}</option></select>`;
                 if (row.key === '__custom__') {
                     fields += `<input type="text" class="form-control" data-idx="${idx}" ` +
-                        `data-field="customKey" placeholder="${esc(strings.customkey || 'custom_key')}" ` +
+                        `data-field="customKey" placeholder="${esc(strings.customkey)}" ` +
                         `value="${esc(row.customKey)}"${dis}>`;
                 }
                 fields += `<input type="text" class="form-control" data-idx="${idx}" ` +
-                    `data-field="value" placeholder="${esc(strings.metavalue || 'Value')}" value="${esc(row.value)}"${dis}>`;
+                    `data-field="value" placeholder="${esc(strings.metavalue)}" value="${esc(row.value)}"${dis}>`;
             }
 
             // The actions of a row, as the quick actions of a list: an icon button in the colour of what it does.
-            const addLabel = esc(strings.addrow || 'Add row');
-            const removeLabel = esc(strings.removerow || 'Remove row');
+            const addLabel = esc(strings.addrow);
+            const removeLabel = esc(strings.removerow);
             // A read-only builder has no actions: its rows cannot be added or removed.
             const actions = locked ? '' : `<div class="d-flex align-items-center flex-shrink-0" data-region="row-actions">` +
                 `<button type="button" class="btn btn-link btn-icon text-primary" data-add="${idx}" ` +
@@ -223,7 +223,7 @@ export const init = async(rootId) => {
         if (kind === 'params') {
             html += `<div data-region="preview" hidden>` +
                 `<div class="d-flex flex-wrap align-items-baseline gap-2 px-3 py-2 small bg-light border rounded">` +
-                `<span class="fw-bold font-weight-bold text-muted">${esc(strings.previewlabel || 'Resolved URL preview:')}</span>` +
+                `<span class="fw-bold font-weight-bold text-muted">${esc(strings.previewlabel)}</span>` +
                 `<code class="text-break"></code></div></div>`;
         }
         root.innerHTML = html;

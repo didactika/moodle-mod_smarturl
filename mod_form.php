@@ -149,6 +149,7 @@ class mod_smarturl_mod_form extends moodleform_mod {
             $metatypes,
             [
                 'choose' => get_string('choose', 'moodle'),
+                'general' => get_string('general'),
                 'customkey' => get_string('meta_customkey', 'smarturl'),
                 'metavalue' => get_string('meta_value', 'smarturl'),
                 'yes' => get_string('yes'),
