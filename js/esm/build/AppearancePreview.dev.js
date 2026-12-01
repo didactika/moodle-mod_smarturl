@@ -45,7 +45,7 @@ const AppearancePreview = /* @__PURE__ */ __name((props) => {
     }
     const tiny = window.tinymce;
     tiny?.triggerSave();
-    const fields = [...new FormData(editor)].filter(([name]) => name.startsWith("smu_") || DRAFT_FIELDS.includes(name));
+    const fields = [...new FormData(editor)].filter(([name, value]) => value !== "_qf__force_multiselect_submission" && (name.startsWith("smu_") || DRAFT_FIELDS.includes(name)));
     const form = document.createElement("form");
     form.method = "post";
     form.action = props.url;
@@ -67,17 +67,17 @@ const AppearancePreview = /* @__PURE__ */ __name((props) => {
     /* @__PURE__ */ jsxDEV("div", { className: "d-flex flex-wrap align-items-center gap-2", children: /* @__PURE__ */ jsxDEV("button", { ref: trigger, className: "btn btn-outline-secondary", type: "button", onClick: () => setOpen(true), children: [
       /* @__PURE__ */ jsxDEV(Pix, { html: props.previewicon }, void 0, false, {
         fileName: "public/mod/smarturl/js/esm/src/AppearancePreview.tsx",
-        lineNumber: 85,
+        lineNumber: 86,
         columnNumber: 17
       }),
       props.previewresource
     ] }, void 0, true, {
       fileName: "public/mod/smarturl/js/esm/src/AppearancePreview.tsx",
-      lineNumber: 84,
+      lineNumber: 85,
       columnNumber: 13
     }) }, void 0, false, {
       fileName: "public/mod/smarturl/js/esm/src/AppearancePreview.tsx",
-      lineNumber: 83,
+      lineNumber: 84,
       columnNumber: 9
     }),
     open && /* @__PURE__ */ jsxDEV(MoodleModal, { title: props.previewresource, large: true, onClose: () => setOpen(false), children: /* @__PURE__ */ jsxDEV("div", { ref: setPreviewPane, className: "mod-smarturl d-grid gap-3", children: [
@@ -92,17 +92,17 @@ const AppearancePreview = /* @__PURE__ */ __name((props) => {
             children: [
               /* @__PURE__ */ jsxDEV("option", { value: "course", children: props.previewcourse }, void 0, false, {
                 fileName: "public/mod/smarturl/js/esm/src/AppearancePreview.tsx",
-                lineNumber: 93,
+                lineNumber: 94,
                 columnNumber: 25
               }),
               /* @__PURE__ */ jsxDEV("option", { value: "activity", children: props.previewactivity }, void 0, false, {
                 fileName: "public/mod/smarturl/js/esm/src/AppearancePreview.tsx",
-                lineNumber: 94,
+                lineNumber: 95,
                 columnNumber: 25
               }),
               /* @__PURE__ */ jsxDEV("option", { value: "auxiliary", children: props.previewauxiliary }, void 0, false, {
                 fileName: "public/mod/smarturl/js/esm/src/AppearancePreview.tsx",
-                lineNumber: 95,
+                lineNumber: 96,
                 columnNumber: 25
               })
             ]
@@ -111,7 +111,7 @@ const AppearancePreview = /* @__PURE__ */ __name((props) => {
           true,
           {
             fileName: "public/mod/smarturl/js/esm/src/AppearancePreview.tsx",
-            lineNumber: 91,
+            lineNumber: 92,
             columnNumber: 21
           }
         ),
@@ -125,12 +125,12 @@ const AppearancePreview = /* @__PURE__ */ __name((props) => {
             children: [
               /* @__PURE__ */ jsxDEV("option", { value: "", children: props.previewcurrentlanguage }, void 0, false, {
                 fileName: "public/mod/smarturl/js/esm/src/AppearancePreview.tsx",
-                lineNumber: 99,
+                lineNumber: 100,
                 columnNumber: 25
               }),
               props.languages.map((lang) => /* @__PURE__ */ jsxDEV("option", { value: lang.code, children: lang.name }, lang.code, false, {
                 fileName: "public/mod/smarturl/js/esm/src/AppearancePreview.tsx",
-                lineNumber: 100,
+                lineNumber: 101,
                 columnNumber: 54
               }))
             ]
@@ -139,7 +139,7 @@ const AppearancePreview = /* @__PURE__ */ __name((props) => {
           true,
           {
             fileName: "public/mod/smarturl/js/esm/src/AppearancePreview.tsx",
-            lineNumber: 97,
+            lineNumber: 98,
             columnNumber: 21
           }
         ),
@@ -158,23 +158,23 @@ const AppearancePreview = /* @__PURE__ */ __name((props) => {
             false,
             {
               fileName: "public/mod/smarturl/js/esm/src/AppearancePreview.tsx",
-              lineNumber: 103,
+              lineNumber: 104,
               columnNumber: 25
             }
           ),
           /* @__PURE__ */ jsxDEV("label", { className: "form-check-label", htmlFor: id + "-mobile", children: props.previewmobile }, void 0, false, {
             fileName: "public/mod/smarturl/js/esm/src/AppearancePreview.tsx",
-            lineNumber: 105,
+            lineNumber: 106,
             columnNumber: 25
           })
         ] }, void 0, true, {
           fileName: "public/mod/smarturl/js/esm/src/AppearancePreview.tsx",
-          lineNumber: 102,
+          lineNumber: 103,
           columnNumber: 21
         })
       ] }, void 0, true, {
         fileName: "public/mod/smarturl/js/esm/src/AppearancePreview.tsx",
-        lineNumber: 90,
+        lineNumber: 91,
         columnNumber: 17
       }),
       /* @__PURE__ */ jsxDEV(
@@ -191,22 +191,22 @@ const AppearancePreview = /* @__PURE__ */ __name((props) => {
         false,
         {
           fileName: "public/mod/smarturl/js/esm/src/AppearancePreview.tsx",
-          lineNumber: 108,
+          lineNumber: 109,
           columnNumber: 17
         }
       )
     ] }, void 0, true, {
       fileName: "public/mod/smarturl/js/esm/src/AppearancePreview.tsx",
-      lineNumber: 89,
+      lineNumber: 90,
       columnNumber: 13
     }) }, void 0, false, {
       fileName: "public/mod/smarturl/js/esm/src/AppearancePreview.tsx",
-      lineNumber: 88,
+      lineNumber: 89,
       columnNumber: 18
     })
   ] }, void 0, true, {
     fileName: "public/mod/smarturl/js/esm/src/AppearancePreview.tsx",
-    lineNumber: 82,
+    lineNumber: 83,
     columnNumber: 12
   });
 }, "AppearancePreview");

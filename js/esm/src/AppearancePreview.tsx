@@ -59,8 +59,9 @@ const AppearancePreview = (props: PreviewProps) => {
         }
         const tiny = (window as Window & {tinymce?: {triggerSave: () => void}}).tinymce;
         tiny?.triggerSave();
-        // The fields of the draft go as the form names them, so the preview cleans each with its own type.
-        const fields = [...new FormData(editor)].filter(([name]) => name.startsWith('smu_') || DRAFT_FIELDS.includes(name));
+        // Moodle adds a marker for an empty multiselect. The preview expects those selections to be absent.
+        const fields = [...new FormData(editor)].filter(([name, value]) =>
+            value !== '_qf__force_multiselect_submission' && (name.startsWith('smu_') || DRAFT_FIELDS.includes(name)));
         const form = document.createElement('form');
         form.method = 'post';
         form.action = props.url;
