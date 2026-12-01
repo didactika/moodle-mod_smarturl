@@ -513,10 +513,11 @@ function smarturl_cm_info_view(cm_info $cm): void {
             ? ['aria-label' => $name . ' · ' . $actionlabel]
             : ['tabindex' => '-1', 'aria-hidden' => 'true']));
     }
-    // A resource with no cover has no second way in: its name is the link. A button stands in only when the name is hidden.
-    $actions = '';
-    if (!$cover && $titlehidden) {
-        $actions = html_writer::link($action, $actionlabel, $attributes + ['class' => 'btn btn-primary btn-sm']);
+    // Without a cover a resource shows its icon and its name, as any activity of Moodle does, whatever hides them on a card:
+    // it never stands as a lone button.
+    if (!$cover) {
+        $titlehidden = false;
+        $iconhidden = false;
     }
     // Over the cover when there is one. Otherwise beside the name when the resource draws its own head, or on a line of its
     // own under the name Moodle draws.
@@ -525,8 +526,8 @@ function smarturl_cm_info_view(cm_info $cm): void {
         $titletools = $tools;
         $tools = '';
     }
-    if ($cover || $actions !== '' || $tools !== '') {
-        $parts[] = $renderer->course_card(['cover' => $cover, 'tools' => $tools, 'actions' => $actions]);
+    if ($cover || $tools !== '') {
+        $parts[] = $renderer->course_card(['cover' => $cover, 'tools' => $tools, 'actions' => '']);
     }
     if ($launch === 'INLINE' && $target['kind'] !== 'link') {
         $embed = viewer_data::player_markup($target, $name, (int)$cm->id, $profile['deferred']);
