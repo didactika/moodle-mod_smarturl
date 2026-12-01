@@ -27,6 +27,7 @@ require_once(__DIR__ . '/lib.php');
 
 use mod_smarturl\local\activity_content;
 use mod_smarturl\local\presentation;
+use mod_smarturl\local\preview_draft;
 use mod_smarturl\local\protected_resource;
 use mod_smarturl\local\url\resource_target;
 use mod_smarturl\local\url\url_resolver;
@@ -55,16 +56,9 @@ $PAGE->set_show_navigation_footer(false);
 $PAGE->activityheader->disable();
 $PAGE->set_title(get_string('previewresource', 'smarturl'));
 
-$data = (object)json_decode(required_param('draft', PARAM_RAW), true, 32, JSON_THROW_ON_ERROR);
+$data = preview_draft::from_request();
 $data->display_mode = 'AUTO';
 $data->name = trim((string)($data->name ?? '')) ?: get_string('previewresource', 'smarturl');
-$data->intro = $data->{'introeditor[text]'} ?? '';
-$data->introformat = (int)($data->{'introeditor[format]'} ?? FORMAT_HTML);
-foreach (get_object_vars($data) as $field => $value) {
-    if (preg_match('/^(smu_i18n_[a-z0-9_]+_description)\[(text|format)\]$/D', $field, $parts)) {
-        $data->{$parts[1]}[$parts[2]] = $value;
-    }
-}
 $data->presentation_json = presentation::from_submission($data);
 $data->translations_json = activity_content::from_submission($data);
 $profile = presentation::for_instance($data);

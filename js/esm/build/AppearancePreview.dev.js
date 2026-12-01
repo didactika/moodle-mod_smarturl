@@ -45,29 +45,14 @@ const AppearancePreview = /* @__PURE__ */ __name((props) => {
     }
     const tiny = window.tinymce;
     tiny?.triggerSave();
-    const draft = {};
-    for (const [name, value] of new FormData(editor)) {
-      if (name.startsWith("smu_") && name.endsWith("[]")) {
-        const key = name.slice(0, -2);
-        draft[key] = [...Array.isArray(draft[key]) ? draft[key] : [], value];
-      } else if (name.startsWith("smu_") || DRAFT_FIELDS.includes(name)) {
-        draft[name] = value;
-      }
-    }
+    const fields = [...new FormData(editor)].filter(([name]) => name.startsWith("smu_") || DRAFT_FIELDS.includes(name));
     const form = document.createElement("form");
     form.method = "post";
     form.action = props.url;
     form.target = iframe.current.name;
     form.hidden = true;
-    const values = {
-      draft: JSON.stringify(draft),
-      surface,
-      language,
-      sesskey: props.sesskey,
-      courseid: props.courseid,
-      cmid: props.cmid
-    };
-    for (const [key, value] of Object.entries(values)) {
+    const values = { surface, language, sesskey: props.sesskey, courseid: props.courseid, cmid: props.cmid };
+    for (const [key, value] of [...fields, ...Object.entries(values)]) {
       const field = document.createElement("input");
       field.type = "hidden";
       field.name = key;
@@ -82,17 +67,17 @@ const AppearancePreview = /* @__PURE__ */ __name((props) => {
     /* @__PURE__ */ jsxDEV("div", { className: "d-flex flex-wrap align-items-center gap-2", children: /* @__PURE__ */ jsxDEV("button", { ref: trigger, className: "btn btn-outline-secondary", type: "button", onClick: () => setOpen(true), children: [
       /* @__PURE__ */ jsxDEV(Pix, { html: props.previewicon }, void 0, false, {
         fileName: "public/mod/smarturl/js/esm/src/AppearancePreview.tsx",
-        lineNumber: 93,
+        lineNumber: 85,
         columnNumber: 17
       }),
       props.previewresource
     ] }, void 0, true, {
       fileName: "public/mod/smarturl/js/esm/src/AppearancePreview.tsx",
-      lineNumber: 92,
+      lineNumber: 84,
       columnNumber: 13
     }) }, void 0, false, {
       fileName: "public/mod/smarturl/js/esm/src/AppearancePreview.tsx",
-      lineNumber: 91,
+      lineNumber: 83,
       columnNumber: 9
     }),
     open && /* @__PURE__ */ jsxDEV(MoodleModal, { title: props.previewresource, large: true, onClose: () => setOpen(false), children: /* @__PURE__ */ jsxDEV("div", { ref: setPreviewPane, className: "mod-smarturl d-grid gap-3", children: [
@@ -107,17 +92,17 @@ const AppearancePreview = /* @__PURE__ */ __name((props) => {
             children: [
               /* @__PURE__ */ jsxDEV("option", { value: "course", children: props.previewcourse }, void 0, false, {
                 fileName: "public/mod/smarturl/js/esm/src/AppearancePreview.tsx",
-                lineNumber: 101,
+                lineNumber: 93,
                 columnNumber: 25
               }),
               /* @__PURE__ */ jsxDEV("option", { value: "activity", children: props.previewactivity }, void 0, false, {
                 fileName: "public/mod/smarturl/js/esm/src/AppearancePreview.tsx",
-                lineNumber: 102,
+                lineNumber: 94,
                 columnNumber: 25
               }),
               /* @__PURE__ */ jsxDEV("option", { value: "auxiliary", children: props.previewauxiliary }, void 0, false, {
                 fileName: "public/mod/smarturl/js/esm/src/AppearancePreview.tsx",
-                lineNumber: 103,
+                lineNumber: 95,
                 columnNumber: 25
               })
             ]
@@ -126,7 +111,7 @@ const AppearancePreview = /* @__PURE__ */ __name((props) => {
           true,
           {
             fileName: "public/mod/smarturl/js/esm/src/AppearancePreview.tsx",
-            lineNumber: 99,
+            lineNumber: 91,
             columnNumber: 21
           }
         ),
@@ -140,12 +125,12 @@ const AppearancePreview = /* @__PURE__ */ __name((props) => {
             children: [
               /* @__PURE__ */ jsxDEV("option", { value: "", children: props.previewcurrentlanguage }, void 0, false, {
                 fileName: "public/mod/smarturl/js/esm/src/AppearancePreview.tsx",
-                lineNumber: 107,
+                lineNumber: 99,
                 columnNumber: 25
               }),
               props.languages.map((lang) => /* @__PURE__ */ jsxDEV("option", { value: lang.code, children: lang.name }, lang.code, false, {
                 fileName: "public/mod/smarturl/js/esm/src/AppearancePreview.tsx",
-                lineNumber: 108,
+                lineNumber: 100,
                 columnNumber: 54
               }))
             ]
@@ -154,7 +139,7 @@ const AppearancePreview = /* @__PURE__ */ __name((props) => {
           true,
           {
             fileName: "public/mod/smarturl/js/esm/src/AppearancePreview.tsx",
-            lineNumber: 105,
+            lineNumber: 97,
             columnNumber: 21
           }
         ),
@@ -173,23 +158,23 @@ const AppearancePreview = /* @__PURE__ */ __name((props) => {
             false,
             {
               fileName: "public/mod/smarturl/js/esm/src/AppearancePreview.tsx",
-              lineNumber: 111,
+              lineNumber: 103,
               columnNumber: 25
             }
           ),
           /* @__PURE__ */ jsxDEV("label", { className: "form-check-label", htmlFor: id + "-mobile", children: props.previewmobile }, void 0, false, {
             fileName: "public/mod/smarturl/js/esm/src/AppearancePreview.tsx",
-            lineNumber: 113,
+            lineNumber: 105,
             columnNumber: 25
           })
         ] }, void 0, true, {
           fileName: "public/mod/smarturl/js/esm/src/AppearancePreview.tsx",
-          lineNumber: 110,
+          lineNumber: 102,
           columnNumber: 21
         })
       ] }, void 0, true, {
         fileName: "public/mod/smarturl/js/esm/src/AppearancePreview.tsx",
-        lineNumber: 98,
+        lineNumber: 90,
         columnNumber: 17
       }),
       /* @__PURE__ */ jsxDEV(
@@ -206,22 +191,22 @@ const AppearancePreview = /* @__PURE__ */ __name((props) => {
         false,
         {
           fileName: "public/mod/smarturl/js/esm/src/AppearancePreview.tsx",
-          lineNumber: 116,
+          lineNumber: 108,
           columnNumber: 17
         }
       )
     ] }, void 0, true, {
       fileName: "public/mod/smarturl/js/esm/src/AppearancePreview.tsx",
-      lineNumber: 97,
+      lineNumber: 89,
       columnNumber: 13
     }) }, void 0, false, {
       fileName: "public/mod/smarturl/js/esm/src/AppearancePreview.tsx",
-      lineNumber: 96,
+      lineNumber: 88,
       columnNumber: 18
     })
   ] }, void 0, true, {
     fileName: "public/mod/smarturl/js/esm/src/AppearancePreview.tsx",
-    lineNumber: 90,
+    lineNumber: 82,
     columnNumber: 12
   });
 }, "AppearancePreview");

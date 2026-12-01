@@ -144,7 +144,7 @@ const FormBuilder = ({kind, initialRows, catalog, locked, strings, icons}: FormB
     const groupedMeta = useMemo(() => {
         const map: Record<string, CatalogItem[]> = {};
         for (const item of catalog) {
-            const g = item.group || 'General';
+            const g = item.group || strings.general;
             if (!map[g]) {
                 map[g] = [];
             }
@@ -238,7 +238,7 @@ const FormBuilder = ({kind, initialRows, catalog, locked, strings, icons}: FormB
                                         type="text"
                                         className="form-control"
                                         aria-label={strings.paramqueryname}
-                                        placeholder={strings.paramqueryname ?? 'Parameter name (e.g. uid)'}
+                                        placeholder={strings.paramqueryname}
                                         value={row.key}
                                         disabled={locked}
                                         onChange={(e) => updateRow(row.id, {key: e.target.value})}
@@ -257,20 +257,20 @@ const FormBuilder = ({kind, initialRows, catalog, locked, strings, icons}: FormB
                                             });
                                         }}
                                     >
-                                        <option value="">{strings.paramchoose ?? 'Choose variable...'}</option>
+                                        <option value="">{strings.paramchoose}</option>
                                         {catalog.map((def) => (
                                             <option key={def.shortname} value={def.shortname}>
                                                 {def.name} ({def.shortname})
                                             </option>
                                         ))}
-                                        <option value="__static__">{strings.paramstatic ?? 'Custom fixed value'}</option>
+                                        <option value="__static__">{strings.paramstatic}</option>
                                     </select>
                                     {showStatic && (
                                         <input
                                             type="text"
                                             className="form-control"
                                             aria-label={strings.paramstatic}
-                                            placeholder={strings.paramstatic ?? 'Fixed value'}
+                                            placeholder={strings.paramstatic}
                                             data-field="value"
                                             value={row.value}
                                             disabled={locked}
@@ -287,7 +287,7 @@ const FormBuilder = ({kind, initialRows, catalog, locked, strings, icons}: FormB
                                         disabled={locked}
                                         onChange={(e) => updateRow(row.id, {key: e.target.value})}
                                     >
-                                        <option value="">{strings.choose ?? 'Choose metadata field...'}</option>
+                                        <option value="">{strings.choose}</option>
                                         {groupedMeta.map(([group, items]) => (
                                             <optgroup key={group} label={group}>
                                                 {items.map((mt) => (
@@ -297,14 +297,14 @@ const FormBuilder = ({kind, initialRows, catalog, locked, strings, icons}: FormB
                                                 ))}
                                             </optgroup>
                                         ))}
-                                        <option value="__custom__">{strings.customkey ?? 'Custom field name...'}</option>
+                                        <option value="__custom__">{strings.customkey}</option>
                                     </select>
                                     {showCustomKey && (
                                         <input
                                             type="text"
                                             className="form-control"
                                             aria-label={strings.customkey}
-                                            placeholder={strings.customkey ?? 'custom_key'}
+                                            placeholder={strings.customkey}
                                             value={row.customKey}
                                             disabled={locked}
                                             onChange={(e) => updateRow(row.id, {customKey: e.target.value})}
@@ -316,10 +316,10 @@ const FormBuilder = ({kind, initialRows, catalog, locked, strings, icons}: FormB
 
                             {!locked && <div className="d-flex align-items-center flex-shrink-0" data-region="row-actions">
                                 <button type="button" className="btn btn-link btn-icon text-primary"
-                                    aria-label={strings.addrow ?? 'Add row'} title={strings.addrow ?? 'Add row'}
+                                    aria-label={strings.addrow} title={strings.addrow}
                                     onClick={() => insertRowAfter(row.id)}><Pix html={icons.add}/></button>
                                 <button type="button" className="btn btn-link btn-icon text-danger"
-                                    aria-label={strings.removerow ?? 'Remove row'} title={strings.removerow ?? 'Remove row'}
+                                    aria-label={strings.removerow} title={strings.removerow}
                                     onClick={() => removeRow(row.id)}><Pix html={icons.remove}/></button>
                             </div>}
                         </div>
@@ -329,7 +329,7 @@ const FormBuilder = ({kind, initialRows, catalog, locked, strings, icons}: FormB
 
             {kind === 'params' && previewUrl && <div data-region="preview">
                 <div className="d-flex flex-wrap align-items-baseline gap-2 px-3 py-2 small bg-light border rounded">
-                    <span className="fw-bold text-body-secondary">{strings.previewlabel ?? 'Resolved URL preview:'}</span>
+                    <span className="fw-bold text-body-secondary">{strings.previewlabel}</span>
                     <code className="text-break">{previewUrl}</code>
                 </div>
             </div>}

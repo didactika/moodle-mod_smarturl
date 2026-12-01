@@ -59,23 +59,15 @@ const AppearancePreview = (props: PreviewProps) => {
         }
         const tiny = (window as Window & {tinymce?: {triggerSave: () => void}}).tinymce;
         tiny?.triggerSave();
-        const draft: Record<string, FormDataEntryValue | FormDataEntryValue[]> = {};
-        for (const [name, value] of new FormData(editor)) {
-            if (name.startsWith('smu_') && name.endsWith('[]')) {
-                const key = name.slice(0, -2);
-                draft[key] = [...(Array.isArray(draft[key]) ? draft[key] : []), value];
-            } else if (name.startsWith('smu_') || DRAFT_FIELDS.includes(name)) {
-                draft[name] = value;
-            }
-        }
+        // The fields of the draft go as the form names them, so the preview cleans each with its own type.
+        const fields = [...new FormData(editor)].filter(([name]) => name.startsWith('smu_') || DRAFT_FIELDS.includes(name));
         const form = document.createElement('form');
         form.method = 'post';
         form.action = props.url;
         form.target = iframe.current.name;
         form.hidden = true;
-        const values = {draft: JSON.stringify(draft), surface, language, sesskey: props.sesskey,
-            courseid: props.courseid, cmid: props.cmid};
-        for (const [key, value] of Object.entries(values)) {
+        const values = {surface, language, sesskey: props.sesskey, courseid: props.courseid, cmid: props.cmid};
+        for (const [key, value] of [...fields, ...Object.entries(values)]) {
             const field = document.createElement('input');
             field.type = 'hidden';
             field.name = key;
