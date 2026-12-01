@@ -47,7 +47,7 @@ final class url_resolver_test extends \advanced_testcase {
             'datatype' => 'text',
             'categoryid' => $catid,
             'sortorder' => 1,
-            'defaultdata' => 'UNIB',
+            'defaultdata' => 'CAMPUS1',
         ]);
 
         // Custom course field.
