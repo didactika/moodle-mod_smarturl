@@ -209,7 +209,7 @@ export const init = id => {
                 .filter(row => !chip.dataset.status || row.enabled === (chip.dataset.status === 'active')).length;
         });
         action('clear-search').hidden = !search.value;
-        action('clearfilters').hidden = !narrowed;
+        action('clearfilters').disabled = !narrowed;
         region('addlabel').textContent = section.add;
 
         // The pager.
@@ -218,8 +218,7 @@ export const init = id => {
         [[first, !offset], [previous, !offset], [next, offset + span >= count], [last, offset + span >= count]]
             .forEach(([arrow, nowhere]) => {
                 arrow.hidden = false;
-                arrow.classList.toggle('invisible', nowhere);
-                arrow.setAttribute('aria-hidden', String(nowhere));
+                arrow.disabled = nowhere;
             });
         region('range').textContent = t.pagerange.replace('{$a->from}', count ? offset + 1 : 0)
             .replace('{$a->to}', Math.min(offset + span, count)).replace('{$a->total}', count);

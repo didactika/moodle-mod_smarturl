@@ -16,7 +16,7 @@ All notable changes to this project will be documented in this file.
 - The catalogue opens on its first tab, Categories, and its dialogs follow a logical order: name, key and description; category and type, or source; priority, a short display order and the options as a group.
 - The extensions page lays out every table with the same columns, enables or disables an extension with a switch and shows the settings button only for an extension that has settings.
 - **Load on click** is no longer offered in the activity form; an activity keeps the value it has, and one that used the retired server delivery moves to loading on request when it is saved.
-- An action a person cannot use is not shown: there are no disabled buttons (the arrows of a pager that lead nowhere keep their place empty, a read-only builder has no row actions and the preview draws its buttons as pictures).
+- An action of a row that a person cannot use is not shown: a read-only builder has no row actions and the preview draws its buttons as pictures. The controls of a list stay in their place and are disabled while they cannot act: the arrows of a pager that lead nowhere and the button that clears the filters while nothing narrows the list.
 - Strings that nothing used are gone, and the Spanish translation is complete.
 
 ### Added
