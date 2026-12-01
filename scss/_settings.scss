@@ -92,7 +92,8 @@
         font-size: .75rem;
     }
 
-    & .form-setting :is(.form-control, .form-select, .custom-select, select, textarea, input[type="text"], input[type="password"], input[type="number"]) {
+    & .form-setting :is(.form-control, .form-select, .custom-select, select, textarea),
+    & .form-setting :is(input[type="text"], input[type="password"], input[type="number"]) {
         max-width: 28rem;
     }
 
