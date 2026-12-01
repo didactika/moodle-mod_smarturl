@@ -51,4 +51,24 @@ class mod_smarturl_generator extends testing_module_generator {
 
         return parent::create_instance($record, (array)$options);
     }
+
+    /**
+     * Adds a metadata value to a Smart URL activity, keeping the values it already has.
+     *
+     * @param array|\stdClass $record The smarturlid of the activity, and the key and the value of the field.
+     * @return \stdClass The record given.
+     */
+    public function create_metadata($record): \stdClass {
+        $record = (object)(array)$record;
+        if (empty($record->smarturlid) || !isset($record->key, $record->value)) {
+            throw new coding_exception('Metadata needs the smarturlid of the activity, a key and a value.');
+        }
+        $entries = array_map(
+            static fn($entry) => ['key' => $entry['key'], 'value' => $entry['value']],
+            \mod_smarturl\local\metadata\metadata_repository::for_instance((int)$record->smarturlid, true),
+        );
+        $entries[] = ['key' => (string)$record->key, 'value' => (string)$record->value];
+        \mod_smarturl\local\metadata\metadata_repository::replace_for_instance((int)$record->smarturlid, $entries);
+        return $record;
+    }
 }
