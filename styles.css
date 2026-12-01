@@ -712,6 +712,12 @@
 .mod-smarturl[data-region=select-menu] {
     z-index: 1080;
     max-width: calc(100vw - 1rem);
+    margin-top: 0.125rem;
+    padding: 0.375rem;
+    border: 1px solid var(--dd-hairline);
+    border-radius: var(--dd-radius);
+    background-color: var(--dd-surface);
+    box-shadow: var(--dd-shadow-md);
 }
 
 .mod-smarturl[data-region=select-menu] [role=search] {
@@ -734,22 +740,41 @@
     align-items: center;
     justify-content: space-between;
     gap: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.5rem;
     white-space: normal;
 }
 
-.mod-smarturl[data-region=select-menu] .dropdown-item:is(:hover, :focus, :active) {
+.mod-smarturl[data-region=select-menu] .dropdown-item + .dropdown-item {
+    margin-top: 2px;
+}
+
+.mod-smarturl[data-region=select-menu] .dropdown-item:hover {
     background-color: var(--dd-primary-soft);
     color: var(--dd-ink);
 }
 
-.mod-smarturl[data-region=select-menu] .dropdown-item:focus-visible {
-    outline: 1px solid var(--dd-primary);
-    outline-offset: -1px;
+.mod-smarturl[data-region=select-menu] .dropdown-item:is(:focus, :focus-visible, :active) {
+    outline: 0;
+    background-color: var(--dd-surface-2);
+    box-shadow: none;
+    color: var(--dd-ink);
+}
+
+.mod-smarturl[data-region=select-menu] .dropdown-item.dropdown-item:is(:focus, :focus-visible) {
+    outline: 0;
+    box-shadow: none;
 }
 
 .mod-smarturl[data-region=select-menu] .dropdown-item[aria-selected=true] {
+    background-color: var(--dd-primary-soft);
     color: var(--dd-primary-ink);
     font-weight: 600;
+}
+
+.mod-smarturl[data-region=select-menu] .dropdown-item[aria-selected=true]:is(:hover, :focus, :focus-visible, :active) {
+    background-color: var(--dd-primary-soft-2);
+    color: var(--dd-primary-ink);
 }
 
 .mod-smarturl[data-region=select-menu] .dropdown-item[aria-selected=true]::before {
@@ -1481,6 +1506,15 @@
 
 .mod-smarturl [data-region=preview-frame][data-viewport=mobile] {
     max-width: 390px;
+}
+
+#page-admin-mod-smarturl-admin .modal,
+#page-admin-mod-smarturl-plugins .modal,
+.modal:has(.mod-smarturl[data-region=dialog-content]) .modal-dialog-scrollable .modal-content .modal-body,
+#page-admin-mod-smarturl-admin .modal,
+#page-admin-mod-smarturl-plugins .modal,
+.modal:has(.mod-smarturl[data-region=dialog-content]) .modal-body {
+    position: relative;
 }
 
 #page-mod-smarturl-mod .mform,

@@ -143,3 +143,10 @@
     }
 }
 
+// The body of a dialog clips what it holds, the text only assistive technology reads among it: without a position of its own
+// that text is placed against the whole dialog and makes it scroll outside its body. Moodle leaves the body without one when
+// it holds an autocomplete, so its suggestions overflow; here they scroll with the body, the only part that scrolls.
+#{$smu-modal} .modal-dialog-scrollable .modal-content .modal-body,
+#{$smu-modal} .modal-body {
+    position: relative;
+}

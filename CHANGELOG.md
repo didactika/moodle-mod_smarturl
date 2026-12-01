@@ -5,6 +5,8 @@ All notable changes to this project will be documented in this file.
 ## [1.0.0-m503] - 2026-11-26
 
 ### Changed
+- The appearance fields of the activity form are a public class, `mod_smarturl\local\appearance_fields`, that any Moodle form editing a Smart URL can use: the same options, defaults and rules, and its uploaded cover through `save_poster()`.
+- The lists the selects of the plugin open take the measures and states of the select menu of the design system, and the dialogs of the plugin scroll only inside their body.
 - A resource of the link layout looks exactly like an activity of Moodle on the course page: Moodle draws its icon and its name, with no head of its own, no launch button and no information button. Under them go the description, when **Display description on course page** (the standard setting of Moodle, now the one control of the description for every layout) is on, and up to three metadata as soft badges, with a badge that counts the rest and opens all of them, grouped, in a Moodle dialog. An activity whose presentation said to show the description keeps showing it after the upgrade.
 - Cards and images take a width on the course page (25 to 100 % of the activity, 100 % by default) and a proportion for their cover (the one of the image, or 2:1 as before, 16:9, 4:3, 1:1 or 21:9), shown in the form only for those layouts and in the appearance preview. They are stored in the presentation as the optional keys `cardwidth` and `coverratio`.
 - The information dialog of a resource is titled with the resource and reads as a record: the description first, then each group with its title and its details side by side, lists of values as badges, with no cards; the page of a resource shows its details the same way.
