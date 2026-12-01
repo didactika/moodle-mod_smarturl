@@ -1508,11 +1508,11 @@
     max-width: 390px;
 }
 
-#page-admin-mod-smarturl-admin .modal,
-#page-admin-mod-smarturl-plugins .modal,
+#page-admin-mod-smarturl-admin .modal .modal-dialog-scrollable .modal-content .modal-body,
+#page-admin-mod-smarturl-admin .modal .modal-body,
+#page-admin-mod-smarturl-plugins .modal .modal-dialog-scrollable .modal-content .modal-body,
+#page-admin-mod-smarturl-plugins .modal .modal-body,
 .modal:has(.mod-smarturl[data-region=dialog-content]) .modal-dialog-scrollable .modal-content .modal-body,
-#page-admin-mod-smarturl-admin .modal,
-#page-admin-mod-smarturl-plugins .modal,
 .modal:has(.mod-smarturl[data-region=dialog-content]) .modal-body {
     position: relative;
 }
