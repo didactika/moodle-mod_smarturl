@@ -495,6 +495,13 @@
 .mod-smarturl[data-region="select-menu"] {
     z-index: 1080;
     max-width: calc(100vw - 1rem);
+    // The measures of a menu of the design system: a small even padding, so the first option is as close to the edge as the last.
+    margin-top: 0.125rem;
+    padding: 0.375rem;
+    border: 1px solid var(--dd-hairline);
+    border-radius: var(--dd-radius);
+    background-color: var(--dd-surface);
+    box-shadow: var(--dd-shadow-md);
 
     & [role="search"] {
         max-width: none;
@@ -516,21 +523,44 @@
         align-items: center;
         justify-content: space-between;
         gap: 0.5rem;
+        padding: 0.5rem 0.75rem;
+        border-radius: 0.5rem;
         white-space: normal;
 
-        &:is(:hover, :focus, :active) {
+        & + .dropdown-item {
+            margin-top: 2px;
+        }
+
+        // As the select menu of the design system: the option under the pointer takes the soft tint of the primary colour, the
+        // one reached with the keyboard the soft surface, with no ring; the chosen one is tinted, in the ink of the primary
+        // colour and in bold, a step stronger when it is also reached.
+        &:hover {
             background-color: var(--dd-primary-soft);
             color: var(--dd-ink);
         }
 
-        &:focus-visible {
-            outline: 1px solid var(--dd-primary);
-            outline-offset: -1px;
+        &:is(:focus, :focus-visible, :active) {
+            outline: 0;
+            background-color: var(--dd-surface-2);
+            box-shadow: none;
+            color: var(--dd-ink);
+        }
+
+        // The ring of focus of the other controls of the plugin (dd-states) is left out here: the option shows it by its tint.
+        &.dropdown-item:is(:focus, :focus-visible) {
+            outline: 0;
+            box-shadow: none;
         }
 
         &[aria-selected="true"] {
+            background-color: var(--dd-primary-soft);
             color: var(--dd-primary-ink);
             font-weight: 600;
+
+            &:is(:hover, :focus, :focus-visible, :active) {
+                background-color: var(--dd-primary-soft-2);
+                color: var(--dd-primary-ink);
+            }
 
             // Moodle marks the chosen option with a check of its own before it; the menu marks it after the label.
             &::before {
