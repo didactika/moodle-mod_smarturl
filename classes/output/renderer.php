@@ -224,6 +224,33 @@ class renderer extends plugin_renderer_base {
     }
 
     /**
+     * Returns the hidden marker that makes the catalogue button of the activity form open its dialog.
+     *
+     * @param int $courseid Course of the activity.
+     * @param int $cmid Course module of the activity, 0 while it is being created.
+     * @param array $catalogues The enabled catalogues, with their plugin name and visible name.
+     * @return string
+     */
+    public function catalogue_picker(int $courseid, int $cmid, array $catalogues): string {
+        $keys = ['catalogueresource', 'cataloguelist', 'cataloguesearch', 'cataloguenone', 'cataloguenomatch', 'catalogueerror'];
+        $strings = [];
+        foreach ($keys as $key) {
+            $strings[$key] = get_string($key, 'smarturl');
+        }
+        $strings['loading'] = get_string('loading');
+        return \html_writer::span(
+            $this->render_react_component('mod_smarturl/CataloguePicker', (object)[
+                'courseid' => $courseid,
+                'cmid' => $cmid,
+                'catalogues' => $catalogues,
+                'strings' => $strings,
+            ]),
+            '',
+            ['hidden' => 'hidden', 'data-region' => 'catalogue-picker'],
+        );
+    }
+
+    /**
      * Joins the values of a field, readable as words: yes or no for a boolean, a link for a web address, a list for tags.
      *
      * @param array $fields Visible metadata.

@@ -7,6 +7,10 @@
     "eject": "risky",
     "wrap": "risky"
   },
+  "CataloguePicker": {
+    "eject": "risky",
+    "wrap": "risky"
+  },
   "components": [
     "ResourceView.tsx",
     "AdminConfig.tsx",
@@ -15,7 +19,8 @@
     "CoursePreview.tsx",
     "components/common/MoodleModal.tsx",
     "ResourceTools.tsx",
-    "SelectMenus.tsx"
+    "SelectMenus.tsx",
+    "CataloguePicker.tsx"
   ],
   "components/admin/CatalogueEmpty": {
     "eject": "risky",

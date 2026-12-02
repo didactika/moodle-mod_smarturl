@@ -2011,6 +2011,21 @@
     margin: 0;
 }
 
+.mod-smarturl [data-region=catalogue-picker] [data-region=catalogue-resources] {
+    max-height: 55vh;
+    overflow-y: auto;
+}
+
+.mod-smarturl [data-region=catalogue-picker] [data-region=catalogue-resource] {
+    display: grid;
+    gap: 0.125rem;
+    text-align: start;
+}
+
+.mod-smarturl [data-region=catalogue-picker] [data-region=catalogue-link] {
+    overflow-wrap: anywhere;
+}
+
 .mod-smarturl[data-region=course-resource] {
     max-width: 45rem;
 }

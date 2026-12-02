@@ -19,7 +19,7 @@ namespace mod_smarturl\local\catalogue;
 use mod_smarturl\local\url\resource_target;
 
 /**
- * Lists selectable resources from the enabled catalogue providers.
+ * The resources the enabled catalogue extensions offer to the editor of a Smart URL.
  *
  * @package    mod_smarturl
  * @copyright  2026 Didactika.org
@@ -27,27 +27,78 @@ use mod_smarturl\local\url\resource_target;
  */
 final class catalogue {
     /**
-     * Collects a deduplicated set of links for the editor.
+     * The enabled catalogues, by their name.
+     *
+     * @return array<int, array{name: string, title: string}> The plugin name and the visible name of each catalogue.
+     */
+    public static function catalogues(): array {
+        $catalogues = [];
+        foreach (\mod_smarturl\plugininfo\smarturlsource::get_enabled_plugins() as $name) {
+            if (self::source($name)) {
+                $catalogues[] = ['name' => (string)$name, 'title' => get_string('pluginname', 'smarturlsource_' . $name)];
+            }
+        }
+        \core_collator::asort_array_of_arrays_by_key($catalogues, 'title');
+        return array_values($catalogues);
+    }
+
+    /**
+     * The resources of one enabled catalogue the current user may choose in a course, with a valid link each and no link
+     * twice.
+     *
+     * @param \context_course $context Course context.
+     * @param string $name The plugin name of the catalogue.
+     * @return array<int, array{title: string, url: string, host: string, description: string}>
+     * @throws \invalid_parameter_exception When the catalogue is not an enabled one.
+     */
+    public static function resources(\context_course $context, string $name): array {
+        if (!in_array($name, array_column(self::catalogues(), 'name'), true)) {
+            throw new \invalid_parameter_exception('Unknown catalogue: ' . $name);
+        }
+        $resources = [];
+        foreach (self::source($name)->resources($context) as $item) {
+            try {
+                $url = resource_target::normalise((string)($item['url'] ?? ''), true);
+            } catch (\invalid_parameter_exception) {
+                continue;
+            }
+            if (isset($resources[$url])) {
+                continue;
+            }
+            $resources[$url] = [
+                'title' => format_string((string)($item['title'] ?? ''), true, ['context' => $context]),
+                'url' => $url,
+                'host' => (string)parse_url($url, PHP_URL_HOST),
+                'description' => shorten_text(trim((string)($item['description'] ?? '')), 200),
+            ];
+        }
+        return array_values($resources);
+    }
+
+    /**
+     * Collects a deduplicated set of links for the editor, from every enabled catalogue.
      *
      * @param \context_course $context Course context.
      * @return array URL to title.
      */
     public static function choices(\context_course $context): array {
-        $options = [];
-        foreach (\mod_smarturl\plugininfo\smarturlsource::get_enabled_plugins() as $name) {
-            $class = "\\smarturlsource_{$name}\\source";
-            if (!is_subclass_of($class, source::class)) {
-                continue;
-            }
-            foreach ((new $class())->resources($context) as $item) {
-                try {
-                    $url = resource_target::normalise((string)$item['url'], true);
-                } catch (\invalid_parameter_exception) {
-                    continue;
-                }
-                $options[$url] = format_string($item['title'], true, ['context' => $context]);
+        $choices = [];
+        foreach (self::catalogues() as $catalogue) {
+            foreach (self::resources($context, $catalogue['name']) as $resource) {
+                $choices[$resource['url']] ??= $resource['title'];
             }
         }
-        return $options;
+        return $choices;
+    }
+
+    /**
+     * The source of a catalogue, when it is installed and implements the contract.
+     *
+     * @param string $name The plugin name of the catalogue.
+     * @return source|null
+     */
+    private static function source(string $name): ?source {
+        $class = "\\smarturlsource_{$name}\\source";
+        return is_subclass_of($class, source::class) ? new $class() : null;
     }
 }
