@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.0.1-m405] - 2026-12-02
+
+### Fixed
+- A player extension can name the browser features its player needs besides autoplay and full screen (the key `allow` of the target it describes, such as `encrypted-media` or `gyroscope`), and the frame that holds it lends them, also when the resource loads on request. Videos with DRM and 360° videos of a player that asks for them play inside the activity; any other frame lends autoplay and full screen only, as before.
+
 ## [1.0.0-m405] - 2026-11-26
 
 ### Changed

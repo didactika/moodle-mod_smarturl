@@ -27,8 +27,11 @@ interface player {
     /**
      * Returns a resource descriptor when the provider supports a validated URL.
      *
+     * A frame target may name in `allow` the browser features its player needs besides autoplay and full screen, such
+     * as `encrypted-media`; the frame that holds it lends them to the player.
+     *
      * @param string $url Resolved URL.
-     * @return array|null Target with a recognised kind, destination, optional poster and markup.
+     * @return array|null Target with a recognised kind, destination, optional poster, markup and frame features.
      */
     public function describe(string $url): ?array;
 }

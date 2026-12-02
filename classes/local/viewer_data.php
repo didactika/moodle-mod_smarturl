@@ -158,11 +158,27 @@ final class viewer_data {
                 'title' => $title,
                 'loading' => 'lazy',
                 'allowfullscreen' => true,
-                'allow' => 'autoplay; fullscreen',
+                'allow' => self::frame_features($target),
                 'referrerpolicy' => 'strict-origin-when-cross-origin',
             ]),
             default => '',
         };
+    }
+
+    /**
+     * The browser features a frame lends to the page it holds: autoplay and full screen, and those its player asks for.
+     *
+     * @param array $target Resource descriptor, with the feature names its player asks for in `allow`.
+     * @return string The value of the allow attribute of the frame.
+     */
+    private static function frame_features(array $target): string {
+        $features = ['autoplay', 'fullscreen'];
+        foreach ((array)($target['allow'] ?? []) as $feature) {
+            if (is_string($feature) && preg_match('/^[a-z][a-z-]*$/D', $feature)) {
+                $features[] = $feature;
+            }
+        }
+        return implode('; ', array_unique($features));
     }
 
     /**
@@ -177,7 +193,12 @@ final class viewer_data {
     public static function player_markup(array $target, string $title, int $cmid, bool $deferred): string {
         if ($deferred && $target['kind'] !== 'link') {
             $local = (new \moodle_url('/mod/smarturl/player.php', ['id' => $cmid]))->out(false);
-            $target = ['kind' => $target['kind'] === 'media' ? 'frame' : $target['kind'], 'url' => $local];
+            // The local page redirects the frame to the player, which still needs the features it asks for.
+            $target = [
+                'kind' => $target['kind'] === 'media' ? 'frame' : $target['kind'],
+                'url' => $local,
+                'allow' => $target['allow'] ?? [],
+            ];
         } else {
             $target = resource_target::with_markup($target, $title);
         }
