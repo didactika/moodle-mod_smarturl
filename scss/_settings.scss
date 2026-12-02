@@ -1,0 +1,150 @@
+// This file is part of Moodle - https://moodle.org/
+// Moodle is free software under the GNU General Public License, version 3 or later.
+
+// The settings pages of Smart URL and of its extensions, as the settings page of the Didactika design system
+// (https://moodle-design.didactika.org/en/patterns/settings-page/): each heading opens a section with its title and what it
+// controls, the rows are apart by a hairline with the name in the weight of a label, an on or off setting reads as a switch,
+// and the fields are those of the system (see _forms.scss). Moodle draws the page; only its look changes, through the id of
+// the body of these pages.
+// @copyright 2026 Didactika.org
+// @license https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+
+#{$smu-settings} {
+    max-width: 64rem;
+
+    & > .settingsform > h2 {
+        margin-bottom: 1rem;
+        font-size: 1.5rem;
+        font-weight: 700;
+        letter-spacing: -.011em;
+    }
+
+    // A heading opens a section: its title, what it controls, and a line above it that parts it from the section before.
+    & h3.main {
+        margin: 1.75rem 0 .25rem;
+        padding-top: 1.25rem;
+        border-top: 1px solid var(--dd-hairline);
+        color: var(--dd-ink);
+        font-size: 1.0625rem;
+        font-weight: 700;
+        line-height: 1.35;
+    }
+
+    & fieldset > h3.main:first-of-type {
+        margin-top: .5rem;
+        padding-top: 0;
+        border-top: 0;
+    }
+
+    & .formsettingheading {
+        margin: 0 0 .5rem;
+        padding: 0;
+        border: 0;
+        background: none;
+        color: var(--dd-muted);
+        font-size: .875rem;
+        line-height: 1.5;
+
+        & p:last-child {
+            margin-bottom: 0;
+        }
+    }
+
+    & .form-item {
+        margin-inline: 0;
+        padding-block: .875rem;
+        border-top: 1px solid var(--dd-hairline);
+    }
+
+    & :is(h3.main, .formsettingheading) + .form-item {
+        border-top: 0;
+    }
+
+    & .form-item > .form-label > label,
+    & .form-item > .form-label > p {
+        margin: 0;
+        color: var(--dd-ink);
+        font-size: .9375rem;
+        font-weight: 600;
+        line-height: 1.4;
+    }
+
+    & .form-item > .form-label > .form-shortname {
+        margin-top: .125rem;
+        color: var(--dd-muted);
+        font-size: .75rem;
+    }
+
+    // What a setting does: Moodle 5.3 writes it under the control as the help text of a form (form-text).
+    & .form-item > .form-setting > .form-text {
+        margin-top: .375rem;
+        color: var(--dd-muted);
+        font-size: .8125rem;
+        line-height: 1.45;
+
+        & p:last-child {
+            margin-bottom: 0;
+        }
+
+        &:empty {
+            display: none;
+        }
+    }
+
+    & .form-defaultinfo {
+        margin-top: .375rem;
+        color: var(--dd-muted);
+        font-size: .75rem;
+    }
+
+    & .form-setting :is(.form-control, .form-select, .custom-select, select, textarea),
+    & .form-setting :is(input[type="text"], input[type="password"], input[type="number"]) {
+        max-width: 28rem;
+    }
+
+    & .form-setting textarea {
+        min-height: 6rem;
+        resize: vertical;
+    }
+
+    // A setting that is only on or off reads as a switch.
+    & .form-checkbox > input[type="checkbox"] {
+        @include dd-switch;
+        margin: .4375rem 0;
+
+        &:disabled {
+            cursor: default;
+            opacity: .5;
+        }
+    }
+}
+
+// The extensions page: every table has the same columns, set by its colgroup, so the switch and the settings button of an
+// extension stand in the same place in every card. The switch is the one of the design system.
+.mod-smarturl[data-region="extensions"] {
+    & .table {
+        table-layout: fixed;
+        min-width: 24rem;
+    }
+
+    & col[data-column="toggle"] {
+        width: 6.5rem;
+    }
+
+    & col[data-column="actions"] {
+        width: 7.5rem;
+    }
+
+    & .form-switch {
+        display: flex;
+        align-items: center;
+        min-height: 0;
+        padding-left: 0;
+
+        & > .form-check-input {
+            @include dd-switch;
+            float: none;
+            margin: 0;
+        }
+    }
+}

@@ -1,0 +1,41 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template mod_smarturl/resource_summary
+
+    What a resource of the link layout shows under its name in a course, as Moodle shows the description of an activity: the
+    description, when the activity shows it, and the metadata of the resource as soft badges, each with its name and its value,
+    three at most; when there are more, a badge that counts them opens all the details in a dialog.
+
+    @copyright  2026 Didactika.org
+    @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+
+    Example context (json):
+    {
+      "description": "<p>About this resource.</p>",
+      "hasbadges": true,
+      "badges": [{"label": "Level", "value": "Beginner"}],
+      "more": ""
+    }
+}}
+{{#description}}<div class="no-overflow">{{{description}}}</div>{{/description}}
+{{#hasbadges}}
+<div class="mod-smarturl d-flex flex-wrap align-items-center gap-1 {{#description}}mt-2{{/description}}" data-region="metadata-badges">
+    {{#badges}}<span class="badge rounded-pill text-bg-secondary"><span class="fw-normal font-weight-normal">{{label}}</span> {{value}}</span>{{/badges}}
+    {{{more}}}
+</div>
+{{/hasbadges}}

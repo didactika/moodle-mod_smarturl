@@ -1,0 +1,8 @@
+{
+  "version": 3,
+  "sources": ["../src/SelectMenus.tsx"],
+  "sourceRoot": "../../../../../../sources/public/mod/smarturl/js/esm/build",
+  "sourcesContent": ["/**\n * This file is part of Moodle - https://moodle.org/\n *\n * Adds the menu of the design system to the selects of the form or the page it is mounted in: the activity form and the settings\n * pages of the plugin and of its extensions. It is a progressive enhancement: each select stays in its place and keeps its value,\n * its events and its validation. Outside a form it does nothing.\n *\n * @module     mod_smarturl/SelectMenus\n * @copyright  2026 Didactika.org\n * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later\n */\nimport {useEffect, useRef} from 'react';\nimport {installSelectMenus} from './lib/selectMenus';\n\n/**\n * Finds the form it is mounted in and adds the menu to its selects.\n *\n * @returns A hidden marker.\n */\nexport default function SelectMenus() {\n    const marker = useRef<HTMLSpanElement>(null);\n    useEffect(() => {\n        const form = marker.current?.closest('form');\n        return form ? installSelectMenus(form) : undefined;\n    }, []);\n    return <span ref={marker} hidden/>;\n}\n"],
+  "mappings": ";;AAyBW;AAzBX;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAWA,SAAQ,WAAW,cAAa;AAChC,SAAQ,0BAAyB;AAOlB,SAAR,cAA+B;AAClC,QAAM,SAAS,OAAwB,IAAI;AAC3C,YAAU,MAAM;AACZ,UAAM,OAAO,OAAO,SAAS,QAAQ,MAAM;AAC3C,WAAO,OAAO,mBAAmB,IAAI,IAAI;AAAA,EAC7C,GAAG,CAAC,CAAC;AACL,SAAO,uBAAC,UAAK,KAAK,QAAQ,QAAM,QAAzB;AAAA;AAAA;AAAA;AAAA,SAAyB;AACpC;AAPwB;",
+  "names": []
+}
