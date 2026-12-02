@@ -23,6 +23,7 @@ use mod_smarturl\local\metadata\metadata_type_manager;
 use mod_smarturl\local\presentation;
 use mod_smarturl\local\url\resource_target;
 use mod_smarturl\local\url\url_resolver;
+use mod_smarturl\local\viewer_data;
 
 /**
  * Covers resources, presentation profiles, and non-destructive schema changes.
@@ -255,5 +256,18 @@ final class resource_experience_test extends \advanced_testcase {
         $updated = (object)['presentation_json' => presentation::from_submission((object)['smu_deferred' => 1], $legacy)];
         $this->assertTrue(presentation::for_instance($updated)['deferred']);
         $this->assertFalse(presentation::for_instance($updated)['gateway']);
+    }
+
+    /**
+     * A frame lends autoplay and full screen, and the features its player asks for, also when the player is deferred.
+     */
+    public function test_frame_lends_the_features_of_its_player(): void {
+        $plain = ['kind' => 'frame', 'url' => 'https://example.org/page'];
+        $this->assertStringContainsString('allow="autoplay; fullscreen"', viewer_data::render_target($plain, 'Page'));
+
+        $player = $plain + ['allow' => ['encrypted-media', 'fullscreen', 'camera; microphone', '"x', 7, 'gyroscope']];
+        $lent = 'allow="autoplay; fullscreen; encrypted-media; gyroscope"';
+        $this->assertStringContainsString($lent, viewer_data::render_target($player, 'Video'));
+        $this->assertStringContainsString($lent, viewer_data::player_markup($player, 'Video', 42, true));
     }
 }
