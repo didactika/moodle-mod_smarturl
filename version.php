@@ -26,8 +26,8 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'mod_smarturl';
-$plugin->version = 2026112809;
+$plugin->version = 2026112811;
 $plugin->requires = 2026100500;
 $plugin->maturity = MATURITY_STABLE;
-$plugin->release = '1.0.1-m503';
+$plugin->release = '1.0.2-m503';
 $plugin->supported = [503, 503];

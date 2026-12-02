@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.0.2-m503] - 2026-12-02
+
+### Fixed
+- The activity form offers again the resources of the catalogue extensions (such as Course links), which 1.0.0 left out by mistake. A **Choose a resource...** button under the link opens them in a dialog, as the file picker of Moodle opens its repositories: the catalogues on one side and, on the other, the resources of the one chosen with their link and description and a search. The resources of a catalogue are loaded when it is opened, through the new web service `mod_smarturl_get_catalogue_resources`. Choosing one copies its link, and its title when the title is empty; the Smart URL is not linked to the resource. The button is shown when at least one catalogue is enabled and the link can be edited.
+
 ## [1.0.1-m503] - 2026-12-02
 
 ### Fixed
