@@ -47,7 +47,7 @@
             {{#player}}<div data-region="player" style="--smu-ratio: {{ratio}}">{{{player}}}</div>{{/player}}
             {{#poster}}
             <div class="position-relative" data-region="cover">
-                <img class="img-fluid w-100 d-block" data-region="cover-image" src="{{poster}}" alt="">
+                <img class="img-fluid w-100 d-block" data-region="cover-image" src="{{poster}}" alt="" referrerpolicy="strict-origin-when-cross-origin">
                 {{#circle}}
                 <span class="btn btn-primary btn-icon btn-lg" data-region="launch" title="{{launchlabel}}">{{> mod_smarturl/launch_icon }}</span>
                 {{/circle}}
