@@ -25,6 +25,7 @@ use mod_smarturl\local\metadata\metadata_type_manager;
 use mod_smarturl\local\metadata\param_def_manager;
 use mod_smarturl\local\activity_content;
 use mod_smarturl\local\appearance_fields;
+use mod_smarturl\local\catalogue\catalogue;
 use mod_smarturl\local\field_access;
 use mod_smarturl\local\presentation;
 use mod_smarturl\local\url\resource_target;
@@ -77,6 +78,7 @@ class mod_smarturl_mod_form extends moodleform_mod {
         $mform->setType('externalurl', PARAM_RAW_TRIMMED);
         $mform->addHelpButton('externalurl', 'externalurl', 'smarturl');
         $mform->addRule('externalurl', null, 'required', null, 'client');
+        $this->add_catalogue_picker($output);
 
         if (presentation::for_instance((object)$this->current)['gateway']) {
             $mform->addElement('html', html_writer::div(get_string('deliveryretired_edit', 'smarturl'), 'alert alert-info'));
@@ -334,6 +336,33 @@ class mod_smarturl_mod_form extends moodleform_mod {
         $urlfrozen = $mform->elementExists('externalurl') && $mform->isElementFrozen('externalurl');
         $this->draw_builder($output, $this->paramsholder, $this->paramsbuilder, $urlfrozen);
         $this->draw_builder($output, $this->metaholder, $this->metabuilder, !field_access::can_edit('metadata', $ctx, $uid));
+    }
+
+    /**
+     * Offers, under the link, a button that opens the catalogues installed in Smart URL to choose a resource from them.
+     * Choosing one fills the link, and the title when it is empty; nothing of it is saved. Left out when no catalogue is
+     * enabled or the link cannot be edited.
+     *
+     * @param \renderer_base $output The renderer of the plugin.
+     */
+    private function add_catalogue_picker(\renderer_base $output): void {
+        if (!field_access::can_edit('externalurl', $this->form_context(), $this->userid())) {
+            return;
+        }
+        $catalogues = catalogue::catalogues();
+        if (!$catalogues) {
+            return;
+        }
+        $mform = $this->_form;
+        $mform->addElement('button', 'smu_catalogue', get_string('cataloguechoose', 'smarturl'), [
+            'data-action' => 'choose-resource',
+        ]);
+        $mform->addHelpButton('smu_catalogue', 'catalogueresource', 'smarturl');
+        $mform->addElement('html', $output->catalogue_picker(
+            (int)$this->get_course()->id,
+            (int)($this->_cm->id ?? 0),
+            $catalogues,
+        ));
     }
 
     /**

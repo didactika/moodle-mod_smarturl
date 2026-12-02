@@ -27,8 +27,11 @@ interface source {
     /**
      * Lists resources the current user may select in the given course.
      *
+     * Each item has a `title` and a `url`, and may have a `description` in plain text that helps tell it apart in the
+     * picker of the activity form.
+     *
      * @param \context_course $context Course context.
-     * @return array Each item contains a title and a URL.
+     * @return array Each item contains a title and a URL, and optionally a description.
      */
     public function resources(\context_course $context): array;
 }
