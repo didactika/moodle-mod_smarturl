@@ -497,6 +497,7 @@ function smarturl_cm_info_view(cm_info $cm): void {
             'data-region' => 'cover-image',
             'alt' => '',
             'loading' => 'lazy',
+            'referrerpolicy' => 'strict-origin-when-cross-origin',
         ]);
         if (!$media || $profile['play']) {
             $icon = $renderer->render_from_template('mod_smarturl/launch_icon', ['playable' => $media]);
