@@ -1,0 +1,86 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template mod_smarturl/appearance_preview
+
+    The button of the activity form that previews the appearance of the resource, and the content of its dialog: the
+    surface, the language, the phone width and the frame that shows the draft.
+
+    @copyright  2026 Didactika.org
+    @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+
+    Example context (json):
+    {
+      "url": "/mod/smarturl/preview.php",
+      "courseid": 2,
+      "cmid": 3,
+      "bootstrap5": false,
+      "previewresource": "Preview appearance",
+      "previewcourse": "On the course page",
+      "previewactivity": "In the activity",
+      "previewauxiliary": "Auxiliary viewer",
+      "translationlanguage": "Language",
+      "previewcurrentlanguage": "Current language",
+      "previewmobile": "Mobile view",
+      "languages": [
+        {
+          "code": "es",
+          "name": "Spanish"
+        }
+      ]
+    }
+}}
+<div class="d-flex flex-wrap align-items-center gap-2" id="smu-preview-{{uniqid}}"
+    data-url="{{url}}" data-courseid="{{courseid}}" data-cmid="{{cmid}}" data-sesskey="{{sesskey}}">
+    <button type="button" class="btn btn-outline-secondary" data-open>{{#pix}}t/preview, core{{/pix}}{{previewresource}}</button>
+    <template>
+        <div class="mod-smarturl" data-region="dialog-content">
+            <div class="d-grid gap-3">
+                <div class="d-flex flex-wrap align-items-center gap-2 pb-3 border-bottom" data-region="preview-toolbar">
+                    <select class="form-select custom-select w-auto" data-surface aria-label="{{previewresource}}">
+                        <option value="course">{{previewcourse}}</option>
+                        <option value="activity">{{previewactivity}}</option>
+                        <option value="auxiliary">{{previewauxiliary}}</option>
+                    </select>
+                    <select class="form-select custom-select w-auto" data-language aria-label="{{translationlanguage}}">
+                        <option value="">{{previewcurrentlanguage}}</option>
+                        {{#languages}}<option value="{{code}}">{{name}}</option>{{/languages}}
+                    </select>
+                    {{! Bootstrap 5 (Moodle 5.x) draws a switch with form-switch; Bootstrap 4 (Moodle 4.x) with custom-switch. }}
+                    {{#bootstrap5}}
+                    <div class="form-check form-switch mb-0 ms-2 ml-2">
+                        <input id="smu-mobile-{{uniqid}}" class="form-check-input" type="checkbox" role="switch" data-mobile>
+                        <label for="smu-mobile-{{uniqid}}" class="form-check-label">{{previewmobile}}</label>
+                    </div>
+                    {{/bootstrap5}}
+                    {{^bootstrap5}}
+                    <div class="custom-control custom-switch mb-0 ms-2 ml-2">
+                        <input id="smu-mobile-{{uniqid}}" class="custom-control-input" type="checkbox" role="switch" data-mobile>
+                        <label for="smu-mobile-{{uniqid}}" class="custom-control-label">{{previewmobile}}</label>
+                    </div>
+                    {{/bootstrap5}}
+                </div>
+                <iframe class="border rounded" data-region="preview-frame" name="smu-preview-frame-{{uniqid}}" title="{{previewresource}}"></iframe>
+            </div>
+        </div>
+    </template>
+</div>
+{{#js}}
+require(['mod_smarturl/appearance_preview'], function(Preview) {
+    Preview.init('smu-preview-{{uniqid}}');
+});
+{{/js}}

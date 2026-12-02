@@ -1,0 +1,7 @@
+/media/player/*
+!/media/player/.gitkeep
+/metadata/type/*
+!/metadata/type/.gitkeep
+
+/catalogue/source/*
+!/catalogue/source/.gitkeep

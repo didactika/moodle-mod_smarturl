@@ -1,0 +1,65 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template mod_smarturl/resource_details
+
+    The details of a resource, compact: its description first, then each group with its title and its details as a description
+    list (the label and the value side by side on a wide screen, one over the other on a narrow one). A list of values, such as
+    tags, is a row of soft badges, and a web address is a link.
+
+    @copyright  2026 Didactika.org
+    @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+
+    Example context (json):
+    {
+      "description": "<p>About this resource.</p>",
+      "hasgroups": true,
+      "groups": [
+        {
+          "name": "General",
+          "items": [
+            {"label": "Type", "value": "Web", "url": "", "list": false, "values": [{"value": "Web"}]},
+            {"label": "Tags", "value": "AI, Data", "url": "", "list": true, "values": [{"value": "AI"}, {"value": "Data"}]}
+          ]
+        }
+      ]
+    }
+}}
+<div class="d-grid gap-3" data-region="resource-details">
+    {{#description}}
+    <div class="description no-overflow" data-region="description">{{{description}}}</div>
+    {{/description}}
+    {{#groups}}
+    <section data-region="detail-group">
+        <h3 class="small fw-bold font-weight-bold text-muted text-uppercase mb-1">{{name}}</h3>
+        <dl class="row mx-0 mb-0" data-region="detail-values">
+            {{#items}}
+            <dt class="col-sm-4 px-0 py-2 mb-0 border-bottom text-muted fw-normal font-weight-normal">{{label}}</dt>
+            <dd class="col-sm-8 px-0 py-2 mb-0 border-bottom">
+                {{#list}}
+                <span class="d-flex flex-wrap gap-1">{{#values}}<span class="badge rounded-pill text-bg-secondary">{{value}}</span>{{/values}}</span>
+                {{/list}}
+                {{^list}}
+                {{#url}}<a href="{{url}}" target="_blank" rel="noopener noreferrer">{{value}}</a>{{/url}}
+                {{^url}}{{value}}{{/url}}
+                {{/list}}
+            </dd>
+            {{/items}}
+        </dl>
+    </section>
+    {{/groups}}
+</div>
