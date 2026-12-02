@@ -270,4 +270,12 @@ final class resource_experience_test extends \advanced_testcase {
         $this->assertStringContainsString($lent, viewer_data::render_target($player, 'Video'));
         $this->assertStringContainsString($lent, viewer_data::player_markup($player, 'Video', 42, true));
     }
+
+    /**
+     * An image of another site tells it the site that shows it, which hosts that refuse direct access ask for.
+     */
+    public function test_image_sends_the_site_that_shows_it(): void {
+        $image = viewer_data::render_target(['kind' => 'image', 'url' => 'https://cdn.example.org/cover.jpg'], 'Cover');
+        $this->assertStringContainsString('referrerpolicy="strict-origin-when-cross-origin"', $image);
+    }
 }
