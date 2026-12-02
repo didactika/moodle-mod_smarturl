@@ -58,7 +58,7 @@ const PlayerStage = ({props}: {props: ResourceViewProps}) => {
         {mounted ? player(!embed) : <div data-region="cover"
             className={props.thumbnailUrl ? undefined : 'd-flex align-items-center justify-content-center bg-light py-5'}>
             {props.thumbnailUrl && <img className="img-fluid w-100 d-block" data-region="cover-image" src={props.thumbnailUrl}
-                alt=""/>}
+                alt="" referrerPolicy="strict-origin-when-cross-origin"/>}
             {modal || inline
                 ? <button type="button" className="btn btn-primary btn-icon btn-lg" data-region="launch"
                     data-action={modal ? 'open-modal' : 'launch-inline'} aria-label={label} title={label}

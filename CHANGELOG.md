@@ -6,6 +6,7 @@ All notable changes to this project will be documented in this file.
 
 ### Fixed
 - A player extension can name the browser features its player needs besides autoplay and full screen (the key `allow` of the target it describes, such as `encrypted-media` or `gyroscope`), and the frame that holds it lends them, also when the resource loads on request. Videos with DRM and 360° videos of a player that asks for them play inside the activity; any other frame lends autoplay and full screen only, as before.
+- Covers and images of other sites always tell them the site that shows them, whatever the referrer policy of the site, so the thumbnails of hosts that refuse direct access, such as a Bunny Stream library, load.
 
 ## [1.0.0-m503] - 2026-11-26
 

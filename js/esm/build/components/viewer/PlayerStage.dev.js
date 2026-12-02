@@ -75,7 +75,8 @@ const PlayerStage = /* @__PURE__ */ __name(({ props }) => {
               className: "img-fluid w-100 d-block",
               "data-region": "cover-image",
               src: props.thumbnailUrl,
-              alt: ""
+              alt: "",
+              referrerPolicy: "strict-origin-when-cross-origin"
             },
             void 0,
             false,

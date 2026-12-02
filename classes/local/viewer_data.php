@@ -153,7 +153,11 @@ final class viewer_data {
                 'controls' => true,
                 'preload' => 'none',
             ]),
-            'image' => \html_writer::empty_tag('img', $attributes + ['alt' => $title, 'loading' => 'lazy']),
+            'image' => \html_writer::empty_tag('img', $attributes + [
+                'alt' => $title,
+                'loading' => 'lazy',
+                'referrerpolicy' => 'strict-origin-when-cross-origin',
+            ]),
             'frame' => \html_writer::tag('iframe', '', $attributes + [
                 'title' => $title,
                 'loading' => 'lazy',
