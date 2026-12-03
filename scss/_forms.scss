@@ -341,3 +341,22 @@
         box-shadow: 0 0 0 3px var(--dd-ring);
     }
 }
+
+// The dialog of the catalogues: the resources scroll inside it, and each one reads as its title, its link and its
+// description, a link that is long breaking where it must.
+.mod-smarturl [data-region="catalogue-picker"] {
+    & [data-region="catalogue-resources"] {
+        max-height: 55vh;
+        overflow-y: auto;
+    }
+
+    & [data-region="catalogue-resource"] {
+        display: grid;
+        gap: 0.125rem;
+        text-align: start;
+    }
+
+    & [data-region="catalogue-link"] {
+        overflow-wrap: anywhere;
+    }
+}

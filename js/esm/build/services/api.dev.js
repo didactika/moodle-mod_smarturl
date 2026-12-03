@@ -14,7 +14,9 @@ var __name = (target, value) => __defProp(target, "name", { value, configurable:
 import { fetchOne } from "@moodle/lms/core/ajax";
 const call = /* @__PURE__ */ __name((methodname, args) => fetchOne({ methodname, args }), "call");
 const trackView = /* @__PURE__ */ __name((cmid, fromviewer = true) => call("mod_smarturl_track_view", { cmid, fromviewer }), "trackView");
+const getCatalogueResources = /* @__PURE__ */ __name((courseid, cmid, catalogue) => call("mod_smarturl_get_catalogue_resources", { courseid, cmid, catalogue }), "getCatalogueResources");
 export {
+  getCatalogueResources,
   trackView
 };
 //# sourceMappingURL=api.dev.js.map

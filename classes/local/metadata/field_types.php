@@ -26,26 +26,25 @@ use mod_smarturl\local\url\resource_target;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 final class field_types {
-    /** @var array Installed field types, keyed by type code. */
-    private static array $extensions = [];
-
     /**
-     * Installed metadata types.
+     * The metadata types of the enabled extensions, keyed by type code. Read again on every call, so an extension disabled
+     * meanwhile is not offered nor used to check values any more.
      *
      * @return field_type[]
      */
     public static function extensions(): array {
+        $extensions = [];
         foreach (\mod_smarturl\plugininfo\smarturlmeta::get_enabled_plugins() as $name) {
             $class = "\\smarturlmeta_{$name}\\field_type";
             if (is_subclass_of($class, field_type::class)) {
                 $type = new $class();
                 $key = $type->key();
                 if (preg_match('/^[A-Z][A-Z0-9_]{1,23}$/D', $key) && !in_array($key, metadata_type_manager::DATATYPES, true)) {
-                    self::$extensions[$key] ??= $type;
+                    $extensions[$key] ??= $type;
                 }
             }
         }
-        return self::$extensions;
+        return $extensions;
     }
 
     /**

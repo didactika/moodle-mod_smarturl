@@ -15,3 +15,14 @@ const call = <T>(methodname: string, args: Record<string, unknown>): Promise<T> 
 
 export const trackView = (cmid: number, fromviewer = true): Promise<{cmid: number; tracked: boolean}> =>
     call('mod_smarturl_track_view', {cmid, fromviewer});
+
+/** A resource of a catalogue, as the picker of the activity form shows it. */
+export interface CatalogueResource {
+    title: string;
+    url: string;
+    host: string;
+    description: string;
+}
+
+export const getCatalogueResources = (courseid: number, cmid: number, catalogue: string):
+    Promise<{resources: CatalogueResource[]}> => call('mod_smarturl_get_catalogue_resources', {courseid, cmid, catalogue});
