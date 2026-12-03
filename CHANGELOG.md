@@ -7,6 +7,7 @@ All notable changes to this project will be documented in this file.
 ### Fixed
 - The activity form offers again the resources of the catalogue extensions (such as Course links), which 1.0.0 left out by mistake. A **Choose a resource...** button under the link opens them in a dialog, as the file picker of Moodle opens its repositories: the catalogues on one side and, on the other, the resources of the one chosen with their link and description and a search. The resources of a catalogue are loaded when it is opened, through the new web service `mod_smarturl_get_catalogue_resources`. Choosing one copies its link, and its title when the title is empty; the Smart URL is not linked to the resource. The button is shown when at least one catalogue is enabled and the link can be edited.
 - A metadata type extension that is disabled stops being offered and checking values at once, also within the run that disabled it: Smart URL no longer keeps the types it found earlier in the same run, which in a test run, a scheduled task or a script could still list a disabled type and validate its values.
+- The **Field type** of a resource field shows each metadata type extension by the name the extension gives it, translated, instead of its code.
 
 ## [1.0.1-m503] - 2026-12-02
 

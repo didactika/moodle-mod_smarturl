@@ -48,15 +48,18 @@ final class schema_catalogue {
     }
 
     /**
-     * Returns data type choices.
+     * Returns data type choices: the name Smart URL gives each built-in type, and the name each extension gives its own.
      *
      * @return array
      */
     public static function datatypes(): array {
         $labels = [];
-        foreach (array_merge(metadata_type_manager::DATATYPES, array_keys(field_types::extensions())) as $type) {
+        foreach (metadata_type_manager::DATATYPES as $type) {
             $key = 'datatype_' . strtolower($type);
             $labels[$type] = get_string_manager()->string_exists($key, 'smarturl') ? get_string($key, 'smarturl') : $type;
+        }
+        foreach (field_types::extensions() as $type => $extension) {
+            $labels[$type] = $extension->label();
         }
         return $labels;
     }
