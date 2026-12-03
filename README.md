@@ -60,7 +60,7 @@ A release is named after the delivery and the lowest Moodle version of the line,
 ### Add a Smart URL to a course (teachers)
 
 1. Turn editing on, choose **Add an activity or resource** and pick **Smart URL**.
-2. Enter the **Title** and the **Link**. Insert variables in the link or add URL parameters below it (see [URL variables](#url-variables)); the **Link preview** shows the address with sample values.
+2. Enter the **Title** and the **Link**, or press **Choose a resource...** under the link when a catalogue extension is installed (for example one with the URL activities of the course): a dialog lists its resources, and choosing one copies its link, and its title when the title is empty. The Smart URL keeps its own copy and is not linked to the resource. Insert variables in the link or add URL parameters below it (see [URL variables](#url-variables)); the **Link preview** shows the address with sample values.
 3. Under **Appearance**, set the **Course layout**, where the resource **Opens in**, the **Viewer layout** and the **Cover source**. The defaults come from the site settings.
 4. Fill in the **Resource details** and choose which of them show on the course page and in the viewer.
 5. Open **Preview appearance** to see the draft before saving, then save.
@@ -161,8 +161,8 @@ Smart URL declares four subplugin types. Open **Site administration → Plugins 
 | Type | Directory inside `mod/smarturl` | Adds | Example |
 |---|---|---|---|
 | `smarturlplayer` | `media/player/<name>` | A player for a kind of media | [YouTube player](https://github.com/didactika/moodle-smarturlplayer_youtube) |
-| `smarturlmeta` | `metadata/type/<name>` | A type of resource field | [ISBN metadata type](https://github.com/didactika/moodle-smarturlmeta_identifier) |
-| `smarturlsource` | `catalogue/source/<name>` | A catalogue of resources to choose from | [Course link catalogue](https://github.com/didactika/moodle-smarturlsource_courseurls) |
+| `smarturlmeta` | `metadata/type/<name>` | A type of resource field | [Bibliographic identifiers (ISBN)](https://github.com/didactika/moodle-smarturlmeta_identifier) |
+| `smarturlsource` | `catalogue/source/<name>` | Resources to choose from with **Choose a resource...** in the activity form | [Course links](https://github.com/didactika/moodle-smarturlsource_courseurls) |
 | `smarturlcomp` | `completion/rule/<name>` | A completion condition | |
 
 An extension implements the contract of its type (`local\url\player`, `local\metadata\field_type`, `local\catalogue\source` or `completion\rule_provider`) and declares a dependency on `mod_smarturl`.

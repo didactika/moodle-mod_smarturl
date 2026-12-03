@@ -115,6 +115,13 @@ $functions = [
         'capabilities' => 'mod/smarturl:manageschema',
         'ajax' => true,
     ],
+    'mod_smarturl_get_catalogue_resources' => [
+        'classname' => \mod_smarturl\external\get_catalogue_resources::class,
+        'description' => 'Lists the resources of one catalogue extension for the picker of the activity form.',
+        'type' => 'read',
+        'capabilities' => 'mod/smarturl:editurl',
+        'ajax' => true,
+    ],
     'mod_smarturl_list_meta_types' => [
         'classname' => \mod_smarturl\external\list_meta_types::class,
         'description' => 'Lists configured metadata type definitions.',

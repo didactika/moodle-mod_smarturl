@@ -221,6 +221,20 @@ class renderer extends plugin_renderer_base {
     }
 
     /**
+     * Returns the hidden marker that makes the catalogue button of the activity form open its dialog.
+     *
+     * @param int $courseid Course of the activity.
+     * @param int $cmid Course module of the activity, 0 while it is being created.
+     * @param array $catalogues The enabled catalogues, with their plugin name and visible name.
+     * @return string
+     */
+    public function catalogue_picker(int $courseid, int $cmid, array $catalogues): string {
+        $id = \html_writer::random_id('smu-catalogue-picker');
+        $this->page->requires->js_call_amd('mod_smarturl/catalogue_picker', 'init', [$id, $courseid, $cmid, $catalogues]);
+        return \html_writer::span('', '', ['id' => $id, 'hidden' => 'hidden', 'data-region' => 'catalogue-picker']);
+    }
+
+    /**
      * Joins the values of a field, readable as words: yes or no for a boolean, a link for a web address, a list for tags.
      *
      * @param array $fields Visible metadata.
