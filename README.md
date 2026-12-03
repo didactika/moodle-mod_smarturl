@@ -161,7 +161,7 @@ Smart URL declares four subplugin types. Open **Site administration → Plugins 
 | Type | Directory inside `mod/smarturl` | Adds | Example |
 |---|---|---|---|
 | `smarturlplayer` | `media/player/<name>` | A player for a kind of media | [YouTube player](https://github.com/didactika/moodle-smarturlplayer_youtube) |
-| `smarturlmeta` | `metadata/type/<name>` | A type of resource field | [ISBN metadata type](https://github.com/didactika/moodle-smarturlmeta_identifier) |
+| `smarturlmeta` | `metadata/type/<name>` | A type of resource field | [Bibliographic identifiers (ISBN)](https://github.com/didactika/moodle-smarturlmeta_identifier) |
 | `smarturlsource` | `catalogue/source/<name>` | Resources to choose from with **Choose a resource...** in the activity form | [Course links](https://github.com/didactika/moodle-smarturlsource_courseurls) |
 | `smarturlcomp` | `completion/rule/<name>` | A completion condition | |
 
