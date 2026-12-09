@@ -1,0 +1,11 @@
+{
+  "kind": "plugin",
+  "slug": "mod-smarturl",
+  "title": { "en": "Smart URL", "es": "Smart URL" },
+  "summary": {
+    "en": "A URL activity that shows the resource inside Moodle, describes it and builds its link for each learner.",
+    "es": "Una actividad URL que muestra el recurso dentro de Moodle, lo describe y construye su enlace para cada estudiante."
+  },
+  "directory": { "published": "auto", "url": null },
+  "translations": { "source": "l10n" }
+}
