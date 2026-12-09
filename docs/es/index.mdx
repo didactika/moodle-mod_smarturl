@@ -1,0 +1,42 @@
+---
+title: Smart URL
+summary: Una actividad URL que muestra el recurso dentro de Moodle, lo describe y construye su enlace para cada estudiante.
+order: 1
+---
+
+Smart URL (`mod_smarturl`) es una actividad de Moodle para webs, documentos, imágenes, audio, vídeo y cualquier otro recurso que esté en una URL. Donde la actividad URL estándar es un enlace, Smart URL decide cómo se ve el recurso en la página del curso, dónde se abre y cómo se muestra una vez abierto: como una tarjeta con portada, incrustado en la actividad, en un visor compacto en otra pestaña o ventana, o directamente en el sitio externo. Cada recurso lleva los detalles que el sitio define para él (autor, idioma, licencia, nivel…), su enlace puede tomar valores del curso y del estudiante que lo abre, y su título y su descripción se pueden traducir.
+
+<Screenshot src="asset:course-page.webp" alt="Una sección de un curso con tres Smart URL: una como enlace estándar de actividad, otra como tarjeta con portada y sus detalles, y otra como imagen" caption="Tres Smart URL en la página de un curso: un enlace, una tarjeta y una imagen." url="/course/view.php" />
+
+## Encuentre su camino
+
+Elija la ruta que corresponda a lo que desea hacer. Cada una enumera las páginas que debe leer, en orden.
+
+<div class="d-paths">
+<Path title="Soy profesor" icon="school-rounded" time="15 min" goal="Añadir un recurso a un curso, elegir cómo se ve y se abre, y describirlo." pages={['getting-started/quick-start', 'guides/add-a-smart-url', 'concepts/presentation', 'guides/resource-details', 'guides/preview', 'guides/translations']} />
+<Path title="Administro el sitio" icon="admin-panel-settings-rounded" time="20 min" goal="Instalar el plugin, fijar los valores por defecto, definir los campos y las variables, y gestionar las extensiones." pages={['getting-started/installation', 'reference/settings-and-capabilities', 'guides/catalogue', 'concepts/url-variables', 'guides/extensions', 'guides/migrate-from-url', 'guides/troubleshooting']} />
+<Path title="Lo integro" icon="code-rounded" time="20 min" goal="Crear, leer, cambiar y eliminar Smart URL desde otro sistema." pages={['concepts/presentation', 'concepts/url-variables', 'reference/web-services']} />
+</div>
+
+## Cómo se organiza esta documentación
+
+<FeatureGrid>
+  <Feature icon="rocket-launch-rounded" title="Primeros pasos" href="page:getting-started/installation">Instale el plugin y añada una primera Smart URL a un curso.</Feature>
+  <Feature icon="lightbulb-rounded" title="Conceptos" href="page:concepts/presentation">Cómo se ve y se abre un recurso, y cómo se construye su enlace para cada estudiante.</Feature>
+  <Feature icon="task-alt-rounded" title="Guías" href="page:guides/add-a-smart-url">Una tarea por página, con las pantallas que verá.</Feature>
+  <Feature icon="menu-book-rounded" title="Referencia" href="page:reference/settings-and-capabilities">Los ajustes, las capacidades y los servicios web.</Feature>
+</FeatureGrid>
+
+## Qué hace
+
+<FeatureGrid>
+  <Feature icon="view-agenda-rounded" title="Tres vistas en el curso">El **Enlace** estándar de la actividad, una **Tarjeta** con portada y sus detalles, o **Solo imagen**, con un ancho y una proporción de portada.</Feature>
+  <Feature icon="open-in-new-rounded" title="Ocho formas de abrirse">La página de la actividad, una pestaña o ventana del visor, el sitio externo en la misma pestaña, en una pestaña nueva o en una ventana, o debajo de la actividad en la página del curso.</Feature>
+  <Feature icon="smart-display-rounded" title="Un visor para cada recurso">Las imágenes, los PDF, el audio, el vídeo y las páginas que lo permiten se incrustan; YouTube y otros medios reconocidos se reproducen dentro de Moodle.</Feature>
+  <Feature icon="sell-rounded" title="Detalles del recurso">Campos definidos por el sitio y agrupados por categoría: texto, etiquetas, insignias, fechas, duraciones, direcciones web…</Feature>
+  <Feature icon="link-rounded" title="Variables de URL">`{{course_shortname}}` o `{{user_lang}}` en un enlace, para que cada estudiante abra la dirección construida para él.</Feature>
+  <Feature icon="translate-rounded" title="Traducciones">Un título y una descripción traducidos para cada idioma instalado.</Feature>
+  <Feature icon="preview-rounded" title="Vista previa antes de guardar">El borrador en la página del curso, en la actividad, en el visor y en la pantalla de un móvil, en cualquier idioma.</Feature>
+  <Feature icon="extension-rounded" title="Extensiones">Reproductores, tipos de campo, catálogos de recursos y reglas de finalización son subplugins que se gestionan desde una página.</Feature>
+  <Feature icon="api-rounded" title="Servicios web y migración">Crear, leer, cambiar y eliminar Smart URL por lotes, y migrar las actividades URL de un sitio.</Feature>
+</FeatureGrid>

@@ -1,0 +1,55 @@
+---
+title: Añadir o cambiar una Smart URL
+summary: Las secciones del formulario de la actividad, desde el enlace y sus variables hasta la apariencia, los detalles y las traducciones.
+order: 10
+---
+
+Añada una Smart URL como cualquier otra actividad: active el **Modo de edición**, seleccione **Añadir una actividad o un recurso** en una sección y elija **Smart URL**. Para cambiarla, abra su menú en la página del curso y seleccione **Editar ajustes**. El formulario tiene las secciones de todas las actividades de Moodle y estas propias:
+
+| Sección | Para qué sirve |
+|---|---|
+| **General** | El título, el enlace y la descripción. |
+| **Apariencia** | Cómo se ve la actividad en la página del curso y cómo se abre y se muestra el recurso. |
+| **Variables de URL** | Parámetros que se añaden al enlace, con valores del curso o del estudiante. |
+| **Detalles del recurso** | Los detalles que describen el recurso, como su autor o su nivel. |
+| **Traducciones** | Un título y una descripción traducidos para cada idioma. |
+
+## General
+
+![La sección General del formulario, con el título, el enlace y su botón para elegir un recurso, y la descripción](asset:form-general-marked.webp)
+
+1. **Título**: el nombre de la actividad en la página del curso.
+2. **Enlace**: la dirección del recurso. Puede llevar variables como `{{course_shortname}}`: consulte [Variables de URL](page:concepts/url-variables). Cuando hay un catálogo activado, **Elegir un recurso...** bajo el enlace copia el enlace de un recurso del catálogo: consulte [Elegir un recurso de un catálogo](page:guides/choose-a-resource).
+3. **Descripción**, con **Mostrar descripción en la página del curso**, los ajustes estándar de Moodle. Esa casilla es el único control de la descripción en todas las vistas del curso.
+
+## Apariencia
+
+![La sección Apariencia del formulario, con el botón de vista previa, la vista en el curso, el visor del recurso y el origen de la portada](asset:form-appearance-marked.webp)
+
+1. **Vista previa** abre el borrador tal como se verá, antes de guardar. Consulte [Vista previa antes de guardar](page:guides/preview).
+2. **Vista en el curso**: la **Vista en el curso** (Enlace, Tarjeta o Solo imagen), dónde se abre el recurso (**Abrir en**) y los **Detalles en el curso**. Una tarjeta o una imagen añaden su **Ancho de la tarjeta en la página del curso**, su **Proporción de la imagen** y **Mostrar un botón de reproducción sobre la imagen**, y una tarjeta, **Mostrar el título** y **Mostrar el icono**. **Ventana del visor** y **Ventana externa** añaden **Ancho de la ventana emergente (px)** y **Alto de la ventana emergente (px)**.
+3. **Visor del recurso**: la **Vista del visor**, los **Detalles en el visor**, la **Proporción del marco** de los recursos incrustados y su **Duración (segundos)**. Las dos últimas se ocultan cuando la vista del visor es **Enlace externo**.
+4. **Origen de la portada**: de dónde sale la portada. **Imagen subida** añade un selector de archivos, y **URL de imagen**, un campo para la dirección de la imagen.
+
+El formulario muestra solo las opciones que corresponden a lo elegido. Cada opción se explica en [Cómo se ve y se abre un recurso](page:concepts/presentation).
+
+## Variables de URL
+
+![La sección Variables de URL, con dos filas que añaden parámetros y la vista previa del enlace debajo](asset:form-variables.webp)
+
+Cada fila añade un parámetro de consulta al enlace. Elija una variable, o **Valor fijo** y su valor, y dele un **Nombre del parámetro** o déjelo vacío para usar el que sugiere la variable. El botón más añade una fila, y la papelera la quita. La **Vista previa del enlace** muestra el enlace completo, con los parámetros añadidos y cada variable en su sitio.
+
+## Detalles del recurso
+
+Elija un campo, como **Authors** o **Language**, y escriba su **Valor**. El botón más añade otra fila, y la papelera la quita. Los campos, sus tipos y sus categorías los define el sitio: consulte [Detalles del recurso](page:guides/resource-details).
+
+## Traducciones
+
+Elija un idioma en **Idioma que quieres editar** y escriba el **Título traducido** y la **Descripción traducida**. Consulte [Traducciones](page:guides/translations).
+
+## Las demás secciones
+
+**Configuración común del módulo**, **Restricciones de acceso** y **Condiciones de finalización** son las de todas las actividades. Una Smart URL se completa al verla, y las [extensiones de reglas de finalización](page:guides/extensions) añaden sus propias condiciones.
+
+> [!NOTE]
+> Una parte del formulario puede mostrarse de solo lectura. La edición está dividida por áreas (el título y la portada, el enlace, la apariencia, los detalles, la finalización y las restricciones), cada una con su capacidad, y una integración puede congelar el enlace. Consulte [Ajustes y capacidades](page:reference/settings-and-capabilities#capacidades).
