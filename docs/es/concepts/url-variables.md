@@ -1,40 +1,40 @@
 ---
 title: Variables de URL
-summary: Cómo toma el enlace de una Smart URL valores del curso, del usuario, de la actividad y del sitio, en la dirección o como parámetros de URL.
+summary: Cómo el enlace de una Smart URL incorpora datos del curso, del usuario, de la actividad y del sitio, ya sea dentro de la dirección o como parámetros.
 order: 20
 ---
 
-Una variable de URL es un valor que cambia con el curso o con la persona que abre el recurso, como el nombre corto del curso o el idioma del usuario. Un enlace usa variables para que cada estudiante abra la dirección construida para él: una biblioteca que muestra la bibliografía de cada curso, una plataforma que identifica al usuario por su número de identificación, un sitio en el idioma del estudiante.
+Una variable de URL es un dato que cambia según el curso o la persona que abre el recurso, como el nombre corto del curso o el idioma del usuario. Al usar variables en un enlace, cada estudiante abre una dirección adaptada a él: una biblioteca que muestra la bibliografía de su curso, una plataforma que lo identifica por su número de identificación, un sitio en su idioma.
 
 ```text
 https://library.example.org/course/{{course_shortname}}/reading-list?lang={{user_lang}}
 ```
 
-Para un estudiante del curso `HIST101` cuyo idioma es el español, ese enlace abre `https://library.example.org/course/HIST101/reading-list?lang=es`.
+Para un estudiante del curso `HIST101` que usa Moodle en español, ese enlace abre `https://library.example.org/course/HIST101/reading-list?lang=es`.
 
 ## Dos formas de usar una variable
 
-Se pueden combinar en el mismo enlace.
+Puede combinar las dos en un mismo enlace.
 
-- **En la dirección:** `{{clave}}` se sustituye por el valor de la variable, codificado para una URL. Una clave que no es una variable se sustituye por nada.
-- **Como parámetro de URL:** cada fila de **Variables de URL** bajo el enlace añade un parámetro a la consulta, con una variable o un **Valor fijo**. El parámetro recibe el **Parámetro sugerido** de la variable salvo que la fila indique un **Nombre del parámetro**.
+- **Dentro de la dirección:** `{{clave}}` se sustituye por el valor de la variable, codificado para URL. Si la clave no corresponde a ninguna variable, se sustituye por una cadena vacía.
+- **Como parámetro:** cada fila de **Variables de URL**, debajo del enlace, añade un parámetro a la consulta con el valor de una variable o con un **Valor fijo**. El parámetro toma el **Parámetro sugerido** de la variable, salvo que la fila indique otro en **Nombre del parámetro**.
 
-La **Vista previa del enlace** bajo las filas muestra el enlace completo, con cada variable en su sitio, y la [Vista previa](page:guides/preview) muestra el recurso como lo vería un estudiante.
+La **Vista previa del enlace**, debajo de las filas, muestra el enlace completo con cada variable en su lugar, y la [Vista previa](page:guides/preview) muestra el recurso tal como lo vería un estudiante.
 
-## De dónde toma su valor una variable
+## De dónde sale el valor de una variable
 
 Cada variable tiene un **Origen**:
 
-| Origen | Toma |
+| Origen | Qué toma |
 |---|---|
-| **Datos de Moodle** | Un valor del curso, del usuario, de la actividad o del sitio. |
-| **Campo personalizado del curso** | Un campo personalizado del curso, por su nombre corto. |
-| **Campo personalizado del perfil** | Un campo personalizado del perfil del usuario, por su nombre corto. |
-| **Valor fijo** | El mismo texto en todas partes, como una clave del sitio para una plataforma externa. |
+| **Datos de Moodle** | Un dato del curso, del usuario, de la actividad o del sitio. |
+| **Campo personalizado del curso** | Un campo personalizado del curso, indicado por su nombre corto. |
+| **Campo personalizado del perfil** | Un campo personalizado del perfil del usuario, indicado por su nombre corto. |
+| **Valor fijo** | Siempre el mismo texto, como la clave que una plataforma externa asigna al sitio. |
 
-Los valores de **Datos de Moodle** son:
+Los datos disponibles en **Datos de Moodle** son:
 
-| Valor | Variable instalada | Parámetro sugerido |
+| Dato | Variable instalada | Parámetro sugerido |
 |---|---|---|
 | `course.id` | `course_id` | `courseid` |
 | `course.shortname` | `course_shortname` | `course` |
@@ -51,9 +51,9 @@ Los valores de **Datos de Moodle** son:
 | `site.url` | `site_url` | `campus` |
 | `site.shortname` | | |
 
-`course.lang` es el idioma forzado en el curso, o el idioma actual cuando el curso no fuerza ninguno. `user.roles` son los nombres cortos de los roles del usuario en la actividad, separados por comas. Los valores sin variable instalada se pueden usar [añadiendo una variable](page:guides/catalogue#variables-de-url).
+`course.lang` es el idioma forzado en el curso o, si el curso no fuerza ninguno, el idioma actual. `user.roles` contiene los nombres cortos de los roles del usuario en la actividad, separados por comas. Para usar los datos que no tienen variable instalada, [añada una variable](page:guides/catalogue#variables-de-url).
 
-Una variable desactivada, o un valor vacío (un curso sin número de identificación, un usuario con un campo del perfil vacío), llega vacío al sitio.
+Si una variable está desactivada o su valor está vacío (un curso sin número de identificación, un usuario con un campo del perfil sin rellenar), el sitio la recibe vacía.
 
 > [!WARNING]
-> Una variable tomada del usuario, como el correo, el nombre de usuario o un campo del perfil, se envía al sitio externo en la dirección. Smart URL no la guarda, y su declaración de privacidad lo indica, pero use esas variables solo con sitios que deban recibirlas.
+> Las variables con datos del usuario, como el correo, el nombre de usuario o un campo del perfil, se envían al sitio externo dentro de la dirección. Smart URL no las almacena, y así lo indica su declaración de privacidad, pero úselas solo con sitios que deban recibir esos datos.

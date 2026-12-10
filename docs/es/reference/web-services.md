@@ -1,21 +1,21 @@
 ---
 title: Servicios web
-summary: Cree, lea, cambie y elimine Smart URL desde otros sistemas, con su presentación, sus restricciones, sus detalles y sus traducciones.
+summary: Cree, consulte, modifique y elimine Smart URL desde otros sistemas, con su presentación, sus restricciones, sus detalles y sus traducciones.
 order: 20
 ---
 
-El plugin instala un servicio externo, **Smart URL External API** (`mod_smarturl`), restringido a los usuarios que autoriza. Autorice en él a un usuario que tenga `mod/smarturl:manageexternal` y use su token.
+El plugin instala un servicio externo, **Smart URL External API** (`mod_smarturl`), al que solo pueden acceder los usuarios autorizados. Autorice a un usuario que tenga la capacidad `mod/smarturl:manageexternal` y use su token.
 
 | Función | Tipo | Qué hace |
 |---|---|---|
-| `mod_smarturl_get_editor_context` | lectura | El catálogo que necesita un editor (categorías, campos y variables) en una sola llamada. |
-| `mod_smarturl_get_instances` | lectura | Lee Smart URL, opcionalmente con una proyección ligera de sus detalles. |
-| `mod_smarturl_save_instances` | escritura | Crea o actualiza un lote de recursos completos, con un resultado para cada uno. |
+| `mod_smarturl_get_editor_context` | lectura | Devuelve en una sola llamada el catálogo que necesita un editor: categorías, campos y variables. |
+| `mod_smarturl_get_instances` | lectura | Devuelve Smart URL y, si se pide, un resumen ligero de sus detalles. |
+| `mod_smarturl_save_instances` | escritura | Crea o actualiza un lote de recursos completos y devuelve el resultado de cada uno. |
 | `mod_smarturl_create_instances` | escritura | Crea Smart URL con sus restricciones, parámetros, detalles, presentación y traducciones. |
-| `mod_smarturl_update_instances` | escritura | Actualiza Smart URL. |
+| `mod_smarturl_update_instances` | escritura | Actualiza Smart URL existentes. |
 | `mod_smarturl_delete_instances` | escritura | Elimina Smart URL por ID de módulo de curso o por número de identificación. |
 
-El servicio también tiene las funciones que llama la interfaz del plugin: los detalles, el catálogo, la vista previa del enlace y el registro de las vistas. Cada función comprueba las capacidades del usuario que la llama.
+El servicio incluye también las funciones que usa la propia interfaz del plugin: detalles, catálogo, vista previa del enlace y registro de visualizaciones. Todas comprueban las capacidades del usuario que hace la llamada.
 
 ```bash
 curl -X POST "https://yourmoodle.example.com/webservice/rest/server.php" \
@@ -25,15 +25,15 @@ curl -X POST "https://yourmoodle.example.com/webservice/rest/server.php" \
   -d "courseid=2"
 ```
 
-## Las reglas
+## Reglas
 
-- **El número de identificación es la clave de una integración.** `create_instances` devuelve la actividad existente de un número de identificación en lugar de crear otra, así que una llamada se puede repetir sin riesgo.
-- **Restricciones estándar.** Las funciones reciben y devuelven la `availability` estándar del módulo de curso, en JSON.
-- **Sin gobierno propio.** Smart URL no guarda bloqueos ni políticas. Una integración que gestiona una actividad usa los mecanismos de Moodle: el número de identificación del módulo de curso, sus restricciones, las capacidades y los elementos del formulario congelados desde la función `coursemodule_standard_elements`. El enlace se muestra de solo lectura en el formulario cuando `externalurl` está congelado.
+- **El número de identificación es la referencia de una integración.** Si ya existe una actividad con ese número de identificación, `create_instances` la devuelve en lugar de crear otra, así que se puede repetir una llamada sin riesgo de duplicados.
+- **Restricciones estándar.** Las funciones reciben y devuelven la `availability` estándar del módulo de curso, en formato JSON.
+- **Sin mecanismos de control propios.** Smart URL no guarda bloqueos ni políticas propias. Una integración que gestiona una actividad usa los mecanismos de Moodle: el número de identificación del módulo de curso, sus restricciones, las capacidades y los campos del formulario bloqueados con la función `coursemodule_standard_elements`. Si `externalurl` está bloqueado, el enlace aparece en modo de solo lectura en el formulario.
 
 ## Presentación
 
-Las funciones de escritura reciben la apariencia de un recurso como el objeto JSON `presentationjson`, y las de lectura la devuelven. Todas las claves son opcionales: una clave omitida conserva su valor guardado, o su valor por defecto en un recurso nuevo.
+Las funciones de escritura reciben la apariencia de un recurso en el objeto JSON `presentationjson`, y las de lectura la devuelven en ese mismo formato. Todas las claves son opcionales: si se omite una, se conserva el valor guardado o, en un recurso nuevo, el valor por defecto.
 
 | Clave | Valores | Por defecto |
 |---|---|---|
@@ -42,10 +42,10 @@ Las funciones de escritura reciben la apariencia de un recurso como el objeto JS
 | `viewer` | `AUTO`, `EMBED`, `POSTER`, `LINK`, `MODAL` | `AUTO` |
 | `poster` | `AUTO`, `UPLOAD`, `URL`, `PROVIDER`, `NONE` | `AUTO` |
 | `title`, `icon` | Si una tarjeta muestra el nombre y el icono de la actividad | `true` |
-| `play` | Un botón de reproducción sobre la portada de audios y vídeos | `false` |
+| `play` | Botón de reproducción sobre la portada de audios y vídeos | `false` |
 | `deferred` | El recurso se carga cuando alguien lo abre, después de que Moodle compruebe el acceso | `false` |
-| `coursefields`, `viewerfields` | `null` para los valores por defecto, `[]` para ninguno, o las claves de los campos que se muestran, en orden | `null` |
-| `cardwidth` | Ancho de una tarjeta o una imagen en la página del curso, en %: `100`, `75`, `66`, `50`, `33` o `25` | `100` |
+| `coursefields`, `viewerfields` | `null` para usar los valores por defecto, `[]` para no mostrar ninguno, o la lista de claves de los campos que se muestran, en orden | `null` |
+| `cardwidth` | Ancho de una tarjeta o imagen en la página del curso, en %: `100`, `75`, `66`, `50`, `33` o `25` | `100` |
 | `coverratio` | `ORIGINAL`, `2:1`, `16:9`, `4:3`, `1:1` o `21:9` | `2:1` |
 
-Los valores de `course`, `launch`, `viewer` y `poster` son las opciones de [Cómo se ve y se abre un recurso](page:concepts/presentation). La descripción se muestra en la página del curso cuando el `showdescription` estándar del módulo de curso está activado. `deferred` no se ofrece en el formulario: una actividad conserva el valor que tiene, y una integración todavía puede fijarlo.
+Los valores de `course`, `launch`, `viewer` y `poster` corresponden a las opciones descritas en [Cómo se ve y se abre un recurso](page:concepts/presentation). La descripción se muestra en la página del curso si el `showdescription` estándar del módulo de curso está activado. `deferred` no aparece en el formulario: cada actividad conserva el valor que tenga, y una integración puede seguir fijándolo.
