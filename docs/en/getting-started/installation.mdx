@@ -1,0 +1,44 @@
+---
+title: Installation
+summary: Requirements, and how to install the plugin and its extensions from a release or from Git.
+order: 10
+---
+
+**Requirements:** Moodle 5.3, with PHP 8.3 or later, as Moodle 5.3 requires. Moodle 4.5 to 5.2 have a line of their own with the same features.
+
+| Moodle | Branch | Releases |
+|---|---|---|
+| 4.5 to 5.2 | `MOODLE_405_STABLE` | `X.Y.Z-m405` |
+| 5.3 | `main` | `X.Y.Z-m503` |
+
+<Tabs>
+  <TabItem label="From a release">
+    Download the ZIP of the latest `-m503` release, go to **Site administration > Plugins > Install plugins**, upload the file and follow the prompts.
+  </TabItem>
+  <TabItem label="From Git">
+```bash
+cd /path/to/moodle
+git clone -b main https://github.com/didactika/moodle-mod_smarturl.git public/mod/smarturl
+php admin/cli/upgrade.php
+```
+  </TabItem>
+</Tabs>
+
+The installation fills the catalogue with eleven URL variables (values of the course, the user, the activity and the site) and fourteen resource fields in the categories *General*, *Academic*, *Bibliographic* and *Technical*. All of them can be edited, disabled or deleted: see [Categories, fields and variables](page:guides/catalogue).
+
+## Extensions
+
+Extensions are installed inside the plugin, in the folder of their type. Install the release or the branch that matches your Moodle, as for Smart URL itself.
+
+| Extension | Folder | Adds |
+|---|---|---|
+| [Player for YouTube](https://github.com/didactika/moodle-smarturlplayer_youtube) | `public/mod/smarturl/media/player/youtube` | The options of the YouTube player, set once for the site |
+| [Bunny Stream player](https://github.com/didactika/moodle-smarturlplayer_bunny) | `public/mod/smarturl/media/player/bunny` | Bunny Stream videos in the Bunny Stream player |
+| [Course links](https://github.com/didactika/moodle-smarturlsource_courseurls) | `public/mod/smarturl/catalogue/source/courseurls` | The URL activities of the course, to choose from in the activity form |
+| [Bibliographic identifiers](https://github.com/didactika/moodle-smarturlmeta_identifier) | `public/mod/smarturl/metadata/type/identifier` | The field type **ISBN**, checked before it is saved |
+
+See [Extensions](page:guides/extensions).
+
+## Next
+
+Check the [default appearance](page:reference/settings-and-capabilities) of new activities, then [add a first Smart URL](page:getting-started/quick-start).
