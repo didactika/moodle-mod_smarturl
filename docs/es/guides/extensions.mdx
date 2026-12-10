@@ -1,0 +1,27 @@
+---
+title: Extensiones
+summary: Los cuatro tipos de extensión de Smart URL y cómo activar, desactivar y configurar las que estén instaladas.
+order: 70
+---
+
+Las extensiones son plugins de Moodle que se instalan dentro de Smart URL. Cada tipo aporta algo distinto:
+
+| Tipo | Carpeta dentro de `mod/smarturl` | Qué añade | Ejemplo |
+|---|---|---|---|
+| **Reproductores** | `media/player/<nombre>` | Un reproductor para un tipo de contenido multimedia | [Player for YouTube](https://github.com/didactika/moodle-smarturlplayer_youtube), [Bunny Stream player](https://github.com/didactika/moodle-smarturlplayer_bunny) |
+| **Tipos de metadatos** | `metadata/type/<nombre>` | Un tipo de campo para los detalles del recurso | [Bibliographic identifiers](https://github.com/didactika/moodle-smarturlmeta_identifier) (ISBN) |
+| **Catálogos de recursos** | `catalogue/source/<nombre>` | Recursos que se pueden elegir con **Elegir un recurso...** en el formulario | [Course links](https://github.com/didactika/moodle-smarturlsource_courseurls) |
+| **Reglas de finalización** | `completion/rule/<nombre>` | Una condición de finalización | |
+
+Se instalan como cualquier otro plugin, eligiendo la versión que corresponda a su Moodle (consulte [Instalación](page:getting-started/installation#extensiones)).
+
+## Gestionar las extensiones instaladas
+
+Vaya a **Administración del sitio > Extensiones > Módulos de actividad > Smart URL > Extensiones**. La página muestra las extensiones instaladas, agrupadas por tipo.
+
+<Screenshot src="asset:extensions.webp" alt="La página de extensiones de Smart URL, con una tabla para cada tipo de extensión, un interruptor para activar cada una y un botón para abrir sus ajustes" caption="Las extensiones instaladas, cada una con su interruptor y, si los tiene, sus ajustes." url="/mod/smarturl/plugins.php" />
+
+- El interruptor activa o desactiva la extensión. El cambio es inmediato: un reproductor desactivado deja de usarse, un tipo de campo deja de ofrecerse y de validarse, un catálogo deja de aparecer y una regla de finalización deja de estar disponible.
+- El engranaje abre los ajustes de la extensión. Solo aparece si la extensión tiene ajustes.
+
+Para desinstalar una extensión, vaya a **Administración del sitio > Extensiones > Vista general de extensiones**, como con cualquier otro plugin.

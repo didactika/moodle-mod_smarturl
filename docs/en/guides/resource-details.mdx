@@ -1,0 +1,33 @@
+---
+title: Resource details
+summary: Describe a resource with the fields of the site, and choose which details show on the course page and in the viewer.
+order: 20
+---
+
+Resource details describe what a Smart URL links to: its type, its language, its authors, its licence, its duration… The site defines the fields, their types and their categories (see [Categories, fields and variables](page:guides/catalogue)); a teacher fills in the ones that apply to each resource.
+
+## Fill in the details
+
+In the **Resource details** section of the form, choose a field and enter its value. The plus button adds another row, and the bin removes it. A value is checked against the type of its field: a number, a date, a duration such as `90`, `10:34` or `1:02:00`, a web address… A field of type **Tags** takes several values separated by commas.
+
+![The Resource details section of the form, with a resource type, a language, a duration and two authors](asset:form-details.webp)
+
+## Where they show
+
+| Where | Shows by default |
+|---|---|
+| The course page, **Link** layout | The **Highlighted** fields, up to three as badges, and a badge that counts the rest and opens them all in a dialog. |
+| The course page, **Card** and **Image only** layouts | Up to three **Highlighted** fields, in the dialog that the information button over the cover opens. |
+| The activity page and the viewer | Every field that is not **Hidden**, grouped by category. |
+
+<Screenshot src="asset:details-dialog.webp" alt="The information dialog of a resource, titled with its name, with its description and its details grouped by category" caption="The details of a card, grouped by category, in the dialog of its information button." url="/course/view.php" />
+
+The **Display priority** of each field (**Highlighted**, **Standard** or **Hidden**) is set by the site. A field that is disabled, or whose category is disabled, does not show anywhere, and its values are kept.
+
+## Choose the details of one activity
+
+Under **Appearance**, **Details on the course page** (in **Course appearance**) and **Details in the viewer** (in **Resource viewer**) change the defaults for that activity:
+
+- **Use defaults**: the details of the table above.
+- **Hide details**: none.
+- **Choose fields**: the fields listed in **Fields in display order**, by their key, separated by commas, in that order.
