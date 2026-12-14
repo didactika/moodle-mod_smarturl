@@ -1,0 +1,44 @@
+---
+title: Instalación
+summary: Requisitos y cómo instalar el plugin y sus extensiones a partir de una versión publicada o desde Git.
+order: 10
+---
+
+**Requisitos:** Moodle 5.3 y PHP 8.3 o posterior, como exige Moodle 5.3. Para Moodle 4.5 a 5.2 hay una línea aparte con las mismas funciones.
+
+| Moodle | Rama | Versiones |
+|---|---|---|
+| 4.5 a 5.2 | `MOODLE_405_STABLE` | `X.Y.Z-m405` |
+| 5.3 | `main` | `X.Y.Z-m503` |
+
+<Tabs>
+  <TabItem label="Desde una versión publicada">
+    Descargue el ZIP de la última versión `-m503`, vaya a **Administración del sitio > Extensiones > Instalar extensiones**, suba el archivo y siga las instrucciones.
+  </TabItem>
+  <TabItem label="Desde Git">
+```bash
+cd /path/to/moodle
+git clone -b main https://github.com/didactika/moodle-mod_smarturl.git public/mod/smarturl
+php admin/cli/upgrade.php
+```
+  </TabItem>
+</Tabs>
+
+Al instalarse, el plugin crea en el catálogo once variables de URL (con datos del curso, del usuario, de la actividad y del sitio) y catorce campos de recurso repartidos en las categorías *General*, *Academic*, *Bibliographic* y *Technical*. Puede editarlos, desactivarlos o eliminarlos: consulte [Categorías, campos y variables](page:guides/catalogue).
+
+## Extensiones
+
+Las extensiones se instalan dentro del plugin, cada una en la carpeta de su tipo. Instale la versión o la rama que corresponda a su Moodle, igual que con Smart URL.
+
+| Extensión | Carpeta | Qué añade |
+|---|---|---|
+| [Player for YouTube](https://github.com/didactika/moodle-smarturlplayer_youtube) | `public/mod/smarturl/media/player/youtube` | Opciones del reproductor de YouTube, configuradas una sola vez para todo el sitio |
+| [Bunny Stream player](https://github.com/didactika/moodle-smarturlplayer_bunny) | `public/mod/smarturl/media/player/bunny` | Reproducción de los vídeos de Bunny Stream con su propio reproductor |
+| [Course links](https://github.com/didactika/moodle-smarturlsource_courseurls) | `public/mod/smarturl/catalogue/source/courseurls` | Las actividades URL del curso, como recursos que se pueden elegir desde el formulario de la actividad |
+| [Bibliographic identifiers](https://github.com/didactika/moodle-smarturlmeta_identifier) | `public/mod/smarturl/metadata/type/identifier` | El tipo de campo **ISBN**, que se valida antes de guardarse |
+
+Más información en [Extensiones](page:guides/extensions).
+
+## Siguiente paso
+
+Revise la [presentación por defecto](page:reference/settings-and-capabilities) que tendrán las actividades nuevas y [añada su primera Smart URL](page:getting-started/quick-start).
