@@ -1,0 +1,33 @@
+---
+title: Detalles del recurso
+summary: Describa un recurso con los campos definidos por el sitio y elija qué detalles se muestran en la página del curso y en el visor.
+order: 20
+---
+
+Los detalles del recurso describen el contenido al que enlaza una Smart URL: tipo, idioma, autores, licencia, duración… El sitio define los campos, sus tipos y sus categorías (consulte [Categorías, campos y variables](page:guides/catalogue)), y el profesor rellena los que correspondan a cada recurso.
+
+## Rellenar los detalles
+
+En la sección **Detalles del recurso** del formulario, elija un campo y escriba su valor. El botón de añadir (+) agrega otra fila y la papelera la elimina. Cada valor se valida según el tipo de campo: un número, una fecha, una duración (como `90`, `10:34` o `1:02:00`), una dirección web… Los campos de tipo **Etiquetas** admiten varios valores separados por comas.
+
+![La sección Detalles del recurso del formulario, con un tipo de recurso, un idioma, una duración y dos autores](asset:form-details.webp)
+
+## Dónde se muestran
+
+| Dónde | Qué se muestra por defecto |
+|---|---|
+| La página del curso, vista **Enlace** | Los campos **Destacado**: hasta tres como insignias y, si hay más, una insignia que indica cuántos faltan y los muestra todos en una ventana de diálogo. |
+| La página del curso, vistas **Tarjeta** y **Solo imagen** | Hasta tres campos **Destacado**, en la ventana de diálogo que se abre con el botón de información de la portada. |
+| La página de la actividad y el visor | Todos los campos salvo los **Oculto**, agrupados por categoría. |
+
+<Screenshot src="asset:details-dialog.webp" alt="La ventana de información de un recurso, con su nombre como título, su descripción y sus detalles agrupados por categoría" caption="Los detalles de una tarjeta, agrupados por categoría, en la ventana que abre su botón de información." url="/course/view.php" />
+
+La **Prioridad de visualización** de cada campo (**Destacado**, **Normal** u **Oculto**) la define el sitio. Un campo desactivado, o cuya categoría esté desactivada, no se muestra en ninguna parte, pero sus valores se conservan.
+
+## Elegir los detalles de una actividad
+
+En **Apariencia**, las opciones **Detalles en el curso** (dentro de **Vista en el curso**) y **Detalles en el visor** (dentro de **Visor del recurso**) permiten cambiar los valores por defecto para esa actividad:
+
+- **Usar valores por defecto**: los detalles que indica la tabla anterior.
+- **Ocultar detalles**: ninguno.
+- **Elegir campos**: los campos que indique en **Campos en orden de aparición**, por su clave y separados por comas, en ese orden.

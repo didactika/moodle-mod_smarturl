@@ -1,0 +1,56 @@
+---
+title: Categories, fields and variables
+summary: Define the categories and the resource fields that describe the resources of the site, and the URL variables their links can take.
+order: 60
+---
+
+The catalogue of Smart URL is the same for the whole site. Open **Site administration > Plugins > Activity modules > Smart URL > Configuration**: it needs `mod/smarturl:manageschema`, which managers have. The page has three tabs.
+
+<Screenshot src="asset:catalogue-fields-marked.webp" alt="The Resource fields tab of the configuration of Smart URL, with the tabs marked as 1, the search and filters as 2, the list as 3 and the button to add a field as 4" caption="The catalogue: its tabs (1), the search and the filters (2), the list (3) and the button to add (4)." url="/mod/smarturl/admin.php" />
+
+Each list filters as you type, shows all, the enabled or the disabled rows, and pages them. The button at the top adds a category, a field or a variable, depending on the tab. The pencil of a row opens it to edit it, and **Enabled** in its **Options** enables or disables it; the bin deletes it.
+
+> [!TIP]
+> **Disable rather than delete.** A disabled field or variable keeps its configuration and the values stored for it, and can be enabled again. Deleting it removes them.
+
+## Categories
+
+Categories group the resource fields in the form of the activity and on the resource page. A category has a name, a key, a description and a **Display order**. Deleting a category that has fields asks what to do with them: **Move fields to** another category, or **Keep fields inactive**.
+
+## Resource fields
+
+A field describes something about each resource. Select **Add field** and fill in:
+
+| Option | What it is for |
+|---|---|
+| **Name**, **Key**, **Description** | How the field is shown, and the key that integrations and **Choose fields** use. |
+| **Category** | The group it shows in. |
+| **Field type** | Text, Long text, Number, Date, Duration, Yes or no, Web address, List, Tags, Badge or Structured data, and the types that [metadata type extensions](page:guides/extensions) add. |
+| **Display priority** | **Highlighted** fields show on the course page by default; **Standard** fields only on the activity page and in the viewer; **Hidden** fields nowhere. |
+| **Searchable**, **Filterable** | Mark the field for the systems that read the details through the [web services](page:reference/web-services), such as a resource search. Smart URL itself does not use them. |
+
+The installation creates fourteen fields:
+
+| Category | Fields |
+|---|---|
+| General | Category, Source, Resource type, Tags |
+| Academic | Language, Knowledge area, Requirement |
+| Bibliographic | Authors, Publisher, Publication year, License |
+| Technical | Duration, External ID, Canonical URL |
+
+## URL variables
+
+A variable is a value that a link can take for the person who opens it: see [URL variables](page:concepts/url-variables). Select **Add variable** and fill in:
+
+| Option | What it is for |
+|---|---|
+| **Name**, **Key**, **Description** | The key is what a link writes between double braces, such as `{{course_shortname}}`. |
+| **Source** | **Moodle information**, **Custom course field**, **Custom profile field** or **Constant value**. |
+| **Source key or literal** | The value of Moodle (such as `user.lang`), the short name of the custom field, or the constant text. |
+| **Suggested parameter** | The name of the query parameter when a row of **URL variables** adds it without a name of its own. |
+| **Display order**, **Enabled** | The place of the variable in the lists, and whether links can use it. |
+
+![The dialog to add a URL variable, with its name, key, source and suggested parameter](asset:catalogue-variable.webp)
+
+> [!WARNING]
+> A link that uses a disabled or deleted variable gets it empty. Search the courses for its key before deleting it.

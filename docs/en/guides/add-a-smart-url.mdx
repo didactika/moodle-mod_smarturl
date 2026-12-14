@@ -1,0 +1,55 @@
+---
+title: Add or change a Smart URL
+summary: The sections of the activity form, from the link and its variables to the appearance, the details and the translations.
+order: 10
+---
+
+Add a Smart URL as any other activity: turn **Edit mode** on, select **Add an activity or resource** in a section and choose **Smart URL**. To change one, open its menu on the course page and select **Edit settings**. The form has the sections of every activity of Moodle, and these of its own:
+
+| Section | What it is for |
+|---|---|
+| **General** | The title, the link and the description. |
+| **Appearance** | How the activity looks on the course page and how the resource opens and shows. |
+| **URL variables** | Query parameters added to the link, with values of the course or of the learner. |
+| **Resource details** | The details that describe the resource, such as its author or its level. |
+| **Translations** | A translated title and description for each language. |
+
+## General
+
+![The General section of the form, with the title, the link and its button to choose a resource, and the description](asset:form-general-marked.webp)
+
+1. **Title**: the name of the activity on the course page.
+2. **Link**: the address of the resource. It can hold variables such as `{{course_shortname}}`: see [URL variables](page:concepts/url-variables). When a catalogue extension is enabled, **Choose a resource...** under the link copies the link of a resource of the catalogue: see [Choose a resource from a catalogue](page:guides/choose-a-resource).
+3. **Description**, with **Display description on course page**, the standard settings of Moodle. That checkbox is the one control of the description for every course layout.
+
+## Appearance
+
+![The Appearance section of the form, with the preview button, the course appearance, the resource viewer and the cover source](asset:form-appearance-marked.webp)
+
+1. **Preview appearance** opens the draft as it will look, before saving. See [Preview before saving](page:guides/preview).
+2. **Course appearance**: the **Course layout** (Link, Card or Image only), where the resource opens (**Open in**) and the **Details on the course page**. A card or an image adds its **Card width on the course page**, its **Image proportion** and **Show a play button over the image**, and a card **Show the title** and **Show the activity icon**. **Viewer window** and **External window** add **Pop-up width (px)** and **Pop-up height (px)**.
+3. **Resource viewer**: the **Viewer layout**, the **Details in the viewer**, the **Frame aspect ratio** of embedded resources and their **Duration (seconds)**. The last two are hidden when the viewer layout is **External link**.
+4. **Cover source**: where the cover comes from. **Uploaded image** adds a file picker, and **Image URL** a field for the address of the image.
+
+The form shows only the options that apply to the choices made. Every option is explained in [How a resource looks and opens](page:concepts/presentation).
+
+## URL variables
+
+![The URL variables section, with two rows that add parameters and the link preview below them](asset:form-variables.webp)
+
+Each row adds a query parameter to the link. Choose a variable, or **Fixed value** and its value, and give it a **Parameter name** or leave it empty to use the one the variable suggests. The plus button adds a row, and the bin removes it. The **Link preview** shows the whole link, with the parameters added and each variable in its place.
+
+## Resource details
+
+Choose a field, such as **Authors** or **Language**, and enter its **Value**. The plus button adds another row, and the bin removes it. The fields, their types and their categories are defined by the site: see [Resource details](page:guides/resource-details).
+
+## Translations
+
+Choose a language in **Language to edit** and enter the **Translated title** and **Translated description**. See [Translations](page:guides/translations).
+
+## The other sections
+
+**Common module settings**, **Restrict access** and **Completion conditions** are the ones of every activity. A Smart URL is complete when it is viewed, and [completion rule extensions](page:guides/extensions) add their own conditions.
+
+> [!NOTE]
+> A part of the form can show read-only. Editing is split by area (the title and the cover, the link, the appearance, the details, the completion and the restrictions), each with its own capability, and an integration can freeze the link. See [Settings and capabilities](page:reference/settings-and-capabilities#capabilities).

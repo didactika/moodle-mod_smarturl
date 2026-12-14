@@ -1,0 +1,20 @@
+---
+title: Elegir un recurso de un catálogo
+summary: Rellene el enlace de una Smart URL a partir de un catálogo de recursos, como las actividades URL del curso, en lugar de copiarlo a mano.
+order: 15
+---
+
+Si hay algún [catálogo de recursos](page:guides/extensions) activado, como [Course links](https://github.com/didactika/moodle-smarturlsource_courseurls), el formulario de una Smart URL muestra el botón **Elegir un recurso...** debajo del **Enlace**. Funciona como el selector de archivos de Moodle, pero en lugar de repositorios muestra catálogos.
+
+<Steps>
+1. Debajo de **Enlace**, seleccione **Elegir un recurso...**.
+2. Elija un catálogo en la columna de la izquierda. Se cargan sus recursos, con su enlace y su descripción.
+3. Escriba en **Buscar recursos** para filtrar la lista.
+4. Elija un recurso.
+</Steps>
+
+<Screenshot src="asset:catalogue-picker.webp" alt="La ventana para elegir un recurso, con los catálogos a la izquierda y las actividades URL del curso, con sus enlaces y descripciones, a la derecha" caption="La ventana para elegir un recurso: los catálogos a la izquierda y los recursos del catálogo elegido." url="/course/modedit.php" />
+
+El enlace del recurso se copia en **Enlace** y, si el título está vacío, su nombre se copia en **Título**. La Smart URL guarda su propia copia y no queda vinculada al recurso: si después el recurso cambia o se elimina, la Smart URL no se ve afectada.
+
+El botón solo aparece si hay al menos un catálogo activado y usted tiene permiso para editar el enlace.

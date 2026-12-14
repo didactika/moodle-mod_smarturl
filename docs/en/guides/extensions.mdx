@@ -1,0 +1,27 @@
+---
+title: Extensions
+summary: The four kinds of extension of Smart URL, and how to enable, disable and configure the installed ones.
+order: 70
+---
+
+Extensions are Moodle plugins installed inside Smart URL. Each kind adds one thing:
+
+| Kind | Folder inside `mod/smarturl` | Adds | Example |
+|---|---|---|---|
+| **Players** | `media/player/<name>` | A player for a kind of media | [Player for YouTube](https://github.com/didactika/moodle-smarturlplayer_youtube), [Bunny Stream player](https://github.com/didactika/moodle-smarturlplayer_bunny) |
+| **Metadata types** | `metadata/type/<name>` | A type of resource field | [Bibliographic identifiers](https://github.com/didactika/moodle-smarturlmeta_identifier) (ISBN) |
+| **Resource catalogues** | `catalogue/source/<name>` | Resources to choose from with **Choose a resource...** in the form | [Course links](https://github.com/didactika/moodle-smarturlsource_courseurls) |
+| **Completion rules** | `completion/rule/<name>` | A completion condition | |
+
+Install them as any other plugin, from the release that matches your Moodle (see [Installation](page:getting-started/installation#extensions)).
+
+## Manage the installed extensions
+
+Open **Site administration > Plugins > Activity modules > Smart URL > Extensions**. The page lists the installed extensions of each kind.
+
+<Screenshot src="asset:extensions.webp" alt="The Extensions page of Smart URL, with a table for each kind of extension, a switch to enable each one and a button to open its settings" caption="The installed extensions, each with its switch and, when it has them, its settings." url="/mod/smarturl/plugins.php" />
+
+- The switch enables or disables an extension. A disabled extension stops at once: a player is no longer used, a field type is no longer offered nor checked, a catalogue is no longer listed and a completion rule is no longer offered.
+- The cog opens the settings of the extension. It is shown only for an extension that has settings.
+
+To uninstall an extension, use **Site administration > Plugins > Plugins overview**, as for any other plugin.
