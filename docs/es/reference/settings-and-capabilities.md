@@ -24,9 +24,9 @@ Estos valores solo se preseleccionan en las actividades nuevas: el profesor pued
 
 ## Capacidades
 
-La edición está dividida por áreas, de modo que se puede impedir que un rol, o una integración que gestiona la actividad, cambie solo una parte. Las partes del formulario cuya capacidad esté prohibida en la actividad se muestran en modo de solo lectura.
+La edición está dividida en áreas. Así se puede impedir que un rol, o una integración que gestiona la actividad, cambie una parte concreta. Las partes del formulario cuya capacidad esté prohibida en la actividad aparecen en modo de solo lectura.
 
-| Capacidad | Contexto | Roles por defecto | Permite |
+| Capacidad | Contexto | Quién la tiene por defecto | Qué permite |
 |---|---|---|---|
 | `mod/smarturl:view` | Actividad | Invitado, Usuario identificado, Estudiante, Profesor sin permiso de edición, Profesor, Gestor | Abrir una Smart URL |
 | `mod/smarturl:addinstance` | Curso | Profesor, Gestor | Añadir una Smart URL |
@@ -42,10 +42,10 @@ La edición está dividida por áreas, de modo que se puede impedir que un rol, 
 | `mod/smarturl:manageschema` | Sistema | Gestor | Gestionar las categorías, los campos del recurso y las variables de URL |
 | `mod/smarturl:manageexternal` | Sistema | Gestor | Gestionar Smart URL mediante los servicios web |
 
-Una integración que gestiona una actividad también puede bloquear campos del formulario mediante la función `coursemodule_standard_elements`: si `externalurl` está bloqueado, el enlace y sus variables de URL aparecen en modo de solo lectura.
+Una integración que gestiona una actividad también puede bloquear campos del formulario con la función `coursemodule_standard_elements`. Si `externalurl` está bloqueado, el enlace y sus variables de URL aparecen en modo de solo lectura.
 
 ## Finalización, copias de seguridad y privacidad
 
 - **Finalización:** una Smart URL se marca como completada al verla, igual que la actividad URL. Las [extensiones de reglas de finalización](page:guides/extensions) añaden otras condiciones.
-- **Copia de seguridad y restauración:** la copia de seguridad de una actividad incluye su enlace, su apariencia, sus traducciones, su portada y sus detalles, además de los datos de sus extensiones de reglas de finalización. Los detalles se guardan asociados a la clave de su campo. El catálogo del sitio no se incluye en la copia: para restaurar en otro sitio, cree allí los campos y las variables con las mismas claves.
+- **Copia de seguridad y restauración:** la copia de seguridad de una actividad incluye su enlace, su apariencia, sus traducciones, su portada y sus detalles, además de los datos de sus extensiones de reglas de finalización. Los detalles se guardan junto con la clave de su campo. El catálogo del sitio no se incluye en la copia: para restaurar en otro sitio, cree allí los campos y las variables con las mismas claves.
 - **Privacidad:** Smart URL no almacena datos personales. Implementa la API de privacidad de Moodle y declara los datos del usuario que las [variables de URL](page:concepts/url-variables) envían a sitios externos.
