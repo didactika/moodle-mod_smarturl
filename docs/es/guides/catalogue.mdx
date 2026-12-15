@@ -4,11 +4,11 @@ summary: Defina las categorías y los campos que describen los recursos del siti
 order: 60
 ---
 
-El catálogo de Smart URL es común a todo el sitio. Para abrirlo, vaya a **Administración del sitio > Extensiones > Módulos de actividad > Smart URL > Configuración**; necesita la capacidad `mod/smarturl:manageschema`, que por defecto tiene el rol de gestor. La página tiene tres pestañas.
+El catálogo de Smart URL es común a todo el sitio. Para abrirlo, vaya a **Administración del sitio > Extensiones > Módulos de actividad > Smart URL > Configuración**. Necesita la capacidad `mod/smarturl:manageschema`, que por defecto tiene el rol Gestor. La página tiene tres pestañas.
 
 <Screenshot src="asset:catalogue-fields-marked.webp" alt="La pestaña de campos del recurso en la configuración de Smart URL, con las pestañas marcadas con el 1, la búsqueda y los filtros con el 2, la lista con el 3 y el botón para añadir un campo con el 4" caption="El catálogo: pestañas (1), búsqueda y filtros (2), lista (3) y botón para añadir (4)." url="/mod/smarturl/admin.php" />
 
-Las listas se filtran a medida que escribe, permiten ver todas las filas, solo las activadas o solo las desactivadas, y se muestran por páginas. El botón de la parte superior añade una categoría, un campo o una variable, según la pestaña. En cada fila, el lápiz abre la edición, la casilla **Activado** de **Opciones** la activa o la desactiva, y la papelera la elimina.
+Las listas se filtran a medida que escribe y se muestran por páginas. Puede ver todas las filas, solo las activadas o solo las desactivadas. El botón de la parte superior añade una categoría, un campo o una variable, según la pestaña. En cada fila, el lápiz abre la edición, la casilla **Activado** de **Opciones** activa o desactiva la fila, y la papelera la elimina.
 
 > [!TIP]
 > **Mejor desactivar que eliminar.** Un campo o una variable desactivados conservan su configuración y los valores guardados, y se pueden volver a activar. Si los elimina, se borran.
@@ -19,17 +19,17 @@ Las categorías agrupan los campos del recurso en el formulario de la actividad 
 
 ## Campos del recurso
 
-Cada campo describe un aspecto de los recursos. Seleccione **Añadir campo** y rellene:
+Cada campo describe un aspecto de los recursos. Seleccione **Añadir campo** y complete estas opciones:
 
 | Opción | Para qué sirve |
 |---|---|
-| **Nombre**, **Clave**, **Descripción** | Cómo se muestra el campo, y la clave que usan las integraciones y la opción **Elegir campos**. |
+| **Nombre**, **Clave**, **Descripción** | Cómo se muestra el campo. La clave es la que usan las integraciones y la opción **Elegir campos**. |
 | **Categoría** | El grupo en el que aparece. |
 | **Tipo de campo** | Texto, Texto largo, Número, Fecha, Duración, Sí o no, Dirección web, Lista, Etiquetas, Insignia o Datos estructurados, además de los tipos que añadan las [extensiones de tipo de metadatos](page:guides/extensions). |
-| **Prioridad de visualización** | Los campos **Destacado** se muestran por defecto en la página del curso; los **Normal**, solo en la página de la actividad y en el visor; y los **Oculto**, en ninguna parte. |
+| **Prioridad de visualización** | Los campos **Destacado** se muestran por defecto en la página del curso. Los **Normal**, solo en la página de la actividad y en el visor. Los **Oculto** no se muestran en ninguna parte. |
 | **Se puede buscar**, **Filtrable** | Marcan el campo para los sistemas que leen los detalles a través de los [servicios web](page:reference/web-services), como un buscador de recursos. Smart URL no los usa. |
 
-Al instalarse, el plugin crea catorce campos con nombre en inglés, que puede cambiar:
+Al instalarse, el plugin crea estos catorce campos, con el nombre en inglés. Puede cambiarles el nombre.
 
 | Categoría | Campos |
 |---|---|
@@ -40,7 +40,7 @@ Al instalarse, el plugin crea catorce campos con nombre en inglés, que puede ca
 
 ## Variables de URL
 
-Una variable es un dato que un enlace puede incorporar según quién lo abra: consulte [Variables de URL](page:concepts/url-variables). Seleccione **Añadir variable** y rellene:
+Una variable es un dato que se añade al enlace según quién lo abre (consulte [Variables de URL](page:concepts/url-variables)). Seleccione **Añadir variable** y complete estas opciones:
 
 | Opción | Para qué sirve |
 |---|---|
@@ -53,4 +53,4 @@ Una variable es un dato que un enlace puede incorporar según quién lo abra: co
 ![La ventana para añadir una variable de URL, con su nombre, su clave, su origen y su parámetro sugerido](asset:catalogue-variable.webp)
 
 > [!WARNING]
-> Si un enlace usa una variable desactivada o eliminada, la recibe vacía. Antes de eliminar una variable, compruebe si algún curso usa su clave.
+> Si un enlace usa una variable desactivada o eliminada, esa parte del enlace queda vacía. Antes de eliminar una variable, compruebe si algún curso usa su clave.

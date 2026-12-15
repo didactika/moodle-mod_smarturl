@@ -9,7 +9,7 @@ El plugin instala un servicio externo, **Smart URL External API** (`mod_smarturl
 | Función | Tipo | Qué hace |
 |---|---|---|
 | `mod_smarturl_get_editor_context` | lectura | Devuelve en una sola llamada el catálogo que necesita un editor: categorías, campos y variables. |
-| `mod_smarturl_get_instances` | lectura | Devuelve Smart URL y, si se pide, un resumen ligero de sus detalles. |
+| `mod_smarturl_get_instances` | lectura | Devuelve Smart URL y, si se pide, un resumen breve de sus detalles. |
 | `mod_smarturl_save_instances` | escritura | Crea o actualiza un lote de recursos completos y devuelve el resultado de cada uno. |
 | `mod_smarturl_create_instances` | escritura | Crea Smart URL con sus restricciones, parámetros, detalles, presentación y traducciones. |
 | `mod_smarturl_update_instances` | escritura | Actualiza Smart URL existentes. |
@@ -27,9 +27,9 @@ curl -X POST "https://yourmoodle.example.com/webservice/rest/server.php" \
 
 ## Reglas
 
-- **El número de identificación es la referencia de una integración.** Si ya existe una actividad con ese número de identificación, `create_instances` la devuelve en lugar de crear otra, así que se puede repetir una llamada sin riesgo de duplicados.
+- **Las integraciones identifican las actividades por su número de identificación.** Si ya existe una actividad con ese número, `create_instances` la devuelve en lugar de crear otra, así que una llamada se puede repetir sin crear duplicados.
 - **Restricciones estándar.** Las funciones reciben y devuelven la `availability` estándar del módulo de curso, en formato JSON.
-- **Sin mecanismos de control propios.** Smart URL no guarda bloqueos ni políticas propias. Una integración que gestiona una actividad usa los mecanismos de Moodle: el número de identificación del módulo de curso, sus restricciones, las capacidades y los campos del formulario bloqueados con la función `coursemodule_standard_elements`. Si `externalurl` está bloqueado, el enlace aparece en modo de solo lectura en el formulario.
+- **Solo mecanismos de Moodle.** Smart URL no guarda bloqueos ni políticas propias. Una integración que gestiona una actividad usa lo que ofrece Moodle: el número de identificación del módulo de curso, sus restricciones, las capacidades y los campos del formulario bloqueados con la función `coursemodule_standard_elements`. Si `externalurl` está bloqueado, el enlace aparece en modo de solo lectura en el formulario.
 
 ## Presentación
 
@@ -48,4 +48,4 @@ Las funciones de escritura reciben la apariencia de un recurso en el objeto JSON
 | `cardwidth` | Ancho de una tarjeta o imagen en la página del curso, en %: `100`, `75`, `66`, `50`, `33` o `25` | `100` |
 | `coverratio` | `ORIGINAL`, `2:1`, `16:9`, `4:3`, `1:1` o `21:9` | `2:1` |
 
-Los valores de `course`, `launch`, `viewer` y `poster` corresponden a las opciones descritas en [Cómo se ve y se abre un recurso](page:concepts/presentation). La descripción se muestra en la página del curso si el `showdescription` estándar del módulo de curso está activado. `deferred` no aparece en el formulario: cada actividad conserva el valor que tenga, y una integración puede seguir fijándolo.
+Los valores de `course`, `launch`, `viewer` y `poster` corresponden a las opciones descritas en [Cómo se ve y se abre un recurso](page:concepts/presentation). La descripción se muestra en la página del curso si está activado el campo estándar `showdescription` del módulo de curso. `deferred` no aparece en el formulario: cada actividad conserva su valor, y una integración puede cambiarlo.
