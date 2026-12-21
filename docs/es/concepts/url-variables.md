@@ -4,7 +4,7 @@ summary: Cómo el enlace de una Smart URL incorpora datos del curso, del usuario
 order: 20
 ---
 
-Una variable de URL es un dato que cambia según el curso o la persona que abre el recurso, como el nombre corto del curso o el idioma del usuario. Al usar variables en un enlace, cada estudiante abre una dirección adaptada a él: una biblioteca que muestra la bibliografía de su curso, una plataforma que lo identifica por su número de identificación, un sitio en su idioma.
+Una variable de URL es un dato que cambia según el curso o la persona que abre el recurso, como el nombre corto del curso o el idioma del usuario. Con variables en el enlace, cada estudiante abre una dirección adaptada a él: la bibliografía de su curso en la biblioteca, una plataforma que lo reconoce por su número de identificación o un sitio en su idioma.
 
 ```text
 https://library.example.org/course/{{course_shortname}}/reading-list?lang={{user_lang}}
@@ -16,10 +16,10 @@ Para un estudiante del curso `HIST101` que usa Moodle en español, ese enlace ab
 
 Puede combinar las dos en un mismo enlace.
 
-- **Dentro de la dirección:** `{{clave}}` se sustituye por el valor de la variable, codificado para URL. Si la clave no corresponde a ninguna variable, se sustituye por una cadena vacía.
-- **Como parámetro:** cada fila de **Variables de URL**, debajo del enlace, añade un parámetro a la consulta con el valor de una variable o con un **Valor fijo**. El parámetro toma el **Parámetro sugerido** de la variable, salvo que la fila indique otro en **Nombre del parámetro**.
+- **Dentro de la dirección:** `{{clave}}` se sustituye por el valor de la variable, ya codificado para la URL. Si la clave no corresponde a ninguna variable, se elimina del enlace.
+- **Como parámetro:** cada fila de **Variables de URL** (debajo del enlace) añade un parámetro de consulta con el valor de una variable o con un **Valor fijo**. El parámetro se llama como el **Parámetro sugerido** de la variable, salvo que la fila indique otro nombre en **Nombre del parámetro**.
 
-La **Vista previa del enlace**, debajo de las filas, muestra el enlace completo con cada variable en su lugar, y la [Vista previa](page:guides/preview) muestra el recurso tal como lo vería un estudiante.
+Debajo de las filas, la **Vista previa del enlace** muestra el enlace completo con el valor de cada variable. La [Vista previa](page:guides/preview) muestra el recurso tal como lo vería un estudiante.
 
 ## De dónde sale el valor de una variable
 
@@ -51,9 +51,9 @@ Los datos disponibles en **Datos de Moodle** son:
 | `site.url` | `site_url` | `campus` |
 | `site.shortname` | | |
 
-`course.lang` es el idioma forzado en el curso o, si el curso no fuerza ninguno, el idioma actual. `user.roles` contiene los nombres cortos de los roles del usuario en la actividad, separados por comas. Para usar los datos que no tienen variable instalada, [añada una variable](page:guides/catalogue#variables-de-url).
+`course.lang` es el idioma forzado en el curso o, si el curso no fuerza ninguno, el idioma actual. `user.roles` son los nombres cortos de los roles del usuario en la actividad, separados por comas. Para usar un dato que no tiene variable instalada, [añada una variable](page:guides/catalogue#variables-de-url).
 
-Si una variable está desactivada o su valor está vacío (un curso sin número de identificación, un usuario con un campo del perfil sin rellenar), el sitio la recibe vacía.
+Si una variable está desactivada o no tiene valor (por ejemplo, un curso sin número de identificación o un campo del perfil sin rellenar), el sitio externo la recibe vacía.
 
 > [!WARNING]
-> Las variables con datos del usuario, como el correo, el nombre de usuario o un campo del perfil, se envían al sitio externo dentro de la dirección. Smart URL no las almacena, y así lo indica su declaración de privacidad, pero úselas solo con sitios que deban recibir esos datos.
+> Las variables con datos del usuario, como el correo, el nombre de usuario o un campo del perfil, se envían al sitio externo dentro de la dirección. Smart URL no las almacena, como indica su declaración de privacidad. Aun así, úselas solo con sitios que deban recibir esos datos.
