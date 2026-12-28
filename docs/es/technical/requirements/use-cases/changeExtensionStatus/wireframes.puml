@@ -1,0 +1,10 @@
+@startsalt
+{+
+  <b>Extensiones
+  ..
+  {#
+    Extensión | Activada | Ajustes
+    ... | [X] | [Ajustes]
+  }
+}
+@endsalt

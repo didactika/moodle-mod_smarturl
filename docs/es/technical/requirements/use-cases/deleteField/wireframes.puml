@@ -1,0 +1,8 @@
+@startsalt
+{+
+  <b>Eliminar campo
+  ..
+  Confirma la eliminación
+  [Eliminar] | [Cancelar]
+}
+@endsalt

@@ -1,0 +1,24 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+skinparam sequenceMessageAlign left
+
+actor "Extensión" as A
+participant "field_types" as p_field_types
+participant "smarturlmeta" as p_smarturlmeta
+participant "metadata_repository" as p_metadata_repository
+
+p_field_types -> p_smarturlmeta : get_enabled_plugins()
+p_field_types -> A : key(), label()
+p_metadata_repository -> p_field_types : normalise()
+p_field_types -> A : normalise(value)
+A --> p_field_types : value
+opt A1 clave mala
+  p_field_types --> A : El tipo se ignora.
+end
+opt A2 rechazado
+  p_field_types --> A : El guardado falla.
+end
+
+@enduml

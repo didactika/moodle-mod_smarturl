@@ -1,0 +1,27 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+skinparam sequenceMessageAlign left
+
+actor "Participante" as A
+participant "go.php" as p_go_php
+participant "viewer_data" as p_viewer_data
+participant "url_resolver" as p_url_resolver
+participant "lib" as p_lib
+participant "resource_opened" as p_resource_opened
+
+A -> p_go_php : id
+p_go_php -> p_viewer_data : target()
+p_viewer_data -> p_url_resolver : resolve()
+p_go_php -> p_lib : smarturl_view()
+p_go_php -> p_resource_opened : trigger()
+p_go_php --> A : redirect
+opt A1 sin acceso
+  p_go_php --> A : Moodle deniega la petición.
+end
+opt A2 desde el visor
+  p_go_php --> A : Registra resource_opened sin\nuna segunda vista.
+end
+
+@enduml

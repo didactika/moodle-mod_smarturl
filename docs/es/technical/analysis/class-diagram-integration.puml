@@ -1,0 +1,45 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 12
+skinparam ranksep 40
+left to right direction
+
+boundary ReadEditorContextApi
+boundary ResolveLinkApi
+boundary CreateSmartUrlsByServiceApi
+boundary SaveSmartUrlBatchApi
+boundary ListSmartUrlsByServiceApi
+boundary UpdateSmartUrlsByServiceApi
+boundary DeleteSmartUrlsByServiceApi
+boundary SetResourceDetailsApi
+boundary SearchResourceDetailsApi
+control ResourceFieldController
+control UrlVariableController
+control SmartUrlController
+control MetadataValueController
+entity ResourceField
+entity UrlVariable
+entity ParameterBinding
+entity SmartUrl
+entity MetadataValue
+
+ReadEditorContextApi --> ResourceFieldController
+ResourceFieldController --> ResourceField
+ReadEditorContextApi --> UrlVariableController
+UrlVariableController --> UrlVariable
+ResolveLinkApi --> SmartUrlController
+SmartUrlController --> UrlVariable
+SmartUrlController --> ParameterBinding
+CreateSmartUrlsByServiceApi --> SmartUrlController
+SmartUrlController --> SmartUrl
+SmartUrlController --> MetadataValueController
+MetadataValueController --> MetadataValue
+SaveSmartUrlBatchApi --> SmartUrlController
+ListSmartUrlsByServiceApi --> SmartUrlController
+UpdateSmartUrlsByServiceApi --> SmartUrlController
+DeleteSmartUrlsByServiceApi --> SmartUrlController
+SetResourceDetailsApi --> MetadataValueController
+MetadataValueController --> ResourceField
+SearchResourceDetailsApi --> MetadataValueController
+@enduml

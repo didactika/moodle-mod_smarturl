@@ -1,0 +1,23 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 50
+skinparam ranksep 50
+top to bottom direction
+
+state "editSmartUrl" as editSmartUrl {
+  state "Activity" as S0
+  state "Filled form" as S1
+  state "Activity changed" as S2
+  [*] -down[bold]-> S0
+  S0 -down[bold]-> S1 : Teacher: Opens the settings of the\nactivity.
+  S1 -down[bold]-> S2 : Teacher: Changes values, such as\nthe name or the link, and saves.
+  S1 -[dashed]-> S1 : error: [invalid link] A1
+  state "Retired" as VA2
+  S1 -down-> VA2 : A2
+  VA2 -down-> S2
+  S2 -down[bold]-> [*]
+}
+
+@enduml

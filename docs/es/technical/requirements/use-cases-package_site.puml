@@ -1,0 +1,25 @@
+@startuml
+' generated (index); edit the use-case cards, not this file
+!theme plain
+skinparam linetype polyline
+left to right direction
+
+actor "Administrador" as A_Administrator
+
+rectangle "mod_smarturl" {
+  package "Sitio" {
+    usecase "Fijar los valores de presentación" as UC_setDisplayDefaults
+    usecase "Activar o desactivar una extensión" as UC_changeExtensionStatus
+    usecase "Migrar actividades URL" as UC_migrateUrlActivities
+  }
+}
+
+A_Administrator --> UC_setDisplayDefaults
+A_Administrator --> UC_changeExtensionStatus
+A_Administrator --> UC_migrateUrlActivities
+
+legend
+  No dibujados: 36 casos de uso de otros paquetes
+end legend
+
+@enduml

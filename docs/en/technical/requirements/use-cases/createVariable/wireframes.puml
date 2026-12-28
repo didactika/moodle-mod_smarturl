@@ -1,0 +1,12 @@
+@startsalt
+{+
+  <b>New variable
+  ..
+  Key | "            "
+  Name | "            "
+  Source | ^Moodle value^
+  Value | ^User ID^
+  [X] Enabled
+  [Save] | [Cancel]
+}
+@endsalt

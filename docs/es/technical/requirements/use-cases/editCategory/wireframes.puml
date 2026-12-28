@@ -1,0 +1,10 @@
+@startsalt
+{+
+  <b>Editar categoría
+  ..
+  Nombre | "            "
+  [X] Activado
+  Orden | "0 "
+  [Guardar] | [Cancelar]
+}
+@endsalt

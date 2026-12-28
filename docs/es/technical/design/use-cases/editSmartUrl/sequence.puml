@@ -1,0 +1,30 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+skinparam sequenceMessageAlign left
+
+actor "Profesorado" as A
+participant "mod_form" as p_mod_form
+participant "field_access" as p_field_access
+participant "lib" as p_lib
+participant "presentation" as p_presentation
+participant "metadata_repository" as p_metadata_repository
+
+A -> p_mod_form : ajustes
+p_mod_form -> p_field_access : can_edit()
+p_mod_form --> A : formulario
+A -> p_mod_form : cambios
+p_mod_form -> p_lib : smarturl_update_instance()
+p_lib -> p_field_access : can_edit()
+p_lib -> p_presentation : from_submission()
+p_lib -> p_metadata_repository : replace_for_instance()
+p_lib --> A : página del curso
+opt A1 enlace no válido
+  p_mod_form --> A : Muestra el error en el\ncampo.
+end
+opt A2 retirado
+  p_mod_form --> A : El formulario avisa; al\nguardar se publica con carga\na petición.
+end
+
+@enduml

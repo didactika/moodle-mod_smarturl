@@ -1,0 +1,21 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+skinparam sequenceMessageAlign left
+
+actor "Extension" as A
+participant "mod_form" as p_mod_form
+participant "rule_registry" as p_rule_registry
+participant "custom_completion" as p_custom_completion
+
+p_mod_form -> p_rule_registry : providers()
+p_rule_registry -> A : collect_completion_rules
+p_custom_completion -> p_rule_registry : providers()
+p_custom_completion -> A : get_state()
+p_custom_completion -> A : evaluate_completion_rule
+opt A1 unknown rule
+  p_mod_form --> A : The hook may answer; without\nanswer it is incomplete.
+end
+
+@enduml

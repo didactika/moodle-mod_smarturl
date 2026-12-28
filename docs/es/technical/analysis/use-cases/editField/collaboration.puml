@@ -1,0 +1,25 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 40
+skinparam ranksep 50
+top to bottom direction
+
+actor "Administrador" as a
+package "Catálogo" as pkg {
+  rectangle "Vista" <<viewLayer>> {
+    boundary "EditFieldView" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control ResourceFieldController
+  }
+  rectangle "Modelo" <<modelLayer>> {
+    entity ResourceField
+  }
+}
+
+a -down-> view : 1: guarda el diálogo
+view -down-> ResourceFieldController : 2: saveField(data)
+ResourceFieldController -down-> ResourceField : 3: save()
+
+@enduml

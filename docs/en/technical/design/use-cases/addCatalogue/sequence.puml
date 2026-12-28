@@ -1,0 +1,18 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+skinparam sequenceMessageAlign left
+
+actor "Extension" as A
+participant "catalogue" as p_catalogue
+participant "smarturlsource" as p_smarturlsource
+
+p_catalogue -> p_smarturlsource : get_enabled_plugins()
+p_catalogue -> A : resources(context)
+A --> p_catalogue : title, url,\ndescription
+opt A1 dropped
+  p_catalogue --> A : It is left out.
+end
+
+@enduml

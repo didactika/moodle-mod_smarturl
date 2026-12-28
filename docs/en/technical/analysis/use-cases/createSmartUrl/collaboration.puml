@@ -1,0 +1,31 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 40
+skinparam ranksep 50
+top to bottom direction
+
+actor "Teacher" as a
+package "Authoring" as pkg {
+  rectangle "View" <<viewLayer>> {
+    boundary "CreateSmartUrlView" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control SmartUrlController
+    control MetadataValueController
+  }
+  rectangle "Model" <<modelLayer>> {
+    entity SmartUrl
+    entity Presentation
+    entity MetadataValue
+  }
+}
+
+a -down-> view : 1: fills in the form
+view -down-> SmartUrlController : 2: create(data)
+SmartUrlController -down-> SmartUrl : 3: save()
+SmartUrlController -down-> Presentation : 4: fromSubmission(data)
+SmartUrlController -down-> MetadataValueController : 5: replace(entries)
+MetadataValueController -down-> MetadataValue : 6: normalise()
+
+@enduml

@@ -1,0 +1,20 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 50
+skinparam ranksep 50
+top to bottom direction
+
+state "restoreSmartUrl" as restoreSmartUrl {
+  state "Archivo de copia" as S0
+  state "Actividad restaurada" as S1
+  [*] -down[bold]-> S0
+  S0 -down[bold]-> S1 : Profesorado: Restaura la copia.
+  state "Campo desconocido" as VA1
+  S0 -down-> VA1 : A1
+  VA1 -down-> S1
+  S1 -down[bold]-> [*]
+}
+
+@enduml

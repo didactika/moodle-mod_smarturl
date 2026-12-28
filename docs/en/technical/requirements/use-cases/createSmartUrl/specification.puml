@@ -1,0 +1,21 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 50
+skinparam ranksep 50
+top to bottom direction
+
+state "createSmartUrl" as createSmartUrl {
+  state "Course in edit mode" as S0
+  state "Empty form" as S1
+  state "Activity created" as S2
+  [*] -down[bold]-> S0
+  S0 -down[bold]-> S1 : Teacher: Adds an activity of type\nSmart URL.
+  S1 -down[bold]-> S2 : Teacher: Fills in title and link,\nand what else is wanted, and\nsaves.
+  S1 -[dashed]-> S1 : error: [invalid link] A1
+  S1 -right[dashed]-> [*] : error: [invalid detail] A2
+  S2 -down[bold]-> [*]
+}
+
+@enduml

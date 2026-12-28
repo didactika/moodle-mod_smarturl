@@ -1,0 +1,33 @@
+@startuml
+' generated (index); edit the use-case cards, not this file
+!theme plain
+skinparam linetype polyline
+left to right direction
+
+actor "Profesorado" as A_Teacher
+
+rectangle "mod_smarturl" {
+  package "Edición" {
+    usecase "Añadir una Smart URL" as UC_createSmartUrl
+    usecase "Cambiar una Smart URL" as UC_editSmartUrl
+    usecase "Eliminar una Smart URL" as UC_deleteSmartUrl
+    usecase "Ver una Smart URL antes de guardarla" as UC_previewSmartUrl
+    usecase "Elegir el enlace de un catálogo" as UC_chooseCatalogueResource
+    usecase "Duplicar una Smart URL" as UC_duplicateSmartUrl
+    usecase "Restaurar una Smart URL de una copia de seguridad" as UC_restoreSmartUrl
+  }
+}
+
+A_Teacher --> UC_createSmartUrl
+A_Teacher --> UC_editSmartUrl
+A_Teacher --> UC_deleteSmartUrl
+A_Teacher --> UC_previewSmartUrl
+A_Teacher --> UC_chooseCatalogueResource
+A_Teacher --> UC_duplicateSmartUrl
+A_Teacher --> UC_restoreSmartUrl
+
+legend
+  No dibujados: 32 casos de uso de otros actores
+end legend
+
+@enduml

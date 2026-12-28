@@ -1,0 +1,90 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty members
+hide circle
+skinparam nodesep 40
+skinparam ranksep 60
+top to bottom direction
+
+entity "smarturl" as smarturl {
+  * id : int <<PK>>
+  --
+  * course : int <<FK>>
+  * name : char(255)
+  intro : text
+  * introformat : int
+  * externalurl : text
+  * display_mode : char(20)
+  * popup_width : int
+  * popup_height : int
+  * aspect_ratio : char(16)
+  * show_description : int
+  thumbnail_url : text
+  duration_seconds : int
+  presentation_json : text
+  translations_json : text
+  parameters_json : text
+  completion_custom_json : text
+  * timemodified : int
+}
+
+entity "smarturl_param_def" as smarturl_param_def {
+  * id : int <<PK>>
+  --
+  * shortname : char(64)
+  * name : char(255)
+  description : text
+  * source_type : char(32)
+  * source_key : char(128)
+  default_query_param : char(64)
+  * enabled : int
+  * sortorder : int
+  * timecreated : int
+  * timemodified : int
+}
+
+entity "smarturl_meta_category" as smarturl_meta_category {
+  * id : int <<PK>>
+  --
+  * name : char(64)
+  * enabled : int
+  * sortorder : int
+}
+
+entity "smarturl_meta_type" as smarturl_meta_type {
+  * id : int <<PK>>
+  --
+  * shortname : char(64)
+  * name : char(255)
+  description : text
+  categoryid : int <<FK>>
+  * group_name : char(64)
+  * datatype : char(24)
+  icon : char(64)
+  * display_priority : char(16)
+  * searchable : int
+  * filterable : int
+  * enabled : int
+  * sortorder : int
+  * timecreated : int
+  * timemodified : int
+}
+
+entity "smarturl_meta_value" as smarturl_meta_value {
+  * id : int <<PK>>
+  --
+  * smarturlid : int <<FK>>
+  typeid : int <<FK>>
+  custom_key : char(128)
+  * archived : int
+  * value_text : text
+  * sortorder : int
+  * timemodified : int
+}
+
+smarturl ||--o{ smarturl_meta_value
+smarturl_meta_type ||--o{ smarturl_meta_value
+smarturl_meta_category ||--o{ smarturl_meta_type
+smarturl_param_def -[hidden]right- smarturl
+@enduml

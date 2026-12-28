@@ -1,0 +1,29 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 40
+skinparam ranksep 50
+top to bottom direction
+
+actor "Teacher" as a
+package "Authoring" as pkg {
+  rectangle "View" <<viewLayer>> {
+    boundary "RestoreSmartUrlView" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control SmartUrlController
+    control MetadataValueController
+  }
+  rectangle "Model" <<modelLayer>> {
+    entity SmartUrl
+    entity MetadataValue
+  }
+}
+
+a -down-> view : 1: restores
+view -down-> SmartUrlController : 2: restore(data)
+SmartUrlController -down-> SmartUrl : 3: create()
+SmartUrlController -down-> MetadataValueController : 4: replace(entries)
+MetadataValueController -down-> MetadataValue : 5: matchByKey()
+
+@enduml

@@ -1,0 +1,22 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+skinparam sequenceMessageAlign left
+
+actor "Teacher" as A
+participant "course" as p_course
+participant "backup" as p_backup
+participant "restore" as p_restore
+participant "metadata_repository" as p_metadata_repository
+
+A -> p_course : duplicate
+p_course -> p_backup : define_structure()
+p_course -> p_restore : process_smarturl()
+p_restore -> p_metadata_repository : replace_for_instance()
+p_course --> A : course page
+opt A1 archived
+  p_course --> A : It is copied as archived and\nstays hidden.
+end
+
+@enduml

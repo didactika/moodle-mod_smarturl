@@ -1,0 +1,18 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+skinparam sequenceMessageAlign left
+
+actor "External system" as A
+participant "get_instances" as p_get_instances
+participant "metadata_repository" as p_metadata_repository
+
+A -> p_get_instances : courseids[], page,\nperpage
+p_get_instances -> p_metadata_repository : for_instances()
+p_get_instances --> A : items, total,\nhasmore
+opt A1 empty
+  p_get_instances --> A : Returns an empty page.
+end
+
+@enduml

@@ -1,0 +1,24 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+skinparam sequenceMessageAlign left
+
+actor "Participante" as A
+participant "course" as p_course
+participant "lib" as p_lib
+participant "viewer_data" as p_viewer_data
+participant "course_preview" as p_course_preview
+participant "track_view" as p_track_view
+
+p_course -> p_lib : smarturl_cm_info_view()
+p_lib -> p_viewer_data : target()
+p_lib -> p_viewer_data : player_markup()
+p_lib --> A : página del curso
+A -> p_course_preview : abre
+p_course_preview -> p_track_view : cmid
+opt A1 sin destino
+  p_course --> A : No se muestra el control.
+end
+
+@enduml

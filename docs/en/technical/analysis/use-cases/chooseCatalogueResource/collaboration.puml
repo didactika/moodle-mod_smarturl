@@ -1,0 +1,25 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 40
+skinparam ranksep 50
+top to bottom direction
+
+actor "Teacher" as a
+package "Authoring" as pkg {
+  rectangle "View" <<viewLayer>> {
+    boundary "ChooseCatalogueResourceView" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control ExtensionController
+  }
+  rectangle "Model" <<modelLayer>> {
+    entity Extension
+  }
+}
+
+a -down-> view : 1: opens the catalogue
+view -down-> ExtensionController : 2: resources(course, catalogue)
+ExtensionController -down-> Extension : 3: resources(context)
+
+@enduml

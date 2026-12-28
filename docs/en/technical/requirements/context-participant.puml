@@ -1,0 +1,24 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 40
+skinparam ranksep 40
+top to bottom direction
+title Context - Participant
+
+state "COURSE_PAGE_SHOWN" as COURSE_PAGE_SHOWN
+state "SMARTURLS_LISTED" as SMARTURLS_LISTED
+state "RESOURCE_SHOWN" as RESOURCE_SHOWN
+state "RESOURCE_IN_COURSE" as RESOURCE_IN_COURSE
+state "DETAILS_SHOWN" as DETAILS_SHOWN
+state "SITE_OPEN" as SITE_OPEN
+
+[*] -down-> COURSE_PAGE_SHOWN
+COURSE_PAGE_SHOWN -down-> SMARTURLS_LISTED : openSmartUrls
+COURSE_PAGE_SHOWN -down-> RESOURCE_IN_COURSE : showResourceInCourse
+COURSE_PAGE_SHOWN -down-> DETAILS_SHOWN : openResourceDetails
+SMARTURLS_LISTED -down-> RESOURCE_SHOWN : openResource
+RESOURCE_SHOWN -down-> SITE_OPEN : openDestination
+SITE_OPEN -down-> [*]
+@enduml

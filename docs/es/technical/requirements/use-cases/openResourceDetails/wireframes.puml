@@ -1,0 +1,14 @@
+@startsalt
+{+
+  <b>Título de la actividad
+  ..
+  Descripción
+  ..
+  Categoría
+  {#
+    Campo | Valor
+    ... | ...
+  }
+  [Cerrar]
+}
+@endsalt

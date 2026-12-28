@@ -29,4 +29,4 @@ A value that does not fit its type stops the save with the error page **Invalid 
 
 ## Choose the details of one activity
 
-Under **Appearance**, **Details on the course page** and **Details in the viewer** offer **Use defaults**, **Hide details** and **Choose fields**. With **Choose fields**, write the field keys in **Fields in display order**, separated by commas.
+Under **Appearance**, **Details on the course page** and **Details in the viewer** offer **Use defaults**, **Hide details** and **Choose fields**. With **Choose fields**, select the fields in **Fields in display order**.

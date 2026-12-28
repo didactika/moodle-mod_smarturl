@@ -1,0 +1,8 @@
+@startsalt
+{+
+  <b>¿Eliminar actividad?
+  ..
+  Título de la actividad
+  [Eliminar] | [Cancelar]
+}
+@endsalt

@@ -32,5 +32,5 @@ La búsqueda de los [servicios web](page:reference/web-services) mira los campos
 ## Desactivar o eliminar
 
 - Un campo desactivado, o de una categoría desactivada, no se muestra. Sus valores guardados se conservan.
-- Eliminar un campo lo quita del catálogo. Los valores guardados permanecen y se muestran como datos personalizados, con el nombre de su clave.
+- Eliminar un campo lo quita del catálogo. Los valores guardados permanecen y se muestran como datos personalizados, con el nombre de su clave. Si el campo estaba desactivado, era **Oculto** o de una categoría desactivada, sus valores se archivan y siguen sin verse.
 - Al eliminar una categoría con campos se pide **Mover los campos a** otra categoría o **Conservar los campos inactivos**.

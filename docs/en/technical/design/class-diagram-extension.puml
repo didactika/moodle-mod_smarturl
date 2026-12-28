@@ -1,0 +1,39 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty members
+skinparam nodesep 14
+skinparam ranksep 50
+left to right direction
+
+interface player {
+  +describe(url)
+}
+interface field_type {
+  +key()
+  +label()
+  +normalise(value)
+}
+interface source {
+  +resources(context)
+}
+interface rule_provider {
+  +get_rule_key()
+  +extend_form()
+  +extract_config()
+  +get_state()
+  +get_description()
+}
+class resource_target
+class field_types
+class catalogue
+class rule_registry
+class collect_completion_rules <<hook>>
+class evaluate_completion_rule <<hook>>
+resource_target --> player
+field_types --> field_type
+catalogue --> source
+rule_registry --> rule_provider
+rule_registry --> collect_completion_rules
+rule_registry --> evaluate_completion_rule
+@enduml

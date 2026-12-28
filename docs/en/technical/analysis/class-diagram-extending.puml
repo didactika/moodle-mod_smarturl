@@ -1,0 +1,30 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 12
+skinparam ranksep 40
+left to right direction
+
+boundary AddPlayerApi
+boundary AddFieldTypeApi
+boundary AddCatalogueApi
+boundary AddCompletionRuleApi
+boundary ReuseAppearanceApi
+control ExtensionController
+entity SmartUrl
+entity ResourceField
+entity MetadataValue
+entity Extension
+entity Presentation
+
+AddPlayerApi --> ExtensionController
+ExtensionController --> SmartUrl
+AddFieldTypeApi --> ExtensionController
+ExtensionController --> ResourceField
+ExtensionController --> MetadataValue
+AddCatalogueApi --> ExtensionController
+ExtensionController --> Extension
+AddCompletionRuleApi --> ExtensionController
+ReuseAppearanceApi --> ExtensionController
+ExtensionController --> Presentation
+@enduml

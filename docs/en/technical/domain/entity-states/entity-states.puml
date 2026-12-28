@@ -1,0 +1,24 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 40
+skinparam ranksep 40
+top to bottom direction
+
+state "ResourceField" as ResourceField {
+  state "Enabled" as EnabledField
+  state "Disabled" as DisabledField
+  [*] -down-> EnabledField : createField
+  EnabledField -down-> DisabledField : editField
+  DisabledField -up-> EnabledField : editField
+  EnabledField -right-> [*] : deleteField
+  DisabledField -right-> [*] : deleteField
+}
+state "MetadataValue" as MetadataValue {
+  state "Current" as CurrentValue
+  state "Archived" as ArchivedValue
+  [*] -down-> CurrentValue : setResourceDetails
+  CurrentValue -down-> ArchivedValue : deleteField
+}
+@enduml

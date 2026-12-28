@@ -1,0 +1,21 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 50
+skinparam ranksep 50
+top to bottom direction
+
+state "saveSmartUrlBatch" as saveSmartUrlBatch {
+  state "Waiting" as S0
+  state "Results returned" as S1
+  [*] -down[bold]-> S0
+  S0 -down[bold]-> S1 : External system: Sends the items.
+  S0 -right[dashed]-> [*] : error: [too many] A1
+  state "Item error" as VA2
+  S0 -down-> VA2 : A2
+  VA2 -down-> S1
+  S1 -down[bold]-> [*]
+}
+
+@enduml

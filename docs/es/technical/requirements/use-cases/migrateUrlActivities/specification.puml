@@ -1,0 +1,21 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 50
+skinparam ranksep 50
+top to bottom direction
+
+state "migrateUrlActivities" as migrateUrlActivities {
+  state "Terminal" as S0
+  state "Informe impreso" as S1
+  [*] -down[bold]-> S0
+  S0 -down[bold]-> S1 : Administrador: Ejecuta el script\ncon un selector.
+  S0 -right[dashed]-> [*] : error: [sin selector] A1
+  state "Prueba" as VA2
+  S0 -down-> VA2 : A2
+  VA2 -down-> S1
+  S1 -down[bold]-> [*]
+}
+
+@enduml

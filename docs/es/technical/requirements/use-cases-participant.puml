@@ -1,0 +1,29 @@
+@startuml
+' generated (index); edit the use-case cards, not this file
+!theme plain
+skinparam linetype polyline
+left to right direction
+
+actor "Participante" as A_Participant
+
+rectangle "mod_smarturl" {
+  package "Consulta" {
+    usecase "Abrir un recurso" as UC_openResource
+    usecase "Abrir un recurso en su sitio" as UC_openDestination
+    usecase "Mostrar un recurso en la página del curso" as UC_showResourceInCourse
+    usecase "Leer los datos de un recurso en la página del curso" as UC_openResourceDetails
+    usecase "Ver las Smart URL de un curso" as UC_openSmartUrls
+  }
+}
+
+A_Participant --> UC_openResource
+A_Participant --> UC_openDestination
+A_Participant --> UC_showResourceInCourse
+A_Participant --> UC_openResourceDetails
+A_Participant --> UC_openSmartUrls
+
+legend
+  No dibujados: 34 casos de uso de otros actores
+end legend
+
+@enduml

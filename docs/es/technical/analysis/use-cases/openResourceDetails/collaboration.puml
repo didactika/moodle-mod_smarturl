@@ -1,0 +1,29 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 40
+skinparam ranksep 50
+top to bottom direction
+
+actor "Participante" as a
+package "Consulta" as pkg {
+  rectangle "Vista" <<viewLayer>> {
+    boundary "OpenResourceDetailsView" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control SmartUrlController
+  }
+  rectangle "Modelo" <<modelLayer>> {
+    entity MetadataValue
+    entity ResourceField
+    entity Category
+  }
+}
+
+a -down-> view : 1: pide los datos
+view -down-> SmartUrlController : 2: details(instance, fields)
+SmartUrlController -down-> MetadataValue : 3: select(coursefields)
+MetadataValue -down-> ResourceField : 4: priority()
+ResourceField -down-> Category : 5: group()
+
+@enduml

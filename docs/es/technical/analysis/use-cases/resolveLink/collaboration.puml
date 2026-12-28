@@ -1,0 +1,27 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 40
+skinparam ranksep 50
+top to bottom direction
+
+actor "Sistema externo" as a
+package "Integración" as pkg {
+  rectangle "Vista" <<viewLayer>> {
+    boundary "ResolveLinkApi" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control SmartUrlController
+  }
+  rectangle "Modelo" <<modelLayer>> {
+    entity UrlVariable
+    entity ParameterBinding
+  }
+}
+
+a -down-> view : 1: template, courseid, bindings
+view -down-> SmartUrlController : 2: resolve(template, course)
+SmartUrlController -down-> UrlVariable : 3: compute(user)
+SmartUrlController -down-> ParameterBinding : 4: append()
+
+@enduml

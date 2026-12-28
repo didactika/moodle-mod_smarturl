@@ -1,0 +1,20 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+skinparam sequenceMessageAlign left
+
+actor "Administrator" as A
+participant "plugins.php" as p_plugins_php
+participant "plugininfo" as p_plugininfo
+participant "config" as p_config
+
+A -> p_plugins_php : component,\nenabled, sesskey
+p_plugins_php -> p_plugininfo : enable_plugin()
+p_plugininfo -> p_config : set_config(),\nadd_to_config_log()
+p_plugins_php --> A : redirect
+opt A1 unknown component
+  p_plugins_php --> A : Shows the error of an\ninvalid plugin.
+end
+
+@enduml

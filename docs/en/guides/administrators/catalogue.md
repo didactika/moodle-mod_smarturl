@@ -32,5 +32,5 @@ This page is for site administrators. Open **Site administration > Plugins > Act
 ## Disable or delete
 
 - A disabled field, or a field of a disabled category, is not shown. Its stored values are kept.
-- Deleting a field removes it from the catalogue. Stored values remain and show as custom details, named after their key.
+- Deleting a field removes it from the catalogue. Stored values remain and show as custom details, named after their key. If the field was disabled, **Hidden** or in a disabled category, its values are archived and stay hidden.
 - Deleting a category with fields asks to **Move fields to** another category or to **Keep fields inactive**.

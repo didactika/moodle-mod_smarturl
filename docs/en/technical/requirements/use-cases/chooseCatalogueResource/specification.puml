@@ -1,0 +1,21 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 50
+skinparam ranksep 50
+top to bottom direction
+
+state "chooseCatalogueResource" as chooseCatalogueResource {
+  state "Activity form" as S0
+  state "Catalogue dialog" as S1
+  state "Link filled in" as S2
+  [*] -down[bold]-> S0
+  S0 -down[bold]-> S1 : Teacher: Selects the choose\nbutton.
+  S1 -down[bold]-> S2 : Teacher: Searches and selects a\nresource.
+  S0 -[dashed]-> S0 : error: [load error] A1
+  S1 -[dashed]-> S1 : error: [no match] A2
+  S2 -down[bold]-> [*]
+}
+
+@enduml

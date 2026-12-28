@@ -1,0 +1,54 @@
+---
+id: IMP
+status: draft
+origin: code
+sourceOfTruth: code
+---
+
+# Implementation
+
+[Code map](./code-map.md)
+
+A test marked as passing ran with the last automatic checks of the branch. A flow without an automated test is listed as not run.
+
+| ID | Use case | Code and tests |
+| --- | --- | --- |
+| UC-001 | Open a resource | [openResource](./use-cases/openResource/README.md) |
+| UC-002 | Open a resource on its site | [openDestination](./use-cases/openDestination/README.md) |
+| UC-003 | Show a resource inside the course page | [showResourceInCourse](./use-cases/showResourceInCourse/README.md) |
+| UC-004 | Read the details of a resource on the course page | [openResourceDetails](./use-cases/openResourceDetails/README.md) |
+| UC-005 | See the Smart URLs of a course | [openSmartUrls](./use-cases/openSmartUrls/README.md) |
+| UC-006 | Add a Smart URL | [createSmartUrl](./use-cases/createSmartUrl/README.md) |
+| UC-007 | Change a Smart URL | [editSmartUrl](./use-cases/editSmartUrl/README.md) |
+| UC-008 | Delete a Smart URL | [deleteSmartUrl](./use-cases/deleteSmartUrl/README.md) |
+| UC-009 | Preview a Smart URL before saving | [previewSmartUrl](./use-cases/previewSmartUrl/README.md) |
+| UC-010 | Choose the link from a catalogue | [chooseCatalogueResource](./use-cases/chooseCatalogueResource/README.md) |
+| UC-011 | Duplicate a Smart URL | [duplicateSmartUrl](./use-cases/duplicateSmartUrl/README.md) |
+| UC-012 | Restore a Smart URL from a backup | [restoreSmartUrl](./use-cases/restoreSmartUrl/README.md) |
+| UC-013 | Look through the catalogue of the site | [openCatalogue](./use-cases/openCatalogue/README.md) |
+| UC-014 | Add a category | [createCategory](./use-cases/createCategory/README.md) |
+| UC-015 | Change a category | [editCategory](./use-cases/editCategory/README.md) |
+| UC-016 | Delete a category | [deleteCategory](./use-cases/deleteCategory/README.md) |
+| UC-017 | Add a resource field | [createField](./use-cases/createField/README.md) |
+| UC-018 | Change a resource field | [editField](./use-cases/editField/README.md) |
+| UC-019 | Delete a resource field | [deleteField](./use-cases/deleteField/README.md) |
+| UC-020 | Add a URL variable | [createVariable](./use-cases/createVariable/README.md) |
+| UC-021 | Change a URL variable | [editVariable](./use-cases/editVariable/README.md) |
+| UC-022 | Delete a URL variable | [deleteVariable](./use-cases/deleteVariable/README.md) |
+| UC-023 | Set the display defaults | [setDisplayDefaults](./use-cases/setDisplayDefaults/README.md) |
+| UC-024 | Enable or disable an extension | [changeExtensionStatus](./use-cases/changeExtensionStatus/README.md) |
+| UC-025 | Migrate URL activities | [migrateUrlActivities](./use-cases/migrateUrlActivities/README.md) |
+| UC-026 | Read what an editor of resources needs | [readEditorContext](./use-cases/readEditorContext/README.md) |
+| UC-027 | Check how a link is built | [resolveLink](./use-cases/resolveLink/README.md) |
+| UC-028 | Create Smart URLs by web service | [createSmartUrlsByService](./use-cases/createSmartUrlsByService/README.md) |
+| UC-029 | Save a batch of Smart URLs | [saveSmartUrlBatch](./use-cases/saveSmartUrlBatch/README.md) |
+| UC-030 | List the Smart URLs of courses | [listSmartUrlsByService](./use-cases/listSmartUrlsByService/README.md) |
+| UC-031 | Update Smart URLs by web service | [updateSmartUrlsByService](./use-cases/updateSmartUrlsByService/README.md) |
+| UC-032 | Delete Smart URLs by web service | [deleteSmartUrlsByService](./use-cases/deleteSmartUrlsByService/README.md) |
+| UC-033 | Set the details of a resource | [setResourceDetails](./use-cases/setResourceDetails/README.md) |
+| UC-034 | Search the details of a resource | [searchResourceDetails](./use-cases/searchResourceDetails/README.md) |
+| UC-035 | Add a player for a kind of media | [addPlayer](./use-cases/addPlayer/README.md) |
+| UC-036 | Add a type of resource field | [addFieldType](./use-cases/addFieldType/README.md) |
+| UC-037 | Add a resource catalogue | [addCatalogue](./use-cases/addCatalogue/README.md) |
+| UC-038 | Add a completion condition | [addCompletionRule](./use-cases/addCompletionRule/README.md) |
+| UC-039 | Offer the appearance fields in another form | [reuseAppearance](./use-cases/reuseAppearance/README.md) |

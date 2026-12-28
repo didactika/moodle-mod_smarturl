@@ -1,0 +1,16 @@
+@startsalt
+{+
+  <b>Ajustes
+  ..
+  Algunos ajustes están bloqueados
+  Nombre | "                  "
+  Enlace | "https://           "
+  [Elegir de un catálogo] | [Vista previa]
+  ..
+  > Apariencia
+  > Variables de URL
+  > Detalles del recurso
+  > Traducciones
+  [Guardar y volver al curso] | [Cancelar]
+}
+@endsalt

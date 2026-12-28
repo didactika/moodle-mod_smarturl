@@ -1,0 +1,29 @@
+@startuml
+' generated (index); edit the use-case cards, not this file
+!theme plain
+skinparam linetype polyline
+left to right direction
+
+actor "Extension" as A_Extension
+
+rectangle "mod_smarturl" {
+  package "Extending" {
+    usecase "Add a player for a kind of media" as UC_addPlayer
+    usecase "Add a type of resource field" as UC_addFieldType
+    usecase "Add a resource catalogue" as UC_addCatalogue
+    usecase "Add a completion condition" as UC_addCompletionRule
+    usecase "Offer the appearance fields in another form" as UC_reuseAppearance
+  }
+}
+
+A_Extension --> UC_addPlayer
+A_Extension --> UC_addFieldType
+A_Extension --> UC_addCatalogue
+A_Extension --> UC_addCompletionRule
+A_Extension --> UC_reuseAppearance
+
+legend
+  Not drawn: 34 use cases of other actors
+end legend
+
+@enduml

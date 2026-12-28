@@ -1,0 +1,8 @@
+@startsalt
+{+
+  <b>Delete field
+  ..
+  Confirm the deletion
+  [Delete] | [Cancel]
+}
+@endsalt

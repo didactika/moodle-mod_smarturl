@@ -1,0 +1,29 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 40
+skinparam ranksep 50
+top to bottom direction
+
+actor "Teacher" as a
+package "Authoring" as pkg {
+  rectangle "View" <<viewLayer>> {
+    boundary "PreviewSmartUrlView" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control SmartUrlController
+  }
+  rectangle "Model" <<modelLayer>> {
+    entity Presentation
+    entity SmartUrl
+    entity Translation
+  }
+}
+
+a -down-> view : 1: asks for the preview
+view -down-> SmartUrlController : 2: previewDraft(data, surface, lang)
+SmartUrlController -down-> Presentation : 3: fromSubmission(data)
+SmartUrlController -down-> SmartUrl : 4: resolveSample()
+SmartUrlController -down-> Translation : 5: title(lang)
+
+@enduml

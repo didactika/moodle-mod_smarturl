@@ -1,0 +1,21 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 50
+skinparam ranksep 50
+top to bottom direction
+
+state "addFieldType" as addFieldType {
+  state "Extensión instalada" as S0
+  state "Tipo ofrecido" as S1
+  state "Valor guardado" as S2
+  [*] -down[bold]-> S0
+  S0 -down[bold]-> S1 : Extensión: Declara una clave y un\nnombre.
+  S1 -down[bold]-> S2 : Extensión: Normaliza un valor.
+  S0 -right[dashed]-> [*] : error: [clave mala] A1
+  S1 -right[dashed]-> [*] : error: [rechazado] A2
+  S2 -down[bold]-> [*]
+}
+
+@enduml

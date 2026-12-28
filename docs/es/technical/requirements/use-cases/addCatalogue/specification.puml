@@ -1,0 +1,20 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 50
+skinparam ranksep 50
+top to bottom direction
+
+state "addCatalogue" as addCatalogue {
+  state "Extensión instalada" as S0
+  state "Recursos en lista" as S1
+  [*] -down[bold]-> S0
+  S0 -down[bold]-> S1 : Extensión: Lista los recursos de\nun curso.
+  state "Descartado" as VA1
+  S0 -down-> VA1 : A1
+  VA1 -down-> S1
+  S1 -down[bold]-> [*]
+}
+
+@enduml

@@ -1,0 +1,24 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 40
+skinparam ranksep 40
+top to bottom direction
+title Contexto - Participante
+
+state "CURSO_A_LA_VISTA" as COURSE_PAGE_SHOWN
+state "SMARTURL_EN_LISTA" as SMARTURLS_LISTED
+state "RECURSO_A_LA_VISTA" as RESOURCE_SHOWN
+state "RECURSO_EN_EL_CURSO" as RESOURCE_IN_COURSE
+state "DATOS_A_LA_VISTA" as DETAILS_SHOWN
+state "SITIO_ABIERTO" as SITE_OPEN
+
+[*] -down-> COURSE_PAGE_SHOWN
+COURSE_PAGE_SHOWN -down-> SMARTURLS_LISTED : openSmartUrls
+COURSE_PAGE_SHOWN -down-> RESOURCE_IN_COURSE : showResourceInCourse
+COURSE_PAGE_SHOWN -down-> DETAILS_SHOWN : openResourceDetails
+SMARTURLS_LISTED -down-> RESOURCE_SHOWN : openResource
+RESOURCE_SHOWN -down-> SITE_OPEN : openDestination
+SITE_OPEN -down-> [*]
+@enduml

@@ -1,0 +1,13 @@
+@startsalt
+{+
+  <b>Edit field
+  ..
+  Key | "            "
+  Name | "            "
+  Category | ^General^
+  Type | ^Text^
+  Priority | ^Primary^
+  [X] Enabled
+  [Save] | [Cancel]
+}
+@endsalt

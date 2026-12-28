@@ -1,0 +1,51 @@
+entity,operation,use_case,reason
+SmartUrl,list,openSmartUrls;listSmartUrlsByService,
+SmartUrl,open,openResource;openDestination;showResourceInCourse;previewSmartUrl,
+SmartUrl,create,createSmartUrl;duplicateSmartUrl;restoreSmartUrl;createSmartUrlsByService;saveSmartUrlBatch;migrateUrlActivities,
+SmartUrl,edit,editSmartUrl;updateSmartUrlsByService;saveSmartUrlBatch,
+SmartUrl,delete,deleteSmartUrl;deleteSmartUrlsByService,
+Presentation,list,,"Read as part of its Smart URL or as one set."
+Presentation,open,openResource;previewSmartUrl;readEditorContext,
+Presentation,create,createSmartUrl,
+Presentation,edit,editSmartUrl;updateSmartUrlsByService,
+Presentation,delete,,"Removed by Moodle or goes with its Smart URL."
+ParameterBinding,list,,"Read as part of its Smart URL or as one set."
+ParameterBinding,open,openDestination;resolveLink,
+ParameterBinding,create,createSmartUrl;migrateUrlActivities,
+ParameterBinding,edit,editSmartUrl;updateSmartUrlsByService,
+ParameterBinding,delete,editSmartUrl,
+MetadataValue,list,searchResourceDetails,
+MetadataValue,open,openResourceDetails,
+MetadataValue,create,createSmartUrl;setResourceDetails,
+MetadataValue,edit,editSmartUrl;setResourceDetails,
+MetadataValue,delete,editSmartUrl;setResourceDetails,
+Translation,list,,"Read as part of its Smart URL or as one set."
+Translation,open,openResource,
+Translation,create,createSmartUrl,
+Translation,edit,editSmartUrl,
+Translation,delete,editSmartUrl,
+UrlVariable,list,openCatalogue;readEditorContext,
+UrlVariable,open,resolveLink,
+UrlVariable,create,createVariable,
+UrlVariable,edit,editVariable,
+UrlVariable,delete,deleteVariable,
+ResourceField,list,openCatalogue;readEditorContext,
+ResourceField,open,openResourceDetails,
+ResourceField,create,createField;addFieldType,
+ResourceField,edit,editField,
+ResourceField,delete,deleteField,
+Category,list,openCatalogue;readEditorContext,
+Category,open,openResourceDetails,
+Category,create,createCategory,
+Category,edit,editCategory,
+Category,delete,deleteCategory,
+Extension,list,changeExtensionStatus,
+Extension,open,chooseCatalogueResource,
+Extension,create,,"Installed or defined by Moodle, not created in the plugin."
+Extension,edit,changeExtensionStatus,
+Extension,delete,,"Removed by Moodle or goes with its Smart URL."
+SiteDefaults,list,,"Read as part of its Smart URL or as one set."
+SiteDefaults,open,setDisplayDefaults,
+SiteDefaults,create,,"Installed or defined by Moodle, not created in the plugin."
+SiteDefaults,edit,setDisplayDefaults,
+SiteDefaults,delete,,"Removed by Moodle or goes with its Smart URL."

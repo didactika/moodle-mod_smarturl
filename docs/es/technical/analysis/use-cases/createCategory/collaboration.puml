@@ -1,0 +1,25 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 40
+skinparam ranksep 50
+top to bottom direction
+
+actor "Administrador" as a
+package "Catálogo" as pkg {
+  rectangle "Vista" <<viewLayer>> {
+    boundary "CreateCategoryView" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control CategoryController
+  }
+  rectangle "Modelo" <<modelLayer>> {
+    entity Category
+  }
+}
+
+a -down-> view : 1: guarda el diálogo
+view -down-> CategoryController : 2: saveCategory(data)
+CategoryController -down-> Category : 3: save()
+
+@enduml

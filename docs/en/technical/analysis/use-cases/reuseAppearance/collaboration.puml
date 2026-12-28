@@ -1,0 +1,25 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 40
+skinparam ranksep 50
+top to bottom direction
+
+actor "Extension" as a
+package "Extending" as pkg {
+  rectangle "View" <<viewLayer>> {
+    boundary "ReuseAppearanceApi" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control ExtensionController
+  }
+  rectangle "Model" <<modelLayer>> {
+    entity Presentation
+  }
+}
+
+a -down-> view : 1: add(mform, current)
+view -down-> ExtensionController : 2: appearance(current)
+ExtensionController -down-> Presentation : 3: defaults()
+
+@enduml

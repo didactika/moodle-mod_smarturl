@@ -1,0 +1,25 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 40
+skinparam ranksep 50
+top to bottom direction
+
+actor "Administrador" as a
+package "Catálogo" as pkg {
+  rectangle "Vista" <<viewLayer>> {
+    boundary "CreateVariableView" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control UrlVariableController
+  }
+  rectangle "Modelo" <<modelLayer>> {
+    entity UrlVariable
+  }
+}
+
+a -down-> view : 1: guarda el diálogo
+view -down-> UrlVariableController : 2: saveVariable(data)
+UrlVariableController -down-> UrlVariable : 3: save()
+
+@enduml

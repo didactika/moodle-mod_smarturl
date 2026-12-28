@@ -1,0 +1,25 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+skinparam sequenceMessageAlign left
+
+actor "External system" as A
+participant "save_instances" as p_save_instances
+participant "lock" as p_lock
+participant "create_instances" as p_create_instances
+participant "update_instances" as p_update_instances
+
+A -> p_save_instances : items[]
+p_save_instances -> p_lock : get_lock(course,\nidnumber)
+p_save_instances -> p_create_instances : execute()
+p_save_instances -> p_update_instances : execute()
+p_save_instances --> A : saved, error
+opt A1 too many
+  p_save_instances --> A : The call is refused.
+end
+opt A2 item error
+  p_save_instances --> A : It is rolled back and its\nresult carries the error\ncode; the rest go on.
+end
+
+@enduml

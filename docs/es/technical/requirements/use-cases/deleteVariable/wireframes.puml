@@ -1,0 +1,8 @@
+@startsalt
+{+
+  <b>Eliminar variable
+  ..
+  Confirma la eliminación
+  [Eliminar] | [Cancelar]
+}
+@endsalt

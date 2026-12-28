@@ -1,0 +1,28 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+skinparam sequenceMessageAlign left
+
+actor "Profesorado" as A
+participant "mod_form" as p_mod_form
+participant "lib" as p_lib
+participant "presentation" as p_presentation
+participant "metadata_repository" as p_metadata_repository
+
+A -> p_mod_form : definition()
+p_mod_form --> A : formulario
+A -> p_mod_form : datos
+p_mod_form -> p_mod_form : validation()
+p_mod_form -> p_lib : smarturl_add_instance()
+p_lib -> p_presentation : from_submission()
+p_lib -> p_metadata_repository : replace_for_instance()
+p_lib --> A : página del curso
+opt A1 enlace no válido
+  p_mod_form --> A : Muestra el error en el\ncampo.
+end
+opt A2 dato no válido
+  p_mod_form --> A : El guardado se detiene con\nel error de valor no válido,\ncuando el registro de la\nactividad ya está escrito.
+end
+
+@enduml

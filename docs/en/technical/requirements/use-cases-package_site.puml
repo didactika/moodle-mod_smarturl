@@ -1,0 +1,25 @@
+@startuml
+' generated (index); edit the use-case cards, not this file
+!theme plain
+skinparam linetype polyline
+left to right direction
+
+actor "Administrator" as A_Administrator
+
+rectangle "mod_smarturl" {
+  package "Site" {
+    usecase "Set the display defaults" as UC_setDisplayDefaults
+    usecase "Enable or disable an extension" as UC_changeExtensionStatus
+    usecase "Migrate URL activities" as UC_migrateUrlActivities
+  }
+}
+
+A_Administrator --> UC_setDisplayDefaults
+A_Administrator --> UC_changeExtensionStatus
+A_Administrator --> UC_migrateUrlActivities
+
+legend
+  Not drawn: 36 use cases of other packages
+end legend
+
+@enduml

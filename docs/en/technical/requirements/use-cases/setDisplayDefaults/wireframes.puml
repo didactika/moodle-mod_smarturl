@@ -1,0 +1,12 @@
+@startsalt
+{+
+  <b>General settings
+  ..
+  On the course page | ^Link^
+  Opens in | ^Automatic^
+  Resource viewer | ^Automatic^
+  Cover image | ^Automatic^
+  [X] Use file type icons
+  [Save changes]
+}
+@endsalt

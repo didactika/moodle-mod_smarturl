@@ -1,0 +1,11 @@
+@startsalt
+{+
+  <b>Course
+  ..
+  Activity title
+  [Preview resource]
+  {+
+    Player
+  }
+}
+@endsalt

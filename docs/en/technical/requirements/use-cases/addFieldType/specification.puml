@@ -1,0 +1,21 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 50
+skinparam ranksep 50
+top to bottom direction
+
+state "addFieldType" as addFieldType {
+  state "Extension installed" as S0
+  state "Type offered" as S1
+  state "Value stored" as S2
+  [*] -down[bold]-> S0
+  S0 -down[bold]-> S1 : Extension: Declares a key and a\nlabel.
+  S1 -down[bold]-> S2 : Extension: Normalises a value.
+  S0 -right[dashed]-> [*] : error: [bad key] A1
+  S1 -right[dashed]-> [*] : error: [rejected] A2
+  S2 -down[bold]-> [*]
+}
+
+@enduml

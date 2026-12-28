@@ -1,0 +1,11 @@
+@startsalt
+{+
+  <b>Curso
+  ..
+  Título de la actividad
+  [Ver el recurso]
+  {+
+    Reproductor
+  }
+}
+@endsalt

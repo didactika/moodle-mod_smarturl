@@ -1,0 +1,21 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 50
+skinparam ranksep 50
+top to bottom direction
+
+state "openCatalogue" as openCatalogue {
+  state "Administración" as S0
+  state "Catálogo a la vista" as S1
+  state "Lista filtrada" as S2
+  [*] -down[bold]-> S0
+  S0 -down[bold]-> S1 : Administrador: Abre el catálogo.
+  S1 -down[bold]-> S2 : Administrador: Cambia de pestaña,\nbusca o filtra.
+  S0 -right[dashed]-> [*] : error: [sin acceso] A1
+  S1 -[dashed]-> S1 : error: [sin coincidencias] A2
+  S2 -down[bold]-> [*]
+}
+
+@enduml

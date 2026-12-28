@@ -1,0 +1,26 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty members
+skinparam nodesep 14
+skinparam ranksep 50
+left to right direction
+
+class mod_smarturl_mod_form
+class lib
+class appearance_fields
+class field_access
+class presentation
+class activity_content
+class protected_resource
+class metadata_repository
+class preview_draft
+mod_smarturl_mod_form --> appearance_fields
+mod_smarturl_mod_form --> field_access
+mod_smarturl_mod_form --> preview_draft
+lib --> presentation
+lib --> activity_content
+lib --> protected_resource
+lib --> metadata_repository
+lib --> field_access
+@enduml

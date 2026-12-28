@@ -1,0 +1,27 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 40
+skinparam ranksep 50
+top to bottom direction
+
+actor "External system" as a
+package "Integration" as pkg {
+  rectangle "View" <<viewLayer>> {
+    boundary "SearchResourceDetailsApi" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control MetadataValueController
+  }
+  rectangle "Model" <<modelLayer>> {
+    entity MetadataValue
+    entity ResourceField
+  }
+}
+
+a -down-> view : 1: cmid, query, group, page
+view -down-> MetadataValueController : 2: search(query, group)
+MetadataValueController -down-> MetadataValue : 3: visible()
+MetadataValueController -down-> ResourceField : 4: searchable()
+
+@enduml

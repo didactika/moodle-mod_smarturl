@@ -1,0 +1,25 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 40
+skinparam ranksep 50
+top to bottom direction
+
+actor "Administrador" as a
+package "Sitio" as pkg {
+  rectangle "Vista" <<viewLayer>> {
+    boundary "ChangeExtensionStatusView" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control ExtensionController
+  }
+  rectangle "Modelo" <<modelLayer>> {
+    entity Extension
+  }
+}
+
+a -down-> view : 1: cambia un interruptor
+view -down-> ExtensionController : 2: setEnabled(component, enabled)
+ExtensionController -down-> Extension : 3: enable_plugin(name, enabled)
+
+@enduml

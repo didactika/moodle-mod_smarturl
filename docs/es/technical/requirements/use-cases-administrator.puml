@@ -1,0 +1,47 @@
+@startuml
+' generated (index); edit the use-case cards, not this file
+!theme plain
+skinparam linetype polyline
+left to right direction
+
+actor "Administrador" as A_Administrator
+
+rectangle "mod_smarturl" {
+  package "Catálogo" {
+    usecase "Consultar el catálogo del sitio" as UC_openCatalogue
+    usecase "Añadir una categoría" as UC_createCategory
+    usecase "Cambiar una categoría" as UC_editCategory
+    usecase "Eliminar una categoría" as UC_deleteCategory
+    usecase "Añadir un campo de recurso" as UC_createField
+    usecase "Cambiar un campo de recurso" as UC_editField
+    usecase "Eliminar un campo de recurso" as UC_deleteField
+    usecase "Añadir una variable de URL" as UC_createVariable
+    usecase "Cambiar una variable de URL" as UC_editVariable
+    usecase "Eliminar una variable de URL" as UC_deleteVariable
+  }
+  package "Sitio" {
+    usecase "Fijar los valores de presentación" as UC_setDisplayDefaults
+    usecase "Activar o desactivar una extensión" as UC_changeExtensionStatus
+    usecase "Migrar actividades URL" as UC_migrateUrlActivities
+  }
+}
+
+A_Administrator --> UC_openCatalogue
+A_Administrator --> UC_createCategory
+A_Administrator --> UC_editCategory
+A_Administrator --> UC_deleteCategory
+A_Administrator --> UC_createField
+A_Administrator --> UC_editField
+A_Administrator --> UC_deleteField
+A_Administrator --> UC_createVariable
+A_Administrator --> UC_editVariable
+A_Administrator --> UC_deleteVariable
+A_Administrator --> UC_setDisplayDefaults
+A_Administrator --> UC_changeExtensionStatus
+A_Administrator --> UC_migrateUrlActivities
+
+legend
+  No dibujados: 26 casos de uso de otros actores
+end legend
+
+@enduml

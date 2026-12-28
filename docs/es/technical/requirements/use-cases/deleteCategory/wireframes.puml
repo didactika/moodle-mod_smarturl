@@ -1,0 +1,8 @@
+@startsalt
+{+
+  <b>Eliminar categoría
+  ..
+  Sus campos van a | ^Dejarlos inactivos^
+  [Eliminar] | [Cancelar]
+}
+@endsalt

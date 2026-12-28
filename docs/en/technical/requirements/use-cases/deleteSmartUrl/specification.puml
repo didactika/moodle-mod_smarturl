@@ -1,0 +1,18 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 50
+skinparam ranksep 50
+top to bottom direction
+
+state "deleteSmartUrl" as deleteSmartUrl {
+  state "Course in edit mode" as S0
+  state "Course without the activity" as S1
+  [*] -down[bold]-> S0
+  S0 -down[bold]-> S1 : Teacher: Selects Delete on the\nactivity and confirms.
+  S0 -right[dotted]-> [*] : [cancel] A1
+  S1 -down[bold]-> [*]
+}
+
+@enduml

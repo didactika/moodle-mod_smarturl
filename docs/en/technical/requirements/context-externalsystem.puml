@@ -1,0 +1,33 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 40
+skinparam ranksep 40
+top to bottom direction
+title Context - External system
+
+state "CONTEXT_READ" as CONTEXT_READ
+state "RESOURCES_SAVED" as RESOURCES_SAVED
+state "RESOURCES_LISTED" as RESOURCES_LISTED
+state "DETAILS_SET" as DETAILS_SET
+state "RESOURCES_GONE" as RESOURCES_GONE
+
+[*] -down-> CONTEXT_READ : readEditorContext
+[*] -down-> CONTEXT_READ : resolveLink
+[*] -down-> CONTEXT_READ : openCatalogue
+CONTEXT_READ -down-> RESOURCES_SAVED : createSmartUrlsByService
+CONTEXT_READ -down-> RESOURCES_SAVED : saveSmartUrlBatch
+CONTEXT_READ -down-> RESOURCES_SAVED : createField
+CONTEXT_READ -down-> RESOURCES_SAVED : createVariable
+RESOURCES_SAVED -down-> RESOURCES_LISTED : listSmartUrlsByService
+RESOURCES_LISTED -down-> DETAILS_SET : setResourceDetails
+RESOURCES_LISTED -down-> DETAILS_SET : searchResourceDetails
+DETAILS_SET -down-> RESOURCES_SAVED : updateSmartUrlsByService
+DETAILS_SET -down-> RESOURCES_SAVED : editField
+DETAILS_SET -down-> RESOURCES_SAVED : editVariable
+DETAILS_SET -down-> RESOURCES_GONE : deleteSmartUrlsByService
+DETAILS_SET -down-> RESOURCES_GONE : deleteField
+DETAILS_SET -down-> RESOURCES_GONE : deleteVariable
+RESOURCES_GONE -down-> [*]
+@enduml

@@ -1,0 +1,28 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+skinparam sequenceMessageAlign left
+
+actor "Teacher" as A
+participant "mod_form" as p_mod_form
+participant "lib" as p_lib
+participant "presentation" as p_presentation
+participant "metadata_repository" as p_metadata_repository
+
+A -> p_mod_form : definition()
+p_mod_form --> A : form
+A -> p_mod_form : data
+p_mod_form -> p_mod_form : validation()
+p_mod_form -> p_lib : smarturl_add_instance()
+p_lib -> p_presentation : from_submission()
+p_lib -> p_metadata_repository : replace_for_instance()
+p_lib --> A : course page
+opt A1 invalid link
+  p_mod_form --> A : Shows the error on the\nfield.
+end
+opt A2 invalid detail
+  p_mod_form --> A : Saving stops with the error\nof an invalid value, after\nthe activity record is\nalready written.
+end
+
+@enduml

@@ -1,0 +1,16 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 40
+skinparam ranksep 40
+top to bottom direction
+
+state "Extension" as Extension {
+  state "Enabled" as EnabledExtension
+  state "Disabled" as DisabledExtension
+  [*] -down-> EnabledExtension
+  EnabledExtension -right-> DisabledExtension : changeExtensionStatus
+  DisabledExtension -left-> EnabledExtension : changeExtensionStatus
+}
+@enduml

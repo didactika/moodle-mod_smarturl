@@ -1,0 +1,25 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 40
+skinparam ranksep 50
+top to bottom direction
+
+actor "Participante" as a
+package "Consulta" as pkg {
+  rectangle "Vista" <<viewLayer>> {
+    boundary "OpenSmartUrlsView" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control SmartUrlController
+  }
+  rectangle "Modelo" <<modelLayer>> {
+    entity SmartUrl
+  }
+}
+
+a -down-> view : 1: abre la lista
+view -down-> SmartUrlController : 2: listInCourse(course)
+SmartUrlController -down-> SmartUrl : 3: title(lang)
+
+@enduml

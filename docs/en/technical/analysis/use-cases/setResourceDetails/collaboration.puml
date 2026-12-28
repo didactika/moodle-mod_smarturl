@@ -1,0 +1,27 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 40
+skinparam ranksep 50
+top to bottom direction
+
+actor "External system" as a
+package "Integration" as pkg {
+  rectangle "View" <<viewLayer>> {
+    boundary "SetResourceDetailsApi" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control MetadataValueController
+  }
+  rectangle "Model" <<modelLayer>> {
+    entity ResourceField
+    entity MetadataValue
+  }
+}
+
+a -down-> view : 1: cmid, entries[], mode
+view -down-> MetadataValueController : 2: replace(entries, mode)
+MetadataValueController -down-> ResourceField : 3: normalise(value)
+MetadataValueController -down-> MetadataValue : 4: store()
+
+@enduml

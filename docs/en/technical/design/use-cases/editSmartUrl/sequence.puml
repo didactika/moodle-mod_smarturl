@@ -1,0 +1,30 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+skinparam sequenceMessageAlign left
+
+actor "Teacher" as A
+participant "mod_form" as p_mod_form
+participant "field_access" as p_field_access
+participant "lib" as p_lib
+participant "presentation" as p_presentation
+participant "metadata_repository" as p_metadata_repository
+
+A -> p_mod_form : settings
+p_mod_form -> p_field_access : can_edit()
+p_mod_form --> A : form
+A -> p_mod_form : changes
+p_mod_form -> p_lib : smarturl_update_instance()
+p_lib -> p_field_access : can_edit()
+p_lib -> p_presentation : from_submission()
+p_lib -> p_metadata_repository : replace_for_instance()
+p_lib --> A : course page
+opt A1 invalid link
+  p_mod_form --> A : Shows the error on the\nfield.
+end
+opt A2 retired
+  p_mod_form --> A : The form warns; saving\npublishes it with loading on\nrequest.
+end
+
+@enduml

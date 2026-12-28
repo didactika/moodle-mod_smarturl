@@ -1,0 +1,10 @@
+@startsalt
+{+
+  <b>Smart URL
+  ..
+  {#
+    Section | Name | Opens
+    1 | ... | ...
+  }
+}
+@endsalt

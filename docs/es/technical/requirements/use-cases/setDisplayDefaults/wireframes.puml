@@ -1,0 +1,12 @@
+@startsalt
+{+
+  <b>Ajustes generales
+  ..
+  En el curso | ^Enlace^
+  Se abre en | ^Automático^
+  Visor del recurso | ^Automático^
+  Imagen de portada | ^Automática^
+  [X] Usar iconos del tipo de archivo
+  [Guardar cambios]
+}
+@endsalt

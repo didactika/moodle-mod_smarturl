@@ -1,0 +1,20 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 50
+skinparam ranksep 50
+top to bottom direction
+
+state "addPlayer" as addPlayer {
+  state "Extension installed" as S0
+  state "Target of the extension" as S1
+  [*] -down[bold]-> S0
+  S0 -down[bold]-> S1 : Extension: Describes an address it\nrecognises.
+  state "Not mine" as VA1
+  S0 -down-> VA1 : A1
+  VA1 -down-> S1
+  S1 -down[bold]-> [*]
+}
+
+@enduml

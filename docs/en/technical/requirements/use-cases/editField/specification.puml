@@ -1,0 +1,21 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 50
+skinparam ranksep 50
+top to bottom direction
+
+state "editField" as editField {
+  state "Catalogue tab" as S0
+  state "Dialog" as S1
+  state "Lists updated" as S2
+  [*] -down[bold]-> S0
+  S0 -down[bold]-> S1 : Administrator: Selects the pencil\nof a row.
+  S1 -down[bold]-> S2 : Administrator: Fills it in and\nsaves.
+  S1 -[dashed]-> S1 : error: [duplicate] A1
+  S1 -right[dotted]-> [*] : [cancel] A2
+  S2 -down[bold]-> [*]
+}
+
+@enduml

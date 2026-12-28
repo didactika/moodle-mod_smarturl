@@ -1,0 +1,26 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 12
+skinparam ranksep 40
+left to right direction
+
+boundary SetDisplayDefaultsView
+boundary ChangeExtensionStatusView
+boundary MigrateUrlActivitiesCommand
+control SiteDefaultsController
+control ExtensionController
+control SmartUrlController
+entity SiteDefaults
+entity Extension
+entity SmartUrl
+entity ParameterBinding
+
+SetDisplayDefaultsView --> SiteDefaultsController
+SiteDefaultsController --> SiteDefaults
+ChangeExtensionStatusView --> ExtensionController
+ExtensionController --> Extension
+MigrateUrlActivitiesCommand --> SmartUrlController
+SmartUrlController --> SmartUrl
+SmartUrlController --> ParameterBinding
+@enduml

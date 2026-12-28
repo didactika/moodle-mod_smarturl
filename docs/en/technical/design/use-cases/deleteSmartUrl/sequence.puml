@@ -1,0 +1,20 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+skinparam sequenceMessageAlign left
+
+actor "Teacher" as A
+participant "course" as p_course
+participant "lib" as p_lib
+database "Database" as p_database
+
+A -> p_course : delete
+p_course -> p_lib : smarturl_delete_instance()
+p_lib -> p_database : delete
+p_course --> A : course page
+opt A1 cancel
+  p_course --> A : Nothing is deleted.
+end
+
+@enduml

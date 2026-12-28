@@ -1,0 +1,11 @@
+@startsalt
+{+
+  <b>Vista previa
+  ..
+  ^En el curso^ | ^Idioma actual^
+  [] Vista móvil
+  {+
+    Borrador del recurso
+  }
+}
+@endsalt

@@ -1,0 +1,27 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 40
+skinparam ranksep 50
+top to bottom direction
+
+actor "Administrador" as a
+package "Sitio" as pkg {
+  rectangle "Vista" <<viewLayer>> {
+    boundary "MigrateUrlActivitiesCommand" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control SmartUrlController
+  }
+  rectangle "Modelo" <<modelLayer>> {
+    entity SmartUrl
+    entity ParameterBinding
+  }
+}
+
+a -down-> view : 1: ejecuta el script
+view -down-> SmartUrlController : 2: run(options)
+SmartUrlController -down-> SmartUrl : 3: create(data)
+SmartUrlController -down-> ParameterBinding : 4: convert(legacy)
+
+@enduml

@@ -1,0 +1,21 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 50
+skinparam ranksep 50
+top to bottom direction
+
+state "openCatalogue" as openCatalogue {
+  state "Administration" as S0
+  state "Catalogue shown" as S1
+  state "Filtered list" as S2
+  [*] -down[bold]-> S0
+  S0 -down[bold]-> S1 : Administrator: Opens the\ncatalogue.
+  S1 -down[bold]-> S2 : Administrator: Changes tab,\nsearches or filters.
+  S0 -right[dashed]-> [*] : error: [no access] A1
+  S1 -[dashed]-> S1 : error: [no match] A2
+  S2 -down[bold]-> [*]
+}
+
+@enduml

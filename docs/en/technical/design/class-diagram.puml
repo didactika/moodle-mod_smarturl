@@ -1,0 +1,40 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty members
+skinparam nodesep 14
+skinparam ranksep 50
+left to right direction
+
+package "Entry points" as entry {
+  class pages
+  class external
+  class form
+  class output
+}
+package "local" as local {
+  class presentation
+  class viewer_data
+  class field_access
+}
+package "local/url" as url {
+  class url_resolver
+  class resource_target
+}
+package "local/metadata" as meta {
+  class metadata_repository
+  class field_types
+}
+package "completion" as comp {
+  class rule_registry
+}
+package "local/catalogue" as cat {
+  class catalogue
+}
+entry --> local
+entry --> url
+entry --> meta
+entry --> comp
+entry --> cat
+local --> url
+@enduml

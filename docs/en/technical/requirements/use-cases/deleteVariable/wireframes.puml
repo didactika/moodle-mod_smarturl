@@ -1,0 +1,8 @@
+@startsalt
+{+
+  <b>Delete variable
+  ..
+  Confirm the deletion
+  [Delete] | [Cancel]
+}
+@endsalt

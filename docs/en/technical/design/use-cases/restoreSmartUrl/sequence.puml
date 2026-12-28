@@ -1,0 +1,22 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+skinparam sequenceMessageAlign left
+
+actor "Teacher" as A
+participant "course" as p_course
+participant "restore" as p_restore
+database "Database" as p_database
+participant "metadata_repository" as p_metadata_repository
+
+A -> p_course : restore
+p_course -> p_restore : process_smarturl()
+p_restore -> p_database : insert smarturl
+p_course -> p_restore : after_execute()
+p_restore -> p_metadata_repository : replace_for_instance()
+opt A1 unknown field
+  p_course --> A : The value is kept as a\ndetail of its own, under its\nkey.
+end
+
+@enduml

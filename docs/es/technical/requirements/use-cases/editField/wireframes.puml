@@ -1,0 +1,13 @@
+@startsalt
+{+
+  <b>Editar campo
+  ..
+  Clave | "            "
+  Nombre | "            "
+  Categoría | ^General^
+  Tipo | ^Texto^
+  Prioridad | ^Principal^
+  [X] Activado
+  [Guardar] | [Cancelar]
+}
+@endsalt

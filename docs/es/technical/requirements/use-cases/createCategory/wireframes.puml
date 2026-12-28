@@ -1,0 +1,10 @@
+@startsalt
+{+
+  <b>Categoría nueva
+  ..
+  Nombre | "            "
+  [X] Activado
+  Orden | "0 "
+  [Guardar] | [Cancelar]
+}
+@endsalt

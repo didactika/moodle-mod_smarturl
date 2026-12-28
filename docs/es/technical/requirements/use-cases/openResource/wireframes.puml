@@ -1,0 +1,18 @@
+@startsalt
+{+
+  <b>Título de la actividad
+  ..
+  Descripción
+  {+
+    Reproductor o portada
+    [Ver el recurso]
+  }
+  [Abrir en otra pestaña]
+  ..
+  Detalles del recurso
+  {#
+    Campo | Valor
+    Autor | ...
+  }
+}
+@endsalt

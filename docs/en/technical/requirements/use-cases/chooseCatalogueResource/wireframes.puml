@@ -1,0 +1,12 @@
+@startsalt
+{+
+  <b>Choose from a catalogue
+  ..
+  ^Catalogue^
+  "Search            "
+  {#
+    Name | Site
+    ... | ...
+  }
+}
+@endsalt

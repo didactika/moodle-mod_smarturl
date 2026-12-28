@@ -1,0 +1,25 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+skinparam sequenceMessageAlign left
+
+actor "Sistema externo" as A
+participant "create_instances" as p_create_instances
+participant "availability_tree" as p_availability_tree
+participant "modlib" as p_modlib
+participant "lib" as p_lib
+
+A -> p_create_instances : instances[]
+p_create_instances -> p_availability_tree : normalise()
+p_create_instances -> p_modlib : add_moduleinfo()
+p_modlib -> p_lib : smarturl_add_instance()
+p_create_instances --> A : cmid, smarturlid,\ncreated
+opt A1 existente
+  p_create_instances --> A : Devuelve esa actividad con\ncreated=false.
+end
+opt A2 árbol no válido
+  p_create_instances --> A : La llamada falla en ese\nelemento.
+end
+
+@enduml

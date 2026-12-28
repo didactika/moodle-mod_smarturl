@@ -44,7 +44,7 @@ The values of **Moodle information** and the variables installed with them:
 
 `course.fullname`, `course.category`, `course.format`, `course.lang`, `user.firstname`, `user.lastname` and `site.shortname` have no installed variable; an administrator can [add one](page:guides/administrators/url-variables). `course.lang` is the language forced in the course, or the current language. `user.roles` is the role short names of the user in the activity, separated by commas.
 
-A disabled or deleted variable, or an empty value, reaches the site empty.
+A disabled variable is no longer offered in the form, but links that already use it still take its value. A deleted variable, or an empty value, reaches the site empty.
 
 > [!WARNING]
 > A variable taken from the user, such as the email or a profile field, is sent to the external site in the address. Use it only with sites that are meant to receive it.

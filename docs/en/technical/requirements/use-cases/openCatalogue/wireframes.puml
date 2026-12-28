@@ -1,0 +1,12 @@
+@startsalt
+{+
+  <b>Smart URL configuration
+  ..
+  {/ <b>Categories | Resource fields | URL variables }
+  "Search          " | ^All^ | [Add]
+  {#
+    Name | Status | Edit | Delete
+    ... | ... | [Edit] | [Delete]
+  }
+}
+@endsalt

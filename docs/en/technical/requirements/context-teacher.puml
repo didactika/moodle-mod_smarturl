@@ -1,0 +1,26 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 40
+skinparam ranksep 40
+top to bottom direction
+title Context - Teacher
+
+state "FORM_OPEN" as FORM_OPEN
+state "LINK_CHOSEN" as LINK_CHOSEN
+state "DRAFT_SHOWN" as DRAFT_SHOWN
+state "SMARTURL_SAVED" as SMARTURL_SAVED
+state "SMARTURL_COPIED" as SMARTURL_COPIED
+state "SMARTURL_GONE" as SMARTURL_GONE
+
+[*] -down-> FORM_OPEN
+FORM_OPEN -down-> LINK_CHOSEN : chooseCatalogueResource
+LINK_CHOSEN -down-> DRAFT_SHOWN : previewSmartUrl
+DRAFT_SHOWN -down-> SMARTURL_SAVED : createSmartUrl
+SMARTURL_SAVED -right-> SMARTURL_SAVED : editSmartUrl
+SMARTURL_SAVED -down-> SMARTURL_COPIED : duplicateSmartUrl
+SMARTURL_SAVED -down-> SMARTURL_GONE : deleteSmartUrl
+SMARTURL_GONE -up-> SMARTURL_SAVED : restoreSmartUrl
+SMARTURL_COPIED -down-> [*]
+@enduml

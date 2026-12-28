@@ -1,0 +1,18 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+skinparam sequenceMessageAlign left
+
+actor "External system" as A
+participant "delete_instances" as p_delete_instances
+participant "course_module_actions" as p_course_module_actions
+
+A -> p_delete_instances : cmids[]
+p_delete_instances -> p_course_module_actions : delete()
+p_delete_instances --> A : cmid, deleted
+opt A1 not found
+  p_delete_instances --> A : Its result has\ndeleted=false.
+end
+
+@enduml
