@@ -1,0 +1,30 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+skinparam sequenceMessageAlign left
+
+actor "Participante" as A
+participant "view.php" as p_view_php
+participant "viewer_data" as p_viewer_data
+participant "lib" as p_lib
+participant "ResourceView" as p_ResourceView
+participant "track_view" as p_track_view
+
+A -> p_view_php : id
+p_view_php -> p_viewer_data : target()
+p_view_php -> p_lib : smarturl_view()
+p_view_php --> A : página del recurso
+A -> p_ResourceView : lanza
+p_ResourceView -> p_track_view : cmid, fromviewer
+opt A1 sin acceso
+  p_view_php --> A : Moodle deniega la página.
+end
+opt A2 externo
+  p_view_php --> A : Envía a la persona a la\npágina de redirección, que\ncontinúa en el sitio.
+end
+opt A3 retirado
+  p_view_php --> A : Muestra el error de modo\nretirado.
+end
+
+@enduml
