@@ -1,0 +1,65 @@
+{
+  "name": "catalogue-picker",
+  "path": "/course/view.php?name=SU-FILM&lang={lang}",
+  "actions": [
+    {
+      "action": "waitForIdle"
+    },
+    {
+      "action": "click",
+      "selector": "input[name=setmode]"
+    },
+    {
+      "action": "waitFor",
+      "selector": "body.editing"
+    },
+    {
+      "action": "waitForIdle"
+    },
+    {
+      "action": "click",
+      "selector": "#section-1 [data-action=open-chooser] >> visible=true >> nth=-1"
+    },
+    {
+      "action": "click",
+      "selector": ".modal.show [data-internal=smarturl] a[data-action=add-chooser-option] >> visible=true"
+    },
+    {
+      "action": "waitFor",
+      "selector": "#id_externalurl"
+    },
+    {
+      "action": "dismissTours"
+    },
+    {
+      "action": "waitForIdle"
+    },
+    {
+      "action": "click",
+      "selector": "#id_smu_catalogue"
+    },
+    {
+      "action": "waitFor",
+      "selector": ".modal.show [data-region=catalogue-resource]"
+    },
+    {
+      "action": "waitForIdle"
+    }
+  ],
+  "padding": 0,
+  "crop": ".modal.show .modal-content",
+  "callouts": [
+    {
+      "selector": ".modal.show nav .list-group"
+    },
+    {
+      "selector": ".modal.show [data-region=catalogue-search]"
+    },
+    {
+      "selector": ".modal.show [data-region=catalogue-resource] >> nth=0"
+    }
+  ],
+  "hide": [
+    "[data-region=footer-container-popover]"
+  ]
+}

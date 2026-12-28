@@ -1,0 +1,27 @@
+{
+  "name": "uninstall",
+  "session": {
+    "username": "suadmin",
+    "passwordEnv": "DOCS_PASSWORD"
+  },
+  "path": "/admin/plugins.php?lang={lang}",
+  "actions": [
+    {
+      "action": "waitForIdle"
+    }
+  ],
+  "crop": [
+    "tr:has-text(\"mod_scorm\") >> nth=0",
+    "tr:has-text(\"mod_smarturl\") >> nth=0"
+  ],
+  "padding": 0,
+  "callouts": [
+    {
+      "selector": "a[href*=\"uninstall=mod_smarturl\"]",
+      "side": "left"
+    }
+  ],
+  "hide": [
+    "[data-region=footer-container-popover]"
+  ]
+}

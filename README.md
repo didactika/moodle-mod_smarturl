@@ -21,7 +21,7 @@ Smart URL (**mod_smarturl**) is a Moodle activity for websites, documents, image
 
 - **Three course layouts**: the standard activity **Link**, a **Card** with a cover and its details below, or **Image only**. Cards and images take a width (25 to 100 % of the activity) and a cover proportion (the original one, 2:1, 16:9, 4:3, 1:1 or 21:9).
 - **Eight ways to open**: the activity page, a viewer tab or window without course navigation, the external site in the same tab, a new tab or a window, or **In the course**, below the activity on the course page. **Automatic** picks the activity page when the resource can be shown there and the external site when it cannot.
-- **A viewer for each kind of resource**: images, PDF, audio, video and pages that allow framing are embedded. YouTube links become privacy-enhanced embeds, and Vimeo and other recognised media use an installed Moodle media player. A resource that cannot be embedded can always be opened at its destination.
+- **A viewer for each kind of resource**: images, PDF, audio, video and pages that allow framing are embedded. YouTube links become privacy-enhanced embeds, and links of `vimeo.com` use the Moodle media player. A resource that cannot be embedded can always be opened at its destination.
 - **Covers**: an uploaded image, an image URL or the provider's thumbnail, with an optional play button over audio and video.
 - **Resource details**: fields defined by the site, grouped by category, with types such as text, tags, badges, dates, durations and web addresses. Each activity chooses which details show on the course page and which in the viewer; the course page shows up to three as badges and opens the rest in a dialog.
 - **URL variables**: insert `{{course_shortname}}` or `{{user_lang}}` in a link, or add them as query parameters, and each learner opens the address built for them.
@@ -60,7 +60,7 @@ A release is named after the delivery and the lowest Moodle version of the line,
 ### Add a Smart URL to a course (teachers)
 
 1. Turn editing on, choose **Add an activity or resource** and pick **Smart URL**.
-2. Enter the **Title** and the **Link**, or press **Choose a resource...** under the link when a catalogue extension is installed (for example one with the URL activities of the course): a dialog lists its resources, and choosing one copies its link, and its title when the title is empty. The Smart URL keeps its own copy and is not linked to the resource. Insert variables in the link or add URL parameters below it (see [URL variables](#url-variables)); the **Link preview** shows the address with sample values.
+2. Enter the **Title** and the **Link**, or press **Choose a resource...** under the link when a catalogue extension is installed (for example one with the URL activities of the course): a dialog lists its resources, and choosing one copies its link, and its title when the title is empty. The Smart URL keeps its own copy and is not linked to the resource. Insert variables in the link or add URL parameters below it (see [URL variables](#url-variables)); the **Link preview** shows the address with each parameter and variable name in place, and **Preview appearance** shows it with sample values.
 3. Under **Appearance**, set the **Course layout**, where the resource **Opens in**, the **Viewer layout** and the **Cover source**. The defaults come from the site settings.
 4. Fill in the **Resource details** and choose which of them show on the course page and in the viewer.
 5. Open **Preview appearance** to see the draft before saving, then save.
@@ -81,13 +81,13 @@ A release is named after the delivery and the lowest Moodle version of the line,
 
 ### Manage the catalogue (administrators)
 
-Open **Site administration → Plugins → Activity modules → Smart URL → Configuration**. The page has three tabs:
+Open **Site administration → Plugins → Activity modules → Smart URL → Configuration** (site administrators only). The page has three tabs:
 
 - **Categories** group the resource fields in the activity form and on the resource page. Deleting a category asks whether to move its fields to another one or keep them inactive.
-- **Resource fields** describe each resource. A field has a key, a type (text, long text, number, date, duration, yes or no, web address, list, tags, badge or structured data), a category, a display priority (*Highlighted*, *Standard* or *Hidden*) and whether it is searchable and filterable.
+- **Resource fields** describe each resource. A field has a key, a type (text, long text, number, date, duration, yes or no, web address, tags, badge, or a type added by an extension), a category, a display priority (*Highlighted*, *Standard* or *Hidden*) and whether it is searchable and filterable.
 - **URL variables** are the values a link can take.
 
-Disable a field or a variable to keep it and the values stored for it; delete it to remove it. Each list filters as you type and pages its rows.
+A disabled field is hidden and its stored values are kept. Deleting a field removes it from the catalogue, and the values already stored remain as custom details. A disabled or deleted variable reaches the site empty. Each list filters as you type and pages its rows.
 
 ## URL variables
 
@@ -107,7 +107,7 @@ https://library.example.org/course/{{course_shortname}}/reading-list?lang={{user
 ```
 
 - **In the address**: `{{key}}` is replaced by the value of the variable for the person who opens the resource.
-- **As a URL parameter**: each row under the link adds a query parameter with a variable or a fixed value, named after the variable's suggested parameter unless the row names it.
+- **As a URL parameter**: each row under the link adds a query parameter with a variable or a fixed value, which takes the variable's suggested name when the row has none yet. A row without a name is ignored.
 
 > [!WARNING]
 > A variable taken from the user, such as the email, the username or a profile field, is sent to the external site in the address. Smart URL does not store it, and its privacy declaration says so, but only use those variables with sites that are meant to receive them.
@@ -142,10 +142,10 @@ Editing is split by area, so a role, or an integration that manages an activity,
 | `mod/smarturl:editmetadata` | Activity | Editing teacher, manager | Resource details |
 | `mod/smarturl:editcompletion` | Activity | Editing teacher, manager | Completion conditions |
 | `mod/smarturl:editavailability` | Activity | Editing teacher, manager | Access restrictions |
-| `mod/smarturl:delete` | Activity | Editing teacher, manager | Deleting a Smart URL |
-| `mod/smarturl:reorder` | Course | Editing teacher, manager | Reordering Smart URLs inside a section |
-| `mod/smarturl:movesection` | Course | Editing teacher, manager | Moving Smart URLs to another section |
-| `mod/smarturl:manageschema` | System | Manager | Managing categories, resource fields and URL variables |
+| `mod/smarturl:delete` | Activity | Editing teacher, manager | Declared only: deleting follows Moodle's course permissions |
+| `mod/smarturl:reorder` | Course | Editing teacher, manager | Declared only: reordering follows Moodle's course permissions |
+| `mod/smarturl:movesection` | Course | Editing teacher, manager | Declared only: moving follows Moodle's course permissions |
+| `mod/smarturl:manageschema` | System | Manager | Managing resource fields and URL variables through the web services; the **Configuration** page is for site administrators |
 | `mod/smarturl:manageexternal` | System | Manager | Managing Smart URLs through the web services |
 
 ### Completion, backup and privacy
@@ -178,9 +178,9 @@ The plugin installs an external service, **Smart URL External API** (`mod_smartu
 | `mod_smarturl_save_instances` | write | Creates or updates a batch of complete resources, with a result for each item. |
 | `mod_smarturl_create_instances` | write | Creates Smart URLs with their availability, parameters, metadata, presentation and translations. An idnumber that already exists returns its activity instead of creating another one. |
 | `mod_smarturl_update_instances` | write | Updates Smart URLs. |
-| `mod_smarturl_delete_instances` | write | Deletes Smart URLs by course module id or idnumber. |
+| `mod_smarturl_delete_instances` | write | Deletes Smart URLs by course module id. |
 
-The service also carries the functions that the interface of the plugin calls (metadata, catalogue, link preview and view tracking). Every function checks the capabilities of whoever calls it.
+The service also carries functions for metadata, the catalogues of fields and variables, resource catalogues, link preview and view tracking. Every function checks the capabilities of whoever calls it.
 
 Smart URL stores no governance of its own. An integration that manages an activity uses the standard mechanisms of Moodle: the idnumber of the course module, its availability, capabilities, and form elements frozen from the `coursemodule_standard_elements` callback. The link builder shows read-only when `externalurl` is frozen.
 
@@ -265,7 +265,7 @@ Pull requests to `main` and `MOODLE_*_STABLE` run `moodle-plugin-ci` against eve
 | A variable reaches the site empty | The variable is disabled or was deleted, or the course or the user has no value for it (an empty idnumber or profile field). |
 | The viewer window does not open | The browser blocked the pop-up. Allow pop-ups for the site or choose **Viewer tab**. |
 | The link or the details cannot be edited | `mod/smarturl:editurl` or `mod/smarturl:editmetadata` is prohibited on the activity, or an integration froze `externalurl`. |
-| A YouTube or Vimeo resource has no cover | The cover source is not **Automatic** or **Provider image**, or the provider has no thumbnail for it. |
+| A YouTube resource has no cover | The cover source is **No image**, no image was given, or the provider has no thumbnail for it (Vimeo resources have none). |
 | An extension has no settings button | The extension has no settings of its own. |
 | The web service is denied | The user needs `mod/smarturl:manageexternal` and must be authorised on **Smart URL External API**, which is restricted to the users it lists. |
 

@@ -1,0 +1,81 @@
+{
+  "name": "new-field",
+  "session": {
+    "username": "suadmin",
+    "passwordEnv": "DOCS_PASSWORD"
+  },
+  "path": "/mod/smarturl/admin.php?tab=fields&lang={lang}",
+  "actions": [
+    {
+      "action": "waitForIdle"
+    },
+    {
+      "action": "waitForStable",
+      "selector": "[data-region=tablewrap] tbody tr"
+    },
+    {
+      "action": "click",
+      "selector": "[data-action=add]"
+    },
+    {
+      "action": "waitFor",
+      "selector": ".modal.show [name=name]"
+    },
+    {
+      "action": "waitForIdle"
+    },
+    {
+      "action": "fill",
+      "selector": ".modal.show [name=name]",
+      "value": "Studio"
+    },
+    {
+      "action": "fill",
+      "selector": ".modal.show [name=shortname]",
+      "value": "studio"
+    },
+    {
+      "action": "fill",
+      "selector": ".modal.show [name=description]",
+      "value": "Studio that made the film"
+    },
+    {
+      "action": "waitForIdle"
+    }
+  ],
+  "padding": 0,
+  "crop": ".modal.show .modal-content",
+  "viewport": {
+    "width": 1280,
+    "height": 1100
+  },
+  "callouts": [
+    {
+      "selector": ".modal.show [name=name]",
+      "side": "left"
+    },
+    {
+      "selector": ".modal.show [name=shortname]",
+      "side": "left"
+    },
+    {
+      "selector": ".modal.show [name=categoryid]",
+      "side": "left"
+    },
+    {
+      "selector": ".modal.show [name=datatype]",
+      "side": "left"
+    },
+    {
+      "selector": ".modal.show [name=display_priority]",
+      "side": "left"
+    },
+    {
+      "selector": ".modal.show .modal-footer [data-action=save]",
+      "side": "left"
+    }
+  ],
+  "hide": [
+    "[data-region=footer-container-popover]"
+  ]
+}

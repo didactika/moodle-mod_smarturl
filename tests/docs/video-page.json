@@ -1,0 +1,31 @@
+{
+  "name": "video-page",
+  "path": "/course/view.php?name=SU-FILM&lang={lang}",
+  "actions": [
+    {
+      "action": "waitForIdle"
+    },
+    {
+      "action": "click",
+      "selector": "#section-1 a:has-text(\"Big Buck Bunny\") >> visible=true >> nth=0"
+    },
+    {
+      "action": "waitFor",
+      "selector": "[data-region=viewer] iframe"
+    },
+    {
+      "action": "waitForIdle"
+    },
+    {
+      "action": "pause",
+      "ms": 4000
+    }
+  ],
+  "crop": [
+    "#page-header",
+    "[data-region=viewer]"
+  ],
+  "hide": [
+    "[data-region=footer-container-popover]"
+  ]
+}

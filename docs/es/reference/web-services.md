@@ -1,51 +1,45 @@
 ---
 title: Servicios web
-summary: Cree, consulte, modifique y elimine Smart URL desde otros sistemas, con su presentación, sus restricciones, sus detalles y sus traducciones.
-order: 20
+summary: Las funciones de Smart URL, sus parámetros y las capacidades que necesitan.
+order: 40
 ---
 
-El plugin instala un servicio externo, **Smart URL External API** (`mod_smarturl`), al que solo pueden acceder los usuarios autorizados. Autorice a un usuario que tenga la capacidad `mod/smarturl:manageexternal` y use su token.
+El servicio **Smart URL External API** (`mod_smarturl`) reúne estas funciones y está restringido a sus usuarios autorizados. Consulte [Permitir que una integración gestione Smart URL](page:guides/administrators/let-an-integration-manage-smart-urls).
 
-| Función | Tipo | Qué hace |
+## Actividades
+
+| Función | Parámetros | Devuelve | Necesita |
+|---|---|---|---|
+| `mod_smarturl_create_instances` | `instances[]`: `courseid`, `section`, `name`, `externalurl` y, opcionalmente, `idnumber`, `intro`, `showdescription`, `visible`, `displaymode`, `popupwidth`, `popupheight`, `aspectratio`, `thumbnailurl`, `durationseconds`, `completion`, `completionview`, `completionexpected`, `availability`, `presentationjson`, `translationsjson`, `parametersjson`, `metadata[]` (`key`, `value`) | `cmid`, `smarturlid`, `idnumber`, `created`; un número de ID existente devuelve `created=false` | `manageexternal`, `addinstance` |
+| `mod_smarturl_update_instances` | `instances[]`: `cmid` y cualquiera de los campos anteriores; solo cambian los enviados, y `metadata` sustituye los datos | Resultado de cada elemento | `manageexternal` |
+| `mod_smarturl_delete_instances` | `cmids[]` | `cmid`, `deleted` | `manageexternal` |
+| `mod_smarturl_get_instances` | `courseids[]`, `page`, `perpage` (1 a 200, 50 por defecto), `includedetails` | Actividades | `manageexternal` |
+| `mod_smarturl_save_instances` | `items[]` (hasta 100): `reference`, `data` (JSON de un elemento de creación o actualización); un elemento cuyo número de ID existe en el curso lo actualiza | `reference`, `cmid`, `saved`, `error` de cada elemento | `manageexternal` |
+| `mod_smarturl_get_editor_context` | `courseid`, `cmid` (0 para una nueva) | El catálogo en JSON | Gestionar actividades en la actividad, o `addinstance` en el curso |
+
+## Datos, vistas y catálogos
+
+| Función | Parámetros | Necesita |
 |---|---|---|
-| `mod_smarturl_get_editor_context` | lectura | Devuelve en una sola llamada el catálogo que necesita un editor: categorías, campos y variables. |
-| `mod_smarturl_get_instances` | lectura | Devuelve Smart URL y, si se pide, un resumen breve de sus detalles. |
-| `mod_smarturl_save_instances` | escritura | Crea o actualiza un lote de recursos completos y devuelve el resultado de cada uno. |
-| `mod_smarturl_create_instances` | escritura | Crea Smart URL con sus restricciones, parámetros, detalles, presentación y traducciones. |
-| `mod_smarturl_update_instances` | escritura | Actualiza Smart URL existentes. |
-| `mod_smarturl_delete_instances` | escritura | Elimina Smart URL por ID de módulo de curso o por número de identificación. |
+| `mod_smarturl_get_metadata` | `cmid`, `query`, `group`, `page`, `perpage`; no incluye los campos ocultos | `view` |
+| `mod_smarturl_set_metadata` | `cmid`, `entries[]`, `mode` (`replace` o `merge`) | `manageexternal` o `editmetadata` |
+| `mod_smarturl_track_view` | `cmid`, `fromviewer` | `view` |
+| `mod_smarturl_get_catalogue_resources` | `courseid`, `cmid`, `catalogue`; devuelve `title`, `url`, `host`, `description` | `editurl`, y `addinstance` para una actividad nueva |
 
-El servicio incluye también las funciones que usa la propia interfaz del plugin: detalles, catálogo, vista previa del enlace y registro de visualizaciones. Todas comprueban las capacidades del usuario que hace la llamada.
+## Catálogo de campos y variables
 
-```bash
-curl -X POST "https://yourmoodle.example.com/webservice/rest/server.php" \
-  -d "wstoken=YOUR_TOKEN" \
-  -d "wsfunction=mod_smarturl_get_editor_context" \
-  -d "moodlewsrestformat=json" \
-  -d "courseid=2"
-```
-
-## Reglas
-
-- **Las integraciones identifican las actividades por su número de identificación.** Si ya existe una actividad con ese número, `create_instances` la devuelve en lugar de crear otra, así que una llamada se puede repetir sin crear duplicados.
-- **Restricciones estándar.** Las funciones reciben y devuelven la `availability` estándar del módulo de curso, en formato JSON.
-- **Solo mecanismos de Moodle.** Smart URL no guarda bloqueos ni políticas propias. Una integración que gestiona una actividad usa lo que ofrece Moodle: el número de identificación del módulo de curso, sus restricciones, las capacidades y los campos del formulario bloqueados con la función `coursemodule_standard_elements`. Si `externalurl` está bloqueado, el enlace aparece en modo de solo lectura en el formulario.
-
-## Presentación
-
-Las funciones de escritura reciben la apariencia de un recurso en el objeto JSON `presentationjson`, y las de lectura la devuelven en ese mismo formato. Todas las claves son opcionales: si se omite una, se conserva el valor guardado o, en un recurso nuevo, el valor por defecto.
-
-| Clave | Valores | Por defecto |
+| Función | Parámetros | Necesita |
 |---|---|---|
-| `course` | `LINK`, `CARD`, `IMAGE` | `LINK` |
-| `launch` | `AUTO`, `ACTIVITY`, `VIEWERTAB`, `VIEWERWINDOW`, `EXTERNAL`, `EXTERNALTAB`, `EXTERNALWINDOW`, `INLINE` | `AUTO` |
-| `viewer` | `AUTO`, `EMBED`, `POSTER`, `LINK`, `MODAL` | `AUTO` |
-| `poster` | `AUTO`, `UPLOAD`, `URL`, `PROVIDER`, `NONE` | `AUTO` |
-| `title`, `icon` | Si una tarjeta muestra el nombre y el icono de la actividad | `true` |
-| `play` | Botón de reproducción sobre la portada de audios y vídeos | `false` |
-| `deferred` | El recurso se carga cuando alguien lo abre, después de que Moodle compruebe el acceso | `false` |
-| `coursefields`, `viewerfields` | `null` para usar los valores por defecto, `[]` para no mostrar ninguno, o la lista de claves de los campos que se muestran, en orden | `null` |
-| `cardwidth` | Ancho de una tarjeta o imagen en la página del curso, en %: `100`, `75`, `66`, `50`, `33` o `25` | `100` |
-| `coverratio` | `ORIGINAL`, `2:1`, `16:9`, `4:3`, `1:1` o `21:9` | `2:1` |
+| `mod_smarturl_list_meta_types` | `enabledonly`, `page`, `perpage` | `manageschema`, `manageexternal` o `addinstance` a nivel de sistema |
+| `mod_smarturl_save_meta_type` | `id`, `shortname`, `name`, `description`, `group_name`, `datatype`, `display_priority` (`PRIMARY`, `SECONDARY`, `HIDDEN`), `searchable`, `filterable`, `enabled`, `categoryid` | `manageschema` |
+| `mod_smarturl_delete_meta_type` | `id` | `manageschema` |
+| `mod_smarturl_list_param_defs` | `enabledonly`, `page`, `perpage` | Como `list_meta_types` |
+| `mod_smarturl_save_param_def` | `id`, `shortname`, `name`, `description`, `source_type`, `source_key`, `default_query_param`, `enabled` | `manageschema` |
+| `mod_smarturl_delete_param_def` | `id` | `manageschema` |
+| `mod_smarturl_preview_url` | `template`, `courseid`, `bindings[]` (`param`, `mode` `def` o `static`, `var`, `value`); devuelve la dirección resuelta | `manageschema` |
 
-Los valores de `course`, `launch`, `viewer` y `poster` corresponden a las opciones descritas en [Cómo se ve y se abre un recurso](page:concepts/presentation). La descripción se muestra en la página del curso si está activado el campo estándar `showdescription` del módulo de curso. `deferred` no aparece en el formulario: cada actividad conserva su valor, y una integración puede cambiarlo.
+Las capacidades son `mod/smarturl:<nombre>`.
+
+## Valores de presentación
+
+`presentationjson` admite `course` (`LINK`, `CARD`, `IMAGE`), `launch` (`AUTO`, `ACTIVITY`, `VIEWERTAB`, `VIEWERWINDOW`, `EXTERNAL`, `EXTERNALTAB`, `EXTERNALWINDOW`, `INLINE`), `viewer` (`AUTO`, `EMBED`, `POSTER`, `LINK`, `MODAL`), `poster` (`AUTO`, `UPLOAD`, `URL`, `PROVIDER`, `NONE`), `title`, `icon`, `play`, `deferred`, `coursefields`, `viewerfields`, `cardwidth` y `coverratio`.

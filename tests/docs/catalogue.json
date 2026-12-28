@@ -1,0 +1,48 @@
+{
+  "name": "catalogue",
+  "session": {
+    "username": "suadmin",
+    "passwordEnv": "DOCS_PASSWORD"
+  },
+  "path": "/mod/smarturl/admin.php?tab=fields&lang={lang}",
+  "actions": [
+    {
+      "action": "waitForIdle"
+    },
+    {
+      "action": "waitForStable",
+      "selector": "[data-region=tablewrap] tbody tr"
+    }
+  ],
+  "viewport": {
+    "width": 1280,
+    "height": 1600
+  },
+  "hide": [
+    "[data-region=footer-container-popover]",
+    "[data-region=tablewrap] tbody tr:nth-child(n+8)"
+  ],
+  "crop": [
+    "#page-header",
+    "[data-region=catalogue]"
+  ],
+  "callouts": [
+    {
+      "selector": "[data-region=catalogue] .nav-tabs"
+    },
+    {
+      "selector": "[data-action=add]",
+      "side": "left"
+    },
+    {
+      "selector": "[data-region=search]"
+    },
+    {
+      "selector": "[data-region=chips]"
+    },
+    {
+      "selector": "[data-region=tablewrap] tbody tr >> nth=0 >> td:last-child",
+      "side": "right"
+    }
+  ]
+}

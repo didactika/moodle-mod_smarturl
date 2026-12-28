@@ -1,21 +1,23 @@
 ---
 title: Troubleshooting
-summary: The usual problems, and what causes them.
+summary: Usual problems and their causes.
 order: 90
 ---
 
-| Problem | Possible cause |
+| Problem | Cause and solution |
 |---|---|
-| An embedded web page is blank | The site refuses to be framed. Use **Automatic** or **External link** as the viewer layout, or open it on the external site |
-| A variable reaches the site empty | The variable is disabled or was deleted, or the course or the user has no value for it, such as an empty ID number or profile field |
-| The viewer window or the external window does not open | The browser blocked the pop-up. Allow pop-ups for the site, or choose **Viewer tab** or **External tab** |
-| The link or the details can not be edited | `mod/smarturl:editurl` or `mod/smarturl:editmetadata` is prohibited in the activity, or an integration froze `externalurl` |
-| A YouTube or Vimeo resource has no cover | The cover source is not **Automatic** or **Provider image**, or the provider has no thumbnail for it |
-| **Choose a resource...** is not under the link | No resource catalogue is enabled, or you can not edit the link |
-| A field type is not offered in **Field type** | Its metadata type extension is disabled |
-| An extension has no settings button | The extension has no settings of its own |
-| A field does not show on the course page | Its display priority is not **Highlighted**, it is disabled or its category is, or the activity chooses its own fields |
-| The translated title is not shown | The language of the person has no translation, or the translated title is empty |
-| The web service is denied | The user needs `mod/smarturl:manageexternal` and must be authorised on **Smart URL External API**, which is restricted to the users it lists |
+| An embedded page is blank | The site refuses to be framed. Use **Automatic** or **External link** as viewer layout |
+| Saving shows **Invalid parameter value detected** | A resource detail does not fit its field type. Go back and correct it |
+| "Please enter a valid web address" | The link has spaces, a user and password, or a protocol other than HTTP or HTTPS |
+| A variable arrives empty | It is disabled or deleted, or the course or user has no value for it |
+| A pop-up window does not open | The browser blocked it. Allow pop-ups, or use a tab option |
+| Part of the form is read-only | Your role lacks a [capability](page:reference/permissions), or an integration manages the link |
+| A card has no cover | The cover source is **No image**, no image was given, or the provider has no thumbnail (Vimeo has none) |
+| **Choose a resource...** is missing | No catalogue is enabled, or you cannot edit the link |
+| A field type is not offered | Its extension is disabled |
+| A field does not show on the course page | It is not **Highlighted**, it or its category is disabled, or the activity chooses its own fields |
+| The translated title does not show | The language has no translation |
+| **Configuration** is not in the menu | Only site administrators see it |
+| A web service is denied | Check the [capabilities](page:reference/permissions), the authorised users of the service and that web services are enabled |
 
-To report a bug or ask for a feature, open an [issue](https://github.com/didactika/moodle-mod_smarturl/issues) with your Moodle and PHP versions, the settings of the activity and what you expected to happen.
+Report problems in the [issue tracker](https://github.com/didactika/moodle-mod_smarturl/issues) with your Moodle and PHP versions.

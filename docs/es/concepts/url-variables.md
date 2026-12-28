@@ -1,59 +1,50 @@
 ---
 title: Variables de URL
-summary: Cómo el enlace de una Smart URL incorpora datos del curso, del usuario, de la actividad y del sitio, ya sea dentro de la dirección o como parámetros.
+summary: Cómo el enlace de un Smart URL toma valores del curso, del usuario, de la actividad y del sitio.
 order: 20
 ---
 
-Una variable de URL es un dato que cambia según el curso o la persona que abre el recurso, como el nombre corto del curso o el idioma del usuario. Con variables en el enlace, cada estudiante abre una dirección adaptada a él: la bibliografía de su curso en la biblioteca, una plataforma que lo reconoce por su número de identificación o un sitio en su idioma.
+Una variable de URL es un valor que cambia con el curso o con la persona que abre el recurso, como el nombre corto del curso o el idioma del usuario.
 
 ```text
 https://library.example.org/course/{{course_shortname}}/reading-list?lang={{user_lang}}
 ```
 
-Para un estudiante del curso `HIST101` que usa Moodle en español, ese enlace abre `https://library.example.org/course/HIST101/reading-list?lang=es`.
+Para un usuario del curso `HIST101` cuyo idioma es el español, ese enlace abre `https://library.example.org/course/HIST101/reading-list?lang=es`.
 
 ## Dos formas de usar una variable
 
-Puede combinar las dos en un mismo enlace.
+- **En la dirección:** `{{clave}}` se sustituye por el valor, codificado para una URL. Una clave que no es una variable se sustituye por nada.
+- **Como parámetro:** cada fila de **Variables de URL** añade un parámetro con una variable o un **Valor fijo**. Consulte [Añadir variables a un enlace](page:guides/teachers/add-url-variables).
 
-- **Dentro de la dirección:** `{{clave}}` se sustituye por el valor de la variable, ya codificado para la URL. Si la clave no corresponde a ninguna variable, se elimina del enlace.
-- **Como parámetro:** cada fila de **Variables de URL** (debajo del enlace) añade un parámetro de consulta con el valor de una variable o con un **Valor fijo**. El parámetro se llama como el **Parámetro sugerido** de la variable, salvo que la fila indique otro nombre en **Nombre del parámetro**.
+## De dónde sale el valor
 
-Debajo de las filas, la **Vista previa del enlace** muestra el enlace completo con el valor de cada variable. La [Vista previa](page:guides/preview) muestra el recurso tal como lo vería un estudiante.
-
-## De dónde sale el valor de una variable
-
-Cada variable tiene un **Origen**:
-
-| Origen | Qué toma |
+| Origen | Toma |
 |---|---|
-| **Datos de Moodle** | Un dato del curso, del usuario, de la actividad o del sitio. |
-| **Campo personalizado del curso** | Un campo personalizado del curso, indicado por su nombre corto. |
-| **Campo personalizado del perfil** | Un campo personalizado del perfil del usuario, indicado por su nombre corto. |
-| **Valor fijo** | Siempre el mismo texto, como la clave que una plataforma externa asigna al sitio. |
+| **Datos de Moodle** | Un valor del curso, del usuario, de la actividad o del sitio |
+| **Campo personalizado del curso** | Un campo personalizado del curso, por su nombre corto |
+| **Campo personalizado del perfil** | Un campo personalizado del perfil del usuario, por su nombre corto |
+| **Valor fijo** | El mismo texto en todas partes |
 
-Los datos disponibles en **Datos de Moodle** son:
+Los valores de **Datos de Moodle** y las variables que se instalan con ellos:
 
-| Dato | Variable instalada | Parámetro sugerido |
+| Valor | Variable | Parámetro sugerido |
 |---|---|---|
 | `course.id` | `course_id` | `courseid` |
 | `course.shortname` | `course_shortname` | `course` |
 | `course.idnumber` | `course_idnumber` | `course_code` |
-| `course.fullname`, `course.category`, `course.format`, `course.lang` | | |
 | `user.id` | `user_id` | `userid` |
 | `user.username` | `user_username` | `username` |
 | `user.email` | `user_email` | `email` |
 | `user.idnumber` | `user_idnumber` | `user_idnumber` |
 | `user.lang` | `user_lang` | `lang` |
 | `user.roles` | `user_roles` | `roles` |
-| `user.firstname`, `user.lastname` | | |
 | `cm.id` | `cm_id` | `cmid` |
 | `site.url` | `site_url` | `campus` |
-| `site.shortname` | | |
 
-`course.lang` es el idioma forzado en el curso o, si el curso no fuerza ninguno, el idioma actual. `user.roles` son los nombres cortos de los roles del usuario en la actividad, separados por comas. Para usar un dato que no tiene variable instalada, [añada una variable](page:guides/catalogue#variables-de-url).
+`course.fullname`, `course.category`, `course.format`, `course.lang`, `user.firstname`, `user.lastname` y `site.shortname` no tienen variable instalada; un administrador puede [añadirla](page:guides/administrators/url-variables). `course.lang` es el idioma forzado en el curso, o el idioma actual. `user.roles` son los nombres cortos de los roles del usuario en la actividad, separados por comas.
 
-Si una variable está desactivada o no tiene valor (por ejemplo, un curso sin número de identificación o un campo del perfil sin rellenar), el sitio externo la recibe vacía.
+Una variable desactivada o eliminada, o un valor vacío, llega vacío al sitio.
 
 > [!WARNING]
-> Las variables con datos del usuario, como el correo, el nombre de usuario o un campo del perfil, se envían al sitio externo dentro de la dirección. Smart URL no las almacena, como indica su declaración de privacidad. Aun así, úselas solo con sitios que deban recibir esos datos.
+> Una variable tomada del usuario, como el correo o un campo del perfil, se envía al sitio externo en la dirección. Úsela solo con sitios que deban recibirla.

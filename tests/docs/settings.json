@@ -1,0 +1,53 @@
+{
+  "name": "settings",
+  "session": {
+    "username": "suadmin",
+    "passwordEnv": "DOCS_PASSWORD"
+  },
+  "path": "/admin/settings.php?section=modsettingsmarturl&lang={lang}",
+  "actions": [
+    {
+      "action": "waitForIdle"
+    }
+  ],
+  "viewport": {
+    "width": 1280,
+    "height": 1300
+  },
+  "crop": [
+    "#page-header",
+    "#region-main"
+  ],
+  "callouts": [
+    {
+      "selector": "#id_s_mod_smarturl_defaultcoursestyle",
+      "side": "left"
+    },
+    {
+      "selector": "#id_s_mod_smarturl_defaultlaunch",
+      "side": "left"
+    },
+    {
+      "selector": "#id_s_mod_smarturl_defaultviewer",
+      "side": "left"
+    },
+    {
+      "selector": "#id_s_mod_smarturl_defaultposter",
+      "side": "left"
+    },
+    {
+      "selector": "#id_s_mod_smarturl_defaultpopupwidth",
+      "side": "left"
+    },
+    {
+      "selector": "#id_s_mod_smarturl_defaultpopupheight",
+      "side": "left"
+    },
+    {
+      "selector": "#adminsettings button[type=submit] >> nth=-1"
+    }
+  ],
+  "hide": [
+    "[data-region=footer-container-popover]"
+  ]
+}
