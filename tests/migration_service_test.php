@@ -117,4 +117,69 @@ final class migration_service_test extends \advanced_testcase {
         $this->assertContains('\\core\\event\\course_module_completion_updated', $eventnames);
         $this->assertContains('\\core\\event\\course_module_deleted', $eventnames);
     }
+
+    /**
+     * Every variable with an equivalent is mapped, and a URL with one that has none stays and is reported.
+     */
+    public function test_parameters_are_mapped_or_the_activity_is_skipped(): void {
+        global $DB;
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        $course = $this->getDataGenerator()->create_course();
+        $mapped = $this->getDataGenerator()->create_module('url', [
+            'course' => $course->id,
+            'parameter_0' => 'cm',
+            'variable_0' => 'urlcmid',
+            'parameter_1' => 'server',
+            'variable_1' => 'serverurl',
+        ]);
+        $skipped = $this->getDataGenerator()->create_module('url', [
+            'course' => $course->id,
+            'parameter_0' => 'site',
+            'variable_0' => 'sitename',
+        ]);
+
+        $dry = url_migrator::run(['courseid' => (int)$course->id, 'dryrun' => true]);
+        $this->assertSame([(int)$mapped->cmid], array_column($dry['items'], 'oldcmid'));
+        $this->assertSame([(int)$skipped->cmid], array_column($dry['skipped'], 'oldcmid'));
+
+        $report = url_migrator::run(['courseid' => (int)$course->id]);
+
+        $this->assertSame(2, $report['matched']);
+        $this->assertSame(1, $report['migrated']);
+        $this->assertSame([['parameter' => 'site', 'variable' => 'sitename']], $report['skipped'][0]['parameters']);
+        $this->assertStringContainsString('"site"', $report['skipped'][0]['reason']);
+        $this->assertTrue($DB->record_exists('course_modules', ['id' => $skipped->cmid]));
+        $bindings = json_decode(
+            $DB->get_field('smarturl', 'parameters_json', ['id' => $report['items'][0]['smarturlid']]),
+            true
+        );
+        $this->assertSame(['cm_id', 'site_url'], array_column($bindings, 'var'));
+    }
+
+    /**
+     * A URL that cannot be migrated stays with its idnumber, is reported, and the others are migrated.
+     */
+    public function test_a_failure_keeps_the_original_and_goes_on(): void {
+        global $DB;
+        $this->resetAfterTest();
+        $this->preventResetByRollback();
+        $this->setAdminUser();
+        $course = $this->getDataGenerator()->create_course();
+        $broken = $this->getDataGenerator()->create_module('url', [
+            'course' => $course->id,
+            'externalurl' => 'ftp://example.org/file',
+        ], ['idnumber' => 'broken']);
+        $this->getDataGenerator()->create_module('url', ['course' => $course->id]);
+
+        $report = url_migrator::run(['courseid' => (int)$course->id]);
+
+        $this->assertSame(1, $report['migrated']);
+        $this->assertSame([(int)$broken->cmid], array_column($report['failed'], 'oldcmid'));
+        $this->assertNotEmpty($report['failed'][0]['reason']);
+        $this->assertSame('broken', $DB->get_field('course_modules', 'idnumber', ['id' => $broken->cmid]));
+        $this->assertSame(1, $DB->count_records('smarturl', ['course' => $course->id]));
+        $this->assertSame(2, $DB->count_records('course_modules', ['course' => $course->id]));
+        $this->assertFalse($DB->is_transaction_started());
+    }
 }

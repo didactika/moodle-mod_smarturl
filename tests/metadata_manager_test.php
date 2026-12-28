@@ -82,4 +82,79 @@ final class metadata_manager_test extends \advanced_testcase {
         $this->assertContains('resolution_profile', $keys);
         $this->assertFalse($DB->record_exists('smarturl_meta_type', ['id' => $customtype->id]));
     }
+
+    /**
+     * A value its field type refuses is rejected before anything is written; a stored value is not checked again and a
+     * disabled field is skipped.
+     */
+    public function test_rejected_value_leaves_nothing_half_saved(): void {
+        global $CFG, $DB;
+        require_once($CFG->dirroot . '/mod/smarturl/lib.php');
+        $this->resetAfterTest();
+        $this->setAdminUser();
+
+        $course = $this->getDataGenerator()->create_course();
+        $smarturl = $this->getDataGenerator()->create_module('smarturl', ['course' => $course->id, 'name' => 'Original']);
+        $refused = [['key' => 'year', 'value' => 'soon']];
+
+        try {
+            smarturl_update_instance((object)[
+                'instance' => $smarturl->id,
+                'coursemodule' => $smarturl->cmid,
+                'name' => 'Changed',
+                'metadata_entries' => $refused,
+            ]);
+            $this->fail('The value should be refused.');
+        } catch (\invalid_parameter_exception) {
+            $this->assertSame('Original', $DB->get_field('smarturl', 'name', ['id' => $smarturl->id]));
+        }
+
+        $count = $DB->count_records('smarturl');
+        try {
+            smarturl_add_instance((object)[
+                'course' => $course->id,
+                'name' => 'New',
+                'externalurl' => 'https://example.org',
+                'metadata_entries' => $refused,
+            ]);
+            $this->fail('The value should be refused.');
+        } catch (\invalid_parameter_exception) {
+            $this->assertSame($count, $DB->count_records('smarturl'));
+        }
+
+        $DB->insert_record('smarturl_meta_value', (object)[
+            'smarturlid' => $smarturl->id,
+            'typeid' => $DB->get_field('smarturl_meta_type', 'id', ['shortname' => 'year']),
+            'value_text' => 'soon',
+            'sortorder' => 1,
+            'timemodified' => time(),
+        ]);
+        metadata_repository::validate_for_instance((int)$smarturl->id, $refused);
+
+        $DB->set_field('smarturl_meta_type', 'enabled', 0, ['shortname' => 'year']);
+        metadata_repository::validate_for_instance(0, $refused);
+    }
+
+    /**
+     * The activity form reports a refused value on the resource details section.
+     */
+    public function test_form_reports_a_rejected_value(): void {
+        global $CFG, $PAGE;
+        require_once($CFG->dirroot . '/course/modlib.php');
+        require_once($CFG->dirroot . '/mod/smarturl/mod_form.php');
+        $this->resetAfterTest();
+        $this->setAdminUser();
+
+        $course = $this->getDataGenerator()->create_course();
+        $smarturl = $this->getDataGenerator()->create_module('smarturl', ['course' => $course->id]);
+        $PAGE->set_course($course);
+        $cm = get_coursemodule_from_instance('smarturl', $smarturl->id, $course->id, false, MUST_EXIST);
+        [$cm, , , $data, $section] = get_moduleinfo_data($cm, $course);
+        $form = new \mod_smarturl_mod_form($data, $section->section, $cm, $course);
+
+        $submitted = ['metadata_json' => '[{"key":"year","value":"soon"}]'] + (array)$data;
+        $this->assertArrayHasKey('metadatainfo', $form->validation($submitted, []));
+        $submitted['metadata_json'] = '[{"key":"year","value":"2026"}]';
+        $this->assertArrayNotHasKey('metadatainfo', $form->validation($submitted, []));
+    }
 }

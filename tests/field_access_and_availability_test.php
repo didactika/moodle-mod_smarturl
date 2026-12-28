@@ -30,6 +30,7 @@ use mod_smarturl\local\field_access;
 #[\PHPUnit\Framework\Attributes\CoversClass(\mod_smarturl\local\field_access::class)]
 #[\PHPUnit\Framework\Attributes\CoversClass(\mod_smarturl\local\availability_tree::class)]
 #[\PHPUnit\Framework\Attributes\CoversFunction('smarturl_get_coursemodule_info')]
+#[\PHPUnit\Framework\Attributes\CoversFunction('smarturl_extract_custom_completion_json')]
 final class field_access_and_availability_test extends \advanced_testcase {
     /**
      * An availability tree is kept as sent, an empty one is no restriction, and anything else is refused.
@@ -91,5 +92,21 @@ final class field_access_and_availability_test extends \advanced_testcase {
         $this->assertSame('f/pdf', $info->icon);
         $this->assertStringContainsString("'_blank'", (string)$info->onclick);
         $this->assertStringContainsString('/mod/smarturl/go.php?id=' . $pdfmod->cmid, (string)$info->onclick);
+    }
+
+    /**
+     * An unlocked completion form without rules clears them; a locked one, or a call without a form, keeps them.
+     */
+    public function test_last_custom_completion_rule_can_be_removed(): void {
+        global $CFG;
+        require_once($CFG->dirroot . '/mod/smarturl/lib.php');
+        $this->resetAfterTest();
+        $stored = '{"rule":{"minimum":1}}';
+        $form = new \stdClass();
+
+        $unlocked = (object)['completionunlocked' => 1];
+        $this->assertNull(smarturl_extract_custom_completion_json($unlocked, $form, $stored));
+        $this->assertSame($stored, smarturl_extract_custom_completion_json(new \stdClass(), $form, $stored));
+        $this->assertSame($stored, smarturl_extract_custom_completion_json($unlocked, null, $stored));
     }
 }

@@ -28,7 +28,7 @@ final class preview_draft {
     /** @var array<string, string> The plain fields of the draft, with the type each is cleaned with. */
     private const FIELDS = [
         'name' => PARAM_TEXT,
-        'externalurl' => PARAM_URL,
+        'externalurl' => PARAM_RAW_TRIMMED,
         'thumbnail_url' => PARAM_URL,
         'aspect_ratio' => PARAM_TEXT,
         'parameters_json' => PARAM_TEXT,

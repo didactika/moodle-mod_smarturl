@@ -25,6 +25,7 @@ use mod_smarturl\external\list_param_defs;
 use mod_smarturl\external\set_metadata;
 use mod_smarturl\external\track_view;
 use mod_smarturl\external\update_instances;
+use mod_smarturl\local\presentation;
 
 /**
  * Tests Smart URL external web services.
@@ -139,5 +140,57 @@ final class external_services_test extends \advanced_testcase {
         $deleted = delete_instances::execute([$cmid]);
         $this->assertTrue($deleted[0]['deleted']);
         $this->assertSame(0, get_instances::execute([(int)$course->id])['total']);
+    }
+
+    /**
+     * A display mode changes how a saved presentation opens and keeps the rest of it.
+     */
+    public function test_display_mode_updates_a_saved_presentation(): void {
+        global $DB;
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        $course = $this->getDataGenerator()->create_course();
+        $module = $this->getDataGenerator()->create_module('smarturl', ['course' => $course->id]);
+        update_instances::execute([['cmid' => (int)$module->cmid, 'presentationjson' => '{"course":"CARD","play":true}']]);
+
+        update_instances::execute([['cmid' => (int)$module->cmid, 'displaymode' => 'popup']]);
+
+        $instance = $DB->get_record('smarturl', ['id' => $module->id], '*', MUST_EXIST);
+        $profile = presentation::for_instance($instance);
+        $this->assertSame('EXTERNALWINDOW', $profile['launch']);
+        $this->assertSame('LINK', $profile['viewer']);
+        $this->assertSame('CARD', $profile['course']);
+        $this->assertTrue($profile['play']);
+
+        update_instances::execute([[
+            'cmid' => (int)$module->cmid,
+            'displaymode' => 'EMBED',
+            'presentationjson' => '{"launch":"INLINE"}',
+        ]]);
+        $instance = $DB->get_record('smarturl', ['id' => $module->id], '*', MUST_EXIST);
+        $this->assertSame('INLINE', presentation::for_instance($instance)['launch']);
+    }
+
+    /**
+     * A refused metadata value creates no course module.
+     */
+    public function test_create_with_a_rejected_value_leaves_no_course_module(): void {
+        global $DB;
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        $course = $this->getDataGenerator()->create_course();
+
+        try {
+            create_instances::execute([[
+                'courseid' => (int)$course->id,
+                'section' => 1,
+                'name' => 'Refused',
+                'externalurl' => 'https://example.org',
+                'metadata' => [['key' => 'year', 'value' => 'soon']],
+            ]]);
+            $this->fail('The value should be refused.');
+        } catch (\invalid_parameter_exception) {
+            $this->assertFalse($DB->record_exists('course_modules', ['course' => $course->id]));
+        }
     }
 }

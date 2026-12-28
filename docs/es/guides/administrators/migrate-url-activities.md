@@ -6,6 +6,8 @@ order: 60
 
 Esta página es para administradores del sitio. El script `public/mod/smarturl/cli/migrate_from_url.php` sustituye actividades URL por Smart URL. Cada actividad nueva conserva el curso, la sección, la posición, el número de ID, las restricciones y los ajustes de finalización de la URL; se copian las finalizaciones del alumnado, las condiciones de otras actividades que apuntaban a la URL pasan a apuntar al Smart URL y la URL se elimina.
 
+Los parámetros de la URL pasan a ser parámetros de URL del Smart URL cuando Smart URL tiene una variable equivalente: ID, nombre corto y número de ID del curso; ID, nombre de usuario, correo, número de ID e idioma del usuario; ID del módulo y dirección del sitio. Una URL con cualquier otra variable, como el nombre completo del sitio, no se migra: el informe la recoge en `skipped` con el parámetro y el motivo, también con `--dry-run`. Una URL cuya migración falla queda como estaba y se recoge en `failed`, y las demás se migran.
+
 > [!CAUTION]
 > La migración elimina las actividades URL que sustituye. Ejecútela primero con `--dry-run` y haga una copia de seguridad de los cursos.
 

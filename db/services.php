@@ -54,7 +54,7 @@ $functions = [
     ],
     'mod_smarturl_delete_instances' => [
         'classname' => \mod_smarturl\external\delete_instances::class,
-        'description' => 'Deletes Smart URL module instances by cmid or idnumber.',
+        'description' => 'Deletes Smart URL module instances by cmid.',
         'type' => 'write',
         'capabilities' => 'mod/smarturl:manageexternal',
         'ajax' => false,

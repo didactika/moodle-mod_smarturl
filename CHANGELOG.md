@@ -2,6 +2,20 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.0.3-m503] - 2026-12-28
+
+### Fixed
+- A metadata value its field type does not accept is reported in the **Resource details** section of the activity form, which keeps what was typed, instead of an error page. The web services refuse it before writing anything.
+- The preview of the activity form shows a link with a `{{variable}}` written inside the address, with a sample value, instead of an invalid address.
+- The last custom completion rule of an activity can be removed.
+- `displaymode` of `mod_smarturl_update_instances` also changes where the resource opens and the viewer layout of an activity with a saved presentation, unless `presentationjson` comes with it.
+- The migration of URL activities maps every parameter variable that has an equivalent, including the course module id and the address of the site; the full name of the site is no longer mapped to its address. A URL with a parameter that has no equivalent is left as it is and reported, and a failure leaves the URL as it was, is reported and does not stop the rest.
+- The help of the field selection and the description of `mod_smarturl_delete_instances` say what they do.
+
+### Removed
+- The capabilities `mod/smarturl:reorder`, `mod/smarturl:movesection` and `mod/smarturl:delete`, and the events `resource_moved` and `section_reordered`, which nothing used.
+- The names of two field types that do not exist.
+
 ## [1.0.2-m503] - 2026-12-02
 
 ### Fixed
