@@ -132,7 +132,7 @@ final class metadata_manager_test extends \advanced_testcase {
         metadata_repository::validate_for_instance((int)$smarturl->id, $refused);
 
         $DB->set_field('smarturl_meta_type', 'enabled', 0, ['shortname' => 'year']);
-        metadata_repository::validate_for_instance(0, $refused);
+        metadata_repository::validate_for_instance((int)$smarturl->id, [['key' => 'year', 'value' => 'later']]);
     }
 
     /**
@@ -152,7 +152,10 @@ final class metadata_manager_test extends \advanced_testcase {
         [$cm, , , $data, $section] = get_moduleinfo_data($cm, $course);
         $form = new \mod_smarturl_mod_form($data, $section->section, $cm, $course);
 
-        $submitted = ['metadata_json' => '[{"key":"year","value":"soon"}]'] + (array)$data;
+        $submitted = [
+            'metadata_json' => '[{"key":"year","value":"soon"}]',
+            'availabilityconditionsjson' => '',
+        ] + (array)$data;
         $this->assertArrayHasKey('metadatainfo', $form->validation($submitted, []));
         $submitted['metadata_json'] = '[{"key":"year","value":"2026"}]';
         $this->assertArrayNotHasKey('metadatainfo', $form->validation($submitted, []));

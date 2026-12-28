@@ -35,6 +35,9 @@ interface rule_provider {
     /**
      * Adds rule controls to the Smart URL activity form.
      *
+     * The provider also gives them the values stored for the activity: a form saved with completion unlocked and without
+     * the rule removes it.
+     *
      * @param \MoodleQuickForm $mform Form object.
      * @param string $suffix Form suffix returned by moodleform_mod::get_suffix().
      * @param \context $context Course or module context.
