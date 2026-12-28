@@ -39,8 +39,8 @@ use mod_smarturl\local\viewer_data;
  * @covers \mod_smarturl\local\metadata\category_manager
  * @covers \mod_smarturl\external\save_instances
  * @covers \mod_smarturl\external\get_editor_context
+ * @covers \mod_smarturl\local\preview_draft
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(\mod_smarturl\local\preview_draft::class)]
 final class resource_experience_test extends \advanced_testcase {
     /**
      * Checks the resource formats and the canonical player URL.

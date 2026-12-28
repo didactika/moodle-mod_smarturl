@@ -29,8 +29,8 @@ use mod_smarturl\local\field_access;
  * @covers \mod_smarturl\local\field_access
  * @covers \mod_smarturl\local\availability_tree
  * @covers ::smarturl_get_coursemodule_info
+ * @covers ::smarturl_extract_custom_completion_json
  */
-#[\PHPUnit\Framework\Attributes\CoversFunction('smarturl_extract_custom_completion_json')]
 final class field_access_and_availability_test extends \advanced_testcase {
     /**
      * An availability tree is kept as sent, an empty one is no restriction, and anything else is refused.
