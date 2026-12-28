@@ -23,6 +23,7 @@ Análisis: [README](../../../analysis/use-cases/addCompletionRule/README.md)
 | `hook\evaluate_completion_rule` | hook | `classes/hook/evaluate_completion_rule.php:28` |
 | `custom_completion::get_state` | método | `classes/completion/custom_completion.php:38` |
 | `mod_form::add_completion_rules` | método | `mod_form.php:215` |
+| `smarturl_extract_custom_completion_json` | función | `lib.php:748` |
 | `backup_smarturl_activity_structure_step` | clase | `backup/moodle2/backup_smarturl_stepslib.php:31` |
 
 ## Secuencia

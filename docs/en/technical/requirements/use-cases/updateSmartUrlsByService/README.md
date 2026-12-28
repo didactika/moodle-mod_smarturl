@@ -34,7 +34,7 @@ interface: api
 
 ## Context
 
-The capabilities of each group are not asked again: `manageexternal` covers them. A sent `displaymode` does not override a saved presentation. How it is done: [Manage resources through web services](page:guides/developers/manage-resources-through-web-services).
+The capabilities of each group are not asked again: `manageexternal` covers them. A `displaymode` sent without `presentationjson` also changes where the resource opens and the viewer layout in a saved presentation; the rest of it is kept. How it is done: [Manage resources through web services](page:guides/developers/manage-resources-through-web-services).
 
 ## Preconditions
 

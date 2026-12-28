@@ -18,7 +18,7 @@ Análisis: [README](../../../analysis/use-cases/searchResourceDetails/README.md)
 | Elemento de diseño | Tipo | Código |
 | --- | --- | --- |
 | `external\get_metadata` | servicio web | `classes/external/get_metadata.php:60` |
-| `metadata_repository::for_instance` | método | `classes/local/metadata/metadata_repository.php:103` |
+| `metadata_repository::for_instance` | método | `classes/local/metadata/metadata_repository.php:131` |
 
 ## Secuencia
 

@@ -43,7 +43,7 @@ El mismo formulario, con los valores actuales. Lo que una persona no puede cambi
 ## Postcondiciones
 
 - Éxito: Se guardan los grupos que la persona puede editar.
-- Fallo: Un enlace no válido no cambia nada. Un dato rechazado detiene el guardado cuando el registro de la actividad ya está escrito.
+- Fallo: Un enlace no válido (A1) o un dato rechazado (A3) no cambian nada.
 
 ## Flujo principal
 
@@ -58,6 +58,7 @@ El mismo formulario, con los valores actuales. Lo que una persona no puede cambi
 | --- | --- | --- | --- | --- |
 | A1 | Paso 2 | El enlace no es válido. | Muestra el error en el campo. | Paso 2 |
 | A2 | Paso 2 | La actividad usaba la entrega desde el servidor, ya retirada. | El formulario avisa; al guardar se publica con carga a petición. | Fin |
+| A3 | Paso 2 | Un dato no encaja con el tipo de su campo. | Muestra el error en **Detalles del recurso**, conserva lo escrito y no guarda nada. | Paso 2 |
 
 ## Reglas de negocio
 

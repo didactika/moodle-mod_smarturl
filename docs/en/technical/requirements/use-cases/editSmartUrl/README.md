@@ -43,7 +43,7 @@ The same form, with the current values. What a person may not change is frozen a
 ## Postconditions
 
 - Success: The groups the person may edit are saved.
-- Failure: An invalid link changes nothing. A rejected detail stops the save after the activity record is written.
+- Failure: An invalid link (A1) or a rejected detail (A3) changes nothing.
 
 ## Main flow
 
@@ -58,6 +58,7 @@ The same form, with the current values. What a person may not change is frozen a
 | --- | --- | --- | --- | --- |
 | A1 | Step 2 | The link is not valid. | Shows the error on the field. | Step 2 |
 | A2 | Step 2 | The activity used the retired server delivery. | The form warns; saving publishes it with loading on request. | End |
+| A3 | Step 2 | A detail does not fit the type of its field. | Shows the error in **Resource details**, keeps what was typed and saves nothing. | Step 2 |
 
 ## Business rules
 

@@ -17,7 +17,7 @@ Analysis: [README](../../../analysis/use-cases/showResourceInCourse/README.md)
 
 | Design element | Kind | Code target |
 | --- | --- | --- |
-| `smarturl_cm_info_view` | function | `lib.php:413` |
+| `smarturl_cm_info_view` | function | `lib.php:417` |
 | `viewer_data::target` | method | `classes/local/viewer_data.php:41` |
 | `viewer_data::player_markup` | method | `classes/local/viewer_data.php:197` |
 | `external\track_view` | web service | `classes/external/track_view.php:56` |

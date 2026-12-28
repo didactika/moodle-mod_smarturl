@@ -14,4 +14,4 @@ Esta página es para el profesorado. Los valores disponibles están en [Variable
 
 ![El enlace con una variable (1), la variable de una fila (2), su nombre de parámetro (3), el botón de añadir (4) y la vista previa del enlace (5)](asset:es/url-variables.png)
 
-Para ver los parámetros de URL con valores de ejemplo, use la [vista previa](page:guides/teachers/preview); no puede mostrar un enlace con una variable escrita dentro de la dirección.
+Para ver el enlace con valores de ejemplo, use la [vista previa](page:guides/teachers/preview).

@@ -23,10 +23,12 @@ Design: [README](../../../design/use-cases/addCompletionRule/README.md)
 | `hook\evaluate_completion_rule` | hook | `classes/hook/evaluate_completion_rule.php:28` | yes |
 | `custom_completion::get_state` | method | `classes/completion/custom_completion.php:38` | yes |
 | `mod_form::add_completion_rules` | method | `mod_form.php:215` | yes |
+| `smarturl_extract_custom_completion_json` | function | `lib.php:748` | yes |
 | `backup_smarturl_activity_structure_step` | class | `backup/moodle2/backup_smarturl_stepslib.php:31` | yes |
 
 ## Tests
 
 | Test | Covers | Location | Result |
 | --- | --- | --- | --- |
+| The last custom completion rule can be removed¦Se puede quitar la última regla de finalización | RN-025 | `tests/field_access_and_availability_test.php:100` | passing |
 | No automated test | main flow, A1 |  | not run |

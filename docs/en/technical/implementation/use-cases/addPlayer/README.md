@@ -24,5 +24,5 @@ Design: [README](../../../design/use-cases/addPlayer/README.md)
 
 | Test | Covers | Location | Result |
 | --- | --- | --- | --- |
-| A frame lends the features of its player¦Un marco cede las funciones de su reproductor | RN-020 | `tests/resource_experience_test.php:264` | passing |
+| A frame lends the features of its player¦Un marco cede las funciones de su reproductor | RN-020 | `tests/resource_experience_test.php:266` | passing |
 | No automated test | A1 |  | not run |

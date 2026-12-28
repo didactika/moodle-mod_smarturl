@@ -49,14 +49,14 @@ A dialog of the form shows the draft on the course page, in the activity or in t
 
 | Step | Actor | System |
 | --- | --- | --- |
-| 1 | Selects the preview button. | Opens a dialog and draws the draft with sample values. |
+| 1 | Selects the preview button. | Opens a dialog and draws the draft with sample values, also in place of each \{\{key\}\} of the link. |
 | 2 | Changes place or language. | Draws it again. |
 
 ## Alternative flows
 
 | ID | Starts at step | Condition | Behaviour | Ends |
 | --- | --- | --- | --- | --- |
-| A1 | Step 1 | The link of the draft cannot be read as a web address. | Shows the message of an invalid address. A link with \{\{key\}\} in the address is one of these cases. | Step 2 |
+| A1 | Step 1 | The link of the draft cannot be read as a web address. | Shows the message of an invalid address. | Step 2 |
 
 ## Business rules
 

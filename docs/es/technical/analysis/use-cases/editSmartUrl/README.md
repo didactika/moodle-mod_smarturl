@@ -30,6 +30,7 @@ Requisitos: [README](../../../requirements/use-cases/editSmartUrl/README.md)
 | --- | --- |
 | A1 | La vista conserva el formulario. |
 | A2 | `Presentation` quita `gateway` al fijar `deferred`. |
+| A3 | `MetadataValueController` rechaza el valor antes de escribir nada; la vista muestra el error y conserva el formulario. |
 
 ## Colaboración
 

@@ -17,11 +17,11 @@ Design: [README](../../../design/use-cases/deleteSmartUrl/README.md)
 
 | Element | Kind | Location | Verified |
 | --- | --- | --- | --- |
-| `smarturl_delete_instance` | function | `lib.php:265` | yes |
+| `smarturl_delete_instance` | function | `lib.php:269` | yes |
 
 ## Tests
 
 | Test | Covers | Location | Result |
 | --- | --- | --- | --- |
-| Create, read, update and delete through the web services¦Crear, leer, actualizar y eliminar por los servicios web | main flow | `tests/external_services_test.php:46` | passing |
+| Create, read, update and delete through the web services¦Crear, leer, actualizar y eliminar por los servicios web | main flow | `tests/external_services_test.php:47` | passing |
 | No automated test | A1 |  | not run |

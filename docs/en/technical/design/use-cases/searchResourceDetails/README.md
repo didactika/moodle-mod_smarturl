@@ -18,7 +18,7 @@ Analysis: [README](../../../analysis/use-cases/searchResourceDetails/README.md)
 | Design element | Kind | Code target |
 | --- | --- | --- |
 | `external\get_metadata` | web service | `classes/external/get_metadata.php:60` |
-| `metadata_repository::for_instance` | method | `classes/local/metadata/metadata_repository.php:103` |
+| `metadata_repository::for_instance` | method | `classes/local/metadata/metadata_repository.php:131` |
 
 ## Sequence
 

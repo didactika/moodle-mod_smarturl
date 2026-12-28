@@ -29,7 +29,7 @@ Requisitos: [README](../../../requirements/use-cases/createSmartUrl/README.md)
 | ID | Clases y mensajes que lo atienden |
 | --- | --- |
 | A1 | La vista conserva el formulario; no se envía `create`. |
-| A2 | `MetadataValueController` rechaza el valor al guardar. |
+| A2 | `MetadataValueController` rechaza el valor antes de escribir nada; la vista muestra el error y conserva el formulario. |
 
 ## Colaboración
 

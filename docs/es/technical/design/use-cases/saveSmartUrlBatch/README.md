@@ -18,8 +18,8 @@ Análisis: [README](../../../analysis/use-cases/saveSmartUrlBatch/README.md)
 | Elemento de diseño | Tipo | Código |
 | --- | --- | --- |
 | `external\save_instances` | servicio web | `classes/external/save_instances.php:53` |
-| `external\create_instances` | servicio web | `classes/external/create_instances.php:96` |
-| `external\update_instances` | servicio web | `classes/external/update_instances.php:91` |
+| `external\create_instances` | servicio web | `classes/external/create_instances.php:97` |
+| `external\update_instances` | servicio web | `classes/external/update_instances.php:92` |
 
 ## Secuencia
 

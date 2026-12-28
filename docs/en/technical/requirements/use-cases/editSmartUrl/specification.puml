@@ -13,7 +13,7 @@ state "editSmartUrl" as editSmartUrl {
   [*] -down[bold]-> S0
   S0 -down[bold]-> S1 : Teacher: Opens the settings of the\nactivity.
   S1 -down[bold]-> S2 : Teacher: Changes values, such as\nthe name or the link, and saves.
-  S1 -[dashed]-> S1 : error: [invalid link] A1
+  S1 -[dashed]-> S1 : error: [invalid link] A1\nerror: [invalid detail] A3
   state "Retired" as VA2
   S1 -down-> VA2 : A2
   VA2 -down-> S2

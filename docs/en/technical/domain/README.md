@@ -69,7 +69,7 @@ A Smart URL is a resource of a course that lives at a web address. The domain is
 | RN-022 | A backup carries the details by field key; the catalogue of the site is not in it. |
 | RN-023 | Deleting a category moves its fields to another one or leaves them disabled. |
 | RN-024 | A field type key has 2 to 24 capitals, digits or underscores and cannot replace a built-in type. |
-| RN-025 | A completion rule of an extension is offered in the completion section and saved with the activity. |
+| RN-025 | A completion rule of an extension is offered in the completion section and saved with the activity; saving with completion unlocked and no rule enabled removes the stored ones. |
 
 ## Lifecycles
 

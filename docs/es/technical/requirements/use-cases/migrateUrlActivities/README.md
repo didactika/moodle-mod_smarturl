@@ -42,8 +42,8 @@ Un script de línea de comandos, con modo de prueba. Cómo se hace: [Migrar acti
 
 ## Postcondiciones
 
-- Éxito: Cada URL seleccionada se sustituye y se elimina; se imprime un informe.
-- Fallo: No cambia ninguna URL.
+- Éxito: Cada URL seleccionada se sustituye y se elimina, salvo las omitidas (A3) o fallidas (A4); se imprime un informe.
+- Fallo: Una URL omitida o fallida queda como estaba.
 
 ## Flujo principal
 
@@ -57,6 +57,8 @@ Un script de línea de comandos, con modo de prueba. Cómo se hace: [Migrar acti
 | --- | --- | --- | --- | --- |
 | A1 | Paso 1 | Sin selector ni `--all-urls`. | Se detiene con un error. | Fin |
 | A2 | Paso 1 | Es una prueba (`--dry-run`). | Informa de lo que migraría y no cambia nada. | Fin |
+| A3 | Paso 1 | Un parámetro de la URL usa una variable sin equivalente en Smart URL. | Deja la URL como está y la lista en `skipped`, con el parámetro y el motivo, también en una prueba. | Fin |
+| A4 | Paso 1 | La migración de una URL falla. | Deshace su transacción, la lista en `failed` con el motivo y sigue con las demás. | Fin |
 
 ## Reglas de negocio
 

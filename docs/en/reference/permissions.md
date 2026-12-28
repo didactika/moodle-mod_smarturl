@@ -17,6 +17,6 @@ order: 20
 | `mod/smarturl:manageexternal` | System | Manager | Use the web services that manage activities |
 | `mod/smarturl:manageschema` | System | Manager | Manage fields and variables through web services |
 
-`mod/smarturl:delete`, `mod/smarturl:reorder` and `mod/smarturl:movesection` are declared, but deleting and moving Smart URLs follows the course permissions of Moodle.
+Deleting and moving Smart URLs follows the course permissions of Moodle.
 
 The **Configuration** and **Extensions** pages of the administration are available to site administrators.

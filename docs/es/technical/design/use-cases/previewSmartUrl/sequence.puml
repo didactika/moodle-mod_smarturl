@@ -18,7 +18,7 @@ p_preview_php -> p_url_resolver : preview_sample()
 p_preview_php -> p_resource_target : describe()
 p_preview_php --> A : draft_preview
 opt A1 enlace no válido
-  p_appearance_preview --> A : Muestra el aviso de\ndirección no válida. Un\nenlace con {{clave}} en la\ndirección es uno de esos\ncasos.
+  p_appearance_preview --> A : Muestra el aviso de\ndirección no válida.
 end
 
 @enduml

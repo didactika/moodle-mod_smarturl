@@ -15,6 +15,12 @@ state "migrateUrlActivities" as migrateUrlActivities {
   state "Dry run" as VA2
   S0 -down-> VA2 : A2
   VA2 -down-> S1
+  state "Skipped" as VA3
+  S0 -down-> VA3 : A3
+  VA3 -down-> S1
+  state "Failed" as VA4
+  S0 -down-> VA4 : A4
+  VA4 -down-> S1
   S1 -down[bold]-> [*]
 }
 

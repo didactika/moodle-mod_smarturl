@@ -17,12 +17,14 @@ Diseño: [README](../../../design/use-cases/updateSmartUrlsByService/README.md)
 
 | Elemento | Tipo | Ubicación | Verificado |
 | --- | --- | --- | --- |
-| `external\update_instances` | servicio web | `classes/external/update_instances.php:91` | sí |
-| `smarturl_update_instance` | función | `lib.php:155` | sí |
+| `external\update_instances` | servicio web | `classes/external/update_instances.php:92` | sí |
+| `smarturl_update_instance` | función | `lib.php:157` | sí |
+| `presentation::legacy` | método | `classes/local/presentation.php:70` | sí |
 
 ## Pruebas
 
 | Prueba | Cubre | Ubicación | Resultado |
 | --- | --- | --- | --- |
-| Create, read, update and delete through the web services¦Crear, leer, actualizar y eliminar por los servicios web | flujo principal | `tests/external_services_test.php:46` | pasa |
+| Create, read, update and delete through the web services¦Crear, leer, actualizar y eliminar por los servicios web | flujo principal | `tests/external_services_test.php:47` | pasa |
+| A display mode changes a saved presentation¦El modo de visualización cambia una presentación guardada | flujo principal, RN-006 | `tests/external_services_test.php:148` | pasa |
 | Sin prueba automática | A1 |  | sin ejecutar |

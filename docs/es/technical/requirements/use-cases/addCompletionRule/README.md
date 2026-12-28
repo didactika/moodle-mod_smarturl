@@ -49,7 +49,7 @@ Tipo de subplugin `smarturlcomp`, o los dos hooks de finalización desde cualqui
 
 | Paso | Actor | Sistema |
 | --- | --- | --- |
-| 1 | Registra un proveedor de regla. | Añade sus campos a la sección de finalización del formulario. |
+| 1 | Registra un proveedor de regla. | Añade sus campos, con los valores guardados de la actividad, a la sección de finalización del formulario. |
 | 2 | Responde el estado de una persona. | Moodle lo registra. |
 
 ## Flujos alternativos
@@ -63,7 +63,7 @@ Tipo de subplugin `smarturlcomp`, o los dos hooks de finalización desde cualqui
 | ID | Regla |
 | --- | --- |
 | RN-019 | Una extensión desactivada no se usa. |
-| RN-025 | La regla de finalización de una extensión se ofrece en la sección de finalización y se guarda con la actividad. |
+| RN-025 | La regla de finalización de una extensión se ofrece en la sección de finalización y se guarda con la actividad; guardar con la finalización desbloqueada y sin ninguna regla activada quita las guardadas. |
 
 ## Especificación
 

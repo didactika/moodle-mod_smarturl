@@ -6,10 +6,14 @@ skinparam sequenceMessageAlign left
 
 actor "External system" as A
 participant "update_instances" as p_update_instances
+participant "presentation" as p_presentation
 participant "lib" as p_lib
 participant "course_module_actions" as p_course_module_actions
 
 A -> p_update_instances : instances[]
+opt displaymode without presentationjson,\nsaved presentation
+  p_update_instances -> p_presentation : legacy()
+end
 p_update_instances -> p_lib : smarturl_update_instance()
 p_update_instances -> p_course_module_actions : set_visible(),\nmove_to_section()
 p_update_instances --> A : cmid, updated

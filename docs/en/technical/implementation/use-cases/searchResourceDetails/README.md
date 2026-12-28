@@ -18,11 +18,11 @@ Design: [README](../../../design/use-cases/searchResourceDetails/README.md)
 | Element | Kind | Location | Verified |
 | --- | --- | --- | --- |
 | `external\get_metadata` | web service | `classes/external/get_metadata.php:60` | yes |
-| `metadata_repository::for_instance` | method | `classes/local/metadata/metadata_repository.php:103` | yes |
+| `metadata_repository::for_instance` | method | `classes/local/metadata/metadata_repository.php:131` | yes |
 
 ## Tests
 
 | Test | Covers | Location | Result |
 | --- | --- | --- | --- |
-| Create, read, update and delete through the web services¦Crear, leer, actualizar y eliminar por los servicios web | main flow | `tests/external_services_test.php:46` | passing |
+| Create, read, update and delete through the web services¦Crear, leer, actualizar y eliminar por los servicios web | main flow | `tests/external_services_test.php:47` | passing |
 | No automated test | A1 |  | not run |

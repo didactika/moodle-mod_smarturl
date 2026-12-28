@@ -13,7 +13,7 @@ state "editSmartUrl" as editSmartUrl {
   [*] -down[bold]-> S0
   S0 -down[bold]-> S1 : Profesorado: Abre los ajustes de\nla actividad.
   S1 -down[bold]-> S2 : Profesorado: Cambia valores, como\nel nombre o el enlace, y guarda.
-  S1 -[dashed]-> S1 : error: [enlace no válido] A1
+  S1 -[dashed]-> S1 : error: [enlace no válido] A1\nerror: [dato no válido] A3
   state "Retirado" as VA2
   S1 -down-> VA2 : A2
   VA2 -down-> S2

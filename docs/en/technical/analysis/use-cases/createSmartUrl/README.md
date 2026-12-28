@@ -29,7 +29,7 @@ Requirements: [README](../../../requirements/use-cases/createSmartUrl/README.md)
 | ID | Classes and messages that handle it |
 | --- | --- |
 | A1 | The view keeps the form; `create` is not sent. |
-| A2 | `MetadataValueController` rejects the value while saving. |
+| A2 | `MetadataValueController` rejects the value before anything is written; the view shows the error and keeps the form. |
 
 ## Collaboration
 

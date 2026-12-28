@@ -20,7 +20,7 @@ Analysis: [README](../../../analysis/use-cases/openDestination/README.md)
 | `go.php` | page | `go.php:45` |
 | `viewer_data::target` | method | `classes/local/viewer_data.php:41` |
 | `url_resolver::resolve` | method | `classes/local/url/url_resolver.php:37` |
-| `smarturl_view` | function | `lib.php:620` |
+| `smarturl_view` | function | `lib.php:624` |
 
 ## Sequence
 

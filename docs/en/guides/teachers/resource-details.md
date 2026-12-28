@@ -15,7 +15,7 @@ This page is for teachers. The site [defines the fields](page:guides/administrat
 
 ![The Resource details section with a field (1), a value (2), the add button (3) and the remove button (4)](asset:en/details-form.png)
 
-A value that does not fit its type stops the save with the error page **Invalid parameter value detected**.
+A value that does not fit its type is reported under **Resource details** when you save. The form keeps what you typed, and nothing is saved until it is corrected.
 
 ## Where they show
 

@@ -15,32 +15,37 @@ sourceOfTruth: code
 | `viewer_data::prepare` | method | `classes/local/viewer_data.php:62` | yes |
 | `url_resolver::resolve` | method | `classes/local/url/url_resolver.php:37` | yes |
 | `resource_target::describe` | method | `classes/local/url/resource_target.php:64` | yes |
-| `smarturl_view` | function | `lib.php:620` | yes |
+| `smarturl_view` | function | `lib.php:624` | yes |
 | `output\resource_page` | class | `classes/output/resource_page.php:30` | yes |
 | `external\track_view` | web service | `classes/external/track_view.php:56` | yes |
 | `mod_smarturl/resource_view` | AMD module | `amd/src/resource_view.js:33` | yes |
 | `go.php` | page | `go.php:45` | yes |
-| `smarturl_cm_info_view` | function | `lib.php:413` | yes |
+| `smarturl_cm_info_view` | function | `lib.php:417` | yes |
 | `viewer_data::player_markup` | method | `classes/local/viewer_data.php:197` | yes |
 | `mod_smarturl/course_preview` | AMD module | `amd/src/course_preview.js:16` | yes |
-| `metadata_repository::for_instance` | method | `classes/local/metadata/metadata_repository.php:103` | yes |
+| `metadata_repository::for_instance` | method | `classes/local/metadata/metadata_repository.php:131` | yes |
 | `mod_smarturl/resource_tools` | AMD module | `amd/src/resource_tools.js:15` | yes |
 | `index.php` | page | `index.php:34` | yes |
 | `mod_form::definition` | method | `mod_form.php:63` | yes |
-| `mod_form::validation` | method | `mod_form.php:393` | yes |
+| `mod_form::validation` | method | `mod_form.php:412` | yes |
+| `mod_form::keep_submitted_rows` | method | `mod_form.php:378` | yes |
 | `smarturl_add_instance` | function | `lib.php:78` | yes |
 | `presentation::from_submission` | method | `classes/local/presentation.php:155` | yes |
 | `activity_content::from_submission` | method | `classes/local/activity_content.php:75` | yes |
 | `metadata_repository::replace_for_instance` | method | `classes/local/metadata/metadata_repository.php:34` | yes |
+| `metadata_repository::prepare` | method | `classes/local/metadata/metadata_repository.php:69` | yes |
+| `metadata_repository::validate_for_instance` | method | `classes/local/metadata/metadata_repository.php:57` | yes |
 | `mod_smarturl/form_builders` | AMD module | `amd/src/form_builders.js:51` | yes |
 | `mod_form::definition_after_data` | method | `mod_form.php:273` | yes |
-| `smarturl_update_instance` | function | `lib.php:155` | yes |
+| `smarturl_update_instance` | function | `lib.php:157` | yes |
+| `presentation::legacy` | method | `classes/local/presentation.php:70` | yes |
 | `field_access::can_edit` | method | `classes/local/field_access.php:46` | yes |
-| `smarturl_delete_instance` | function | `lib.php:265` | yes |
+| `smarturl_delete_instance` | function | `lib.php:269` | yes |
 | `preview.php` | page | `preview.php:43` | yes |
+| `preview_draft::from_request` | method | `classes/local/preview_draft.php:47` | yes |
 | `url_resolver::preview_sample` | method | `classes/local/url/url_resolver.php:122` | yes |
 | `mod_smarturl/appearance_preview` | AMD module | `amd/src/appearance_preview.js:19` | yes |
-| `mod_form::add_catalogue_picker` | method | `mod_form.php:348` | yes |
+| `mod_form::add_catalogue_picker` | method | `mod_form.php:351` | yes |
 | `external\get_catalogue_resources` | web service | `classes/external/get_catalogue_resources.php:55` | yes |
 | `catalogue::resources` | method | `classes/local/catalogue/catalogue.php:54` | yes |
 | `local\catalogue\source` | interface | `classes/local/catalogue/source.php:26` | yes |
@@ -67,14 +72,16 @@ sourceOfTruth: code
 | `plugins.php` | page | `plugins.php:45` | yes |
 | `subplugins::register_settings` | method | `classes/local/subplugins.php:56` | yes |
 | `cli/migrate_from_url.php` | CLI script | `cli/migrate_from_url.php:67` | yes |
-| `url_migrator::run` | method | `classes/local/migration/url_migrator.php:41` | yes |
+| `url_migrator::run` | method | `classes/local/migration/url_migrator.php:59` | yes |
+| `url_migrator::convert_legacy_parameters` | method | `classes/local/migration/url_migrator.php:370` | yes |
+| `url_migrator::migrate` | method | `classes/local/migration/url_migrator.php:260` | yes |
 | `course_module_actions::delete` | method | `classes/local/compat/course_module_actions.php:34` | yes |
 | `external\get_editor_context` | web service | `classes/external/get_editor_context.php:56` | yes |
 | `external\preview_url` | web service | `classes/external/preview_url.php:66` | yes |
 | `url_resolver::preview` | method | `classes/local/url/url_resolver.php:52` | yes |
-| `external\create_instances` | web service | `classes/external/create_instances.php:96` | yes |
+| `external\create_instances` | web service | `classes/external/create_instances.php:97` | yes |
 | `external\save_instances` | web service | `classes/external/save_instances.php:53` | yes |
-| `external\update_instances` | web service | `classes/external/update_instances.php:91` | yes |
+| `external\update_instances` | web service | `classes/external/update_instances.php:92` | yes |
 | `external\get_instances` | web service | `classes/external/get_instances.php:58` | yes |
 | `external\delete_instances` | web service | `classes/external/delete_instances.php:52` | yes |
 | `external\set_metadata` | web service | `classes/external/set_metadata.php:59` | yes |
@@ -88,4 +95,5 @@ sourceOfTruth: code
 | `hook\evaluate_completion_rule` | hook | `classes/hook/evaluate_completion_rule.php:28` | yes |
 | `custom_completion::get_state` | method | `classes/completion/custom_completion.php:38` | yes |
 | `mod_form::add_completion_rules` | method | `mod_form.php:215` | yes |
+| `smarturl_extract_custom_completion_json` | function | `lib.php:748` | yes |
 | `local\appearance_fields` | class | `classes/local/appearance_fields.php:35` | yes |

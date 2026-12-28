@@ -42,8 +42,8 @@ A command line script, with a dry run. How it is done: [Migrate URL activities](
 
 ## Postconditions
 
-- Success: Each selected URL is replaced and deleted; a report is printed.
-- Failure: No URL is changed.
+- Success: Each selected URL is replaced and deleted, except those skipped (A3) or failed (A4); a report is printed.
+- Failure: A skipped or failed URL stays as it was.
 
 ## Main flow
 
@@ -57,6 +57,8 @@ A command line script, with a dry run. How it is done: [Migrate URL activities](
 | --- | --- | --- | --- | --- |
 | A1 | Step 1 | No selector and no `--all-urls`. | Stops with an error. | End |
 | A2 | Step 1 | The run is a dry run (`--dry-run`). | Reports what would be migrated and changes nothing. | End |
+| A3 | Step 1 | A parameter of the URL uses a variable with no equivalent in Smart URL. | Leaves the URL as it is and lists it under `skipped`, with the parameter and the reason, also in a dry run. | End |
+| A4 | Step 1 | The migration of a URL fails. | Rolls back its transaction, lists it under `failed` with the reason and goes on with the others. | End |
 
 ## Business rules
 
