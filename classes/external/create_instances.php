@@ -27,6 +27,7 @@ use core_external\external_multiple_structure;
 use core_external\external_single_structure;
 use core_external\external_value;
 use mod_smarturl\local\availability_tree;
+use mod_smarturl\local\metadata\metadata_repository;
 
 /**
  * External web service creating batch Smart URL instances with their availability and metadata.
@@ -150,6 +151,7 @@ class create_instances extends external_api {
                 'completionexpected' => (int)$item['completionexpected'],
             ];
 
+            metadata_repository::validate_for_instance(0, $item['metadata']);
             $created = add_moduleinfo($moduleinfo, $course);
             $results[] = [
                 'cmid' => (int)$created->coursemodule,

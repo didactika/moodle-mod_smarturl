@@ -28,6 +28,7 @@ use core_external\external_single_structure;
 use core_external\external_value;
 use mod_smarturl\local\availability_tree;
 use mod_smarturl\local\compat\course_module_actions;
+use mod_smarturl\local\presentation;
 
 /**
  * External web service updating Smart URL instances, their availability and their metadata.
@@ -119,10 +120,16 @@ class update_instances extends external_api {
             }
             if (array_key_exists('showdescription', $item)) {
                 $update->showdescription = (int)$item['showdescription'];
-                $DB->set_field('course_modules', 'showdescription', (int)$item['showdescription'], ['id' => $cmid]);
             }
             if (array_key_exists('displaymode', $item)) {
                 $update->display_mode = $item['displaymode'];
+                if (!empty($instance->presentation_json) && !array_key_exists('presentationjson', $item)) {
+                    $mode = presentation::legacy(strtoupper($item['displaymode']));
+                    $update->presentation_json = json_encode(
+                        ['launch' => $mode['launch'], 'viewer' => $mode['viewer']],
+                        JSON_THROW_ON_ERROR,
+                    );
+                }
             }
             if (array_key_exists('popupwidth', $item)) {
                 $update->popup_width = (int)$item['popupwidth'];
@@ -152,6 +159,9 @@ class update_instances extends external_api {
                 $update->metadata_entries = $item['metadata'];
             }
             smarturl_update_instance($update);
+            if (array_key_exists('showdescription', $item)) {
+                $DB->set_field('course_modules', 'showdescription', (int)$item['showdescription'], ['id' => $cmid]);
+            }
 
             if (array_key_exists('visible', $item)) {
                 course_module_actions::set_visible((int)$course->id, $cmid, (int)$item['visible']);

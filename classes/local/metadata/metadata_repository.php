@@ -34,13 +34,47 @@ final class metadata_repository {
     public static function replace_for_instance(int $smarturlid, array $entries): void {
         global $DB;
 
+        [$rows, $replaceids] = self::prepare($smarturlid, $entries);
+
+        $transaction = $DB->start_delegated_transaction();
+        if ($replaceids) {
+            $DB->delete_records_list('smarturl_meta_value', 'id', $replaceids);
+        }
+        if (!empty($rows)) {
+            $DB->insert_records('smarturl_meta_value', $rows);
+        }
+        $transaction->allow_commit();
+    }
+
+    /**
+     * Checks the entries replace_for_instance() would store, without writing anything. Values the instance already holds
+     * are not checked again, and entries of disabled or archived keys are skipped.
+     *
+     * @param int $smarturlid Activity instance ID, or zero for one that does not exist yet.
+     * @param array $entries Key/value metadata entries.
+     * @throws \invalid_parameter_exception When a value is not valid for its field type.
+     */
+    public static function validate_for_instance(int $smarturlid, array $entries): void {
+        self::prepare($smarturlid, $entries);
+    }
+
+    /**
+     * Turns the submitted entries of one instance into the rows to store and finds the stored rows they replace.
+     *
+     * @param int $smarturlid Activity instance ID.
+     * @param array $entries Key/value metadata entries.
+     * @return array{0: \stdClass[], 1: int[]} The rows to insert and the IDs of the rows to delete.
+     * @throws \invalid_parameter_exception When a value is not valid for its field type.
+     */
+    private static function prepare(int $smarturlid, array $entries): array {
+        global $DB;
+
         $typesbykey = [];
         $types = $DB->get_records('smarturl_meta_type');
         foreach ($types as $type) {
             $typesbykey[strtolower($type->shortname)] = $type;
         }
 
-        $transaction = $DB->start_delegated_transaction();
         $categories = $DB->get_records('smarturl_meta_category');
         $existing = $DB->get_records('smarturl_meta_value', ['smarturlid' => $smarturlid]);
         $protectedkeys = [];
@@ -84,13 +118,7 @@ final class metadata_repository {
             ];
         }
 
-        if ($replaceids) {
-            $DB->delete_records_list('smarturl_meta_value', 'id', $replaceids);
-        }
-        if (!empty($rows)) {
-            $DB->insert_records('smarturl_meta_value', $rows);
-        }
-        $transaction->allow_commit();
+        return [$rows, $replaceids];
     }
 
     /**

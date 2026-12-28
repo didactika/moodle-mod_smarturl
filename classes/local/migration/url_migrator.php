@@ -26,17 +26,35 @@ use mod_smarturl\local\compat\course_module_actions;
  * via core deletion APIs, so every observer of Moodle events sees each lifecycle change. The idnumber and the
  * availability of each URL move to its Smart URL.
  *
+ * A URL with a parameter whose variable has no Smart URL equivalent is left as it is and reported as skipped. Each URL is
+ * migrated in its own delegated transaction: a failure leaves it as it was, is reported and does not stop the others.
+ *
  * @package    mod_smarturl
  * @copyright  2026 Didactika.org
  * @author     Hector Arrechea <hectorlazaroarrechea@gmail.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 final class url_migrator {
+    /** @var array<string, string> The variables of mod_url that have an equivalent, and the Smart URL variable of each. */
+    private const VARIABLES = [
+        'courseid' => 'course_id',
+        'courseshortname' => 'course_shortname',
+        'courseidnumber' => 'course_idnumber',
+        'userid' => 'user_id',
+        'userusername' => 'user_username',
+        'useremail' => 'user_email',
+        'useridnumber' => 'user_idnumber',
+        'lang' => 'user_lang',
+        'urlcmid' => 'cm_id',
+        'serverurl' => 'site_url',
+    ];
+
     /**
      * Runs selective migration or dry-run inspection.
      *
      * @param array $options Selection and behavior flags.
-     * @return array<string, mixed> Migration summary report.
+     * @return array<string, mixed> Migration summary report: the counts, the migrated activities in `items`, and those left
+     *     as they were in `skipped` and `failed`, each with its reason.
      */
     public static function run(array $options): array {
         global $CFG, $DB;
@@ -75,14 +93,7 @@ final class url_migrator {
                 ['categoryid' => (int)$options['categoryid']],
             );
             if (empty($courseids)) {
-                return [
-                    'dryrun' => $dryrun,
-                    'matched' => 0,
-                    'migrated' => 0,
-                    'completions' => 0,
-                    'rewired' => 0,
-                    'items' => [],
-                ];
+                return self::empty_report($dryrun);
             }
             [$cinsql, $cinparams] = $DB->get_in_or_equal($courseids, SQL_PARAMS_NAMED, 'catc');
             $clauses[] = "course $cinsql";
@@ -91,14 +102,7 @@ final class url_migrator {
         if (!empty($options['cmids'])) {
             $cmids = array_values(array_filter(array_map('intval', (array)$options['cmids']), static fn($id) => $id > 0));
             if (empty($cmids)) {
-                return [
-                    'dryrun' => $dryrun,
-                    'matched' => 0,
-                    'migrated' => 0,
-                    'completions' => 0,
-                    'rewired' => 0,
-                    'items' => [],
-                ];
+                return self::empty_report($dryrun);
             }
             [$insql, $inparams] = $DB->get_in_or_equal($cmids, SQL_PARAMS_NAMED, 'cm');
             $clauses[] = "id $insql";
@@ -116,7 +120,7 @@ final class url_migrator {
             'course ASC, section ASC, id ASC'
         );
         if (empty($cmrows)) {
-            return ['dryrun' => $dryrun, 'matched' => 0, 'migrated' => 0, 'completions' => 0, 'rewired' => 0, 'items' => []];
+            return self::empty_report($dryrun);
         }
 
         $urlids = array_values(array_unique(array_map(static fn($cm) => (int)$cm->instance, $cmrows)));
@@ -171,106 +175,52 @@ final class url_migrator {
         }
 
         $smarturlmodule = $DB->get_record('modules', ['name' => 'smarturl'], '*', MUST_EXIST);
-        $report = [
-            'dryrun' => $dryrun,
-            'matched' => count($candidates),
-            'migrated' => 0,
-            'completions' => 0,
-            'rewired' => 0,
-            'items' => [],
-        ];
+        $report = self::empty_report($dryrun);
+        $report['matched'] = count($candidates);
 
         $coursesdirty = [];
         foreach ($candidates as $row) {
-            $compcount = $DB->count_records('course_modules_completion', ['coursemoduleid' => $row->cmid]);
+            $activity = [
+                'oldcmid' => (int)$row->cmid,
+                'courseid' => (int)$row->course,
+                'name' => $row->name,
+                'idnumber' => $row->idnumber,
+            ];
+            [$bindings, $unmapped] = self::convert_legacy_parameters((string)$row->parameters);
+            if ($unmapped) {
+                $reasons = array_map(
+                    static fn($parameter) => get_string('migrationnoequivalent', 'smarturl', (object)$parameter),
+                    $unmapped,
+                );
+                $report['skipped'][] = $activity + ['parameters' => $unmapped, 'reason' => implode(' ', $reasons)];
+                continue;
+            }
             if ($dryrun) {
+                $compcount = $DB->count_records('course_modules_completion', ['coursemoduleid' => $row->cmid]);
                 $report['completions'] += $compcount;
-                $report['items'][] = [
-                    'oldcmid' => (int)$row->cmid,
-                    'courseid' => (int)$row->course,
-                    'name' => $row->name,
-                    'idnumber' => $row->idnumber,
-                    'completions' => $compcount,
-                ];
+                $report['items'][] = $activity + ['completions' => $compcount];
                 continue;
             }
 
-            $course = $DB->get_record('course', ['id' => $row->course], '*', MUST_EXIST);
-            $oldcmid = (int)$row->cmid;
-            $savedidnumber = (string)($row->idnumber ?? '');
-
-            // Clear old idnumber first so add_moduleinfo() can assign it cleanly without unique-key collision.
-            if ($savedidnumber !== '') {
-                $DB->set_field('course_modules', 'idnumber', '', ['id' => $oldcmid]);
-            }
-
-            $disp = self::map_display((int)$row->display, (string)$row->displayoptions);
-            $moduleinfo = (object)[
-                'modulename' => 'smarturl',
-                'module' => (int)$smarturlmodule->id,
-                'course' => (int)$course->id,
-                'section' => (int)$row->sectionnum,
-                'name' => $row->name,
-                'intro' => (string)$row->intro,
-                'introformat' => (int)$row->introformat,
-                'introeditor' => [
-                    'text' => (string)$row->intro,
-                    'format' => (int)$row->introformat,
-                    'itemid' => 0,
-                ],
-                'externalurl' => (string)$row->externalurl,
-                'display_mode' => $disp['mode'],
-                'popup_width' => $disp['popupwidth'],
-                'popup_height' => $disp['popupheight'],
-                'aspect_ratio' => '16:9',
-                'showdescription' => (int)$row->showdescription,
-                'visible' => (int)$row->visible,
-                'visibleoncoursepage' => (int)$row->visibleoncoursepage,
-                'cmidnumber' => $savedidnumber,
-                'availabilityconditionsjson' => $row->availability ?: '',
-                'completion' => (int)$row->completion,
-                'completionview' => (int)$row->completionview,
-                'completionexpected' => (int)$row->completionexpected,
-                'groupmode' => (int)$row->groupmode,
-                'groupingid' => (int)$row->groupingid,
-                'parameters_json' => self::convert_legacy_parameters((string)$row->parameters),
-            ];
-
-            $created = add_moduleinfo($moduleinfo, $course);
-            $newcmid = (int)$created->coursemodule;
-            $newinstanceid = (int)$created->instance;
-
-            self::place_before_legacy((int)$row->section, $newcmid, $oldcmid);
-            self::copy_intro_files(\context_module::instance($oldcmid), \context_module::instance($newcmid));
-
-            // Replay student completion records through official Moodle API so completion events fire cleanly.
-            $completioninfo = new \completion_info($course);
-            $newcm = get_fast_modinfo($course)->get_cm($newcmid);
-            $completions = $DB->get_records('course_modules_completion', ['coursemoduleid' => $oldcmid]);
-            foreach ($completions as $comp) {
-                $targetstate = (int)$comp->completionstate > 0 ? COMPLETION_COMPLETE : COMPLETION_INCOMPLETE;
-                $completioninfo->update_state($newcm, $targetstate, (int)$comp->userid, true);
-                if (!empty($comp->timemodified)) {
-                    $DB->set_field('course_modules_completion', 'timemodified', (int)$comp->timemodified, [
-                        'coursemoduleid' => $newcmid,
-                        'userid' => (int)$comp->userid,
-                    ]);
+            $nested = $DB->is_transaction_started();
+            $transaction = $DB->start_delegated_transaction();
+            try {
+                [$item, $rewired] = self::migrate($row, $bindings, $smarturlmodule);
+                $transaction->allow_commit();
+            } catch (\Throwable $error) {
+                if ($nested) {
+                    $transaction->rollback($error);
                 }
-                $report['completions']++;
+                $DB->force_transaction_rollback();
+                $coursesdirty[(int)$row->course] = true;
+                $report['failed'][] = $activity + ['reason' => ($error->debuginfo ?? '') ?: $error->getMessage()];
+                continue;
             }
-
-            $report['rewired'] += self::rewire_completion_dependencies((int)$course->id, $oldcmid, $newcmid);
-
-            course_module_actions::delete((int)$course->id, $oldcmid);
-            $coursesdirty[(int)$course->id] = true;
+            $coursesdirty[(int)$row->course] = true;
             $report['migrated']++;
-            $report['items'][] = [
-                'oldcmid' => $oldcmid,
-                'newcmid' => $newcmid,
-                'smarturlid' => $newinstanceid,
-                'courseid' => (int)$course->id,
-                'completions' => count($completions),
-            ];
+            $report['completions'] += $item['completions'];
+            $report['rewired'] += $rewired;
+            $report['items'][] = $item;
         }
 
         foreach (array_keys($coursesdirty) as $cid) {
@@ -278,6 +228,112 @@ final class url_migrator {
         }
 
         return $report;
+    }
+
+    /**
+     * Builds a report with nothing in it.
+     *
+     * @param bool $dryrun Whether nothing is to be written.
+     * @return array<string, mixed>
+     */
+    private static function empty_report(bool $dryrun): array {
+        return [
+            'dryrun' => $dryrun,
+            'matched' => 0,
+            'migrated' => 0,
+            'completions' => 0,
+            'rewired' => 0,
+            'items' => [],
+            'skipped' => [],
+            'failed' => [],
+        ];
+    }
+
+    /**
+     * Replaces one URL activity with a Smart URL.
+     *
+     * @param \stdClass $row The URL activity and its course module.
+     * @param string|null $bindings Its parameters as Smart URL bindings.
+     * @param \stdClass $smarturlmodule The record of the Smart URL module.
+     * @return array{0: array<string, int>, 1: int} The report item and the number of rewired availability references.
+     */
+    private static function migrate(\stdClass $row, ?string $bindings, \stdClass $smarturlmodule): array {
+        global $DB;
+
+        $course = $DB->get_record('course', ['id' => $row->course], '*', MUST_EXIST);
+        $oldcmid = (int)$row->cmid;
+        $savedidnumber = (string)($row->idnumber ?? '');
+
+        // Clear old idnumber first so add_moduleinfo() can assign it cleanly without unique-key collision.
+        if ($savedidnumber !== '') {
+            $DB->set_field('course_modules', 'idnumber', '', ['id' => $oldcmid]);
+        }
+
+        $disp = self::map_display((int)$row->display, (string)$row->displayoptions);
+        $moduleinfo = (object)[
+            'modulename' => 'smarturl',
+            'module' => (int)$smarturlmodule->id,
+            'course' => (int)$course->id,
+            'section' => (int)$row->sectionnum,
+            'name' => $row->name,
+            'intro' => (string)$row->intro,
+            'introformat' => (int)$row->introformat,
+            'introeditor' => [
+                'text' => (string)$row->intro,
+                'format' => (int)$row->introformat,
+                'itemid' => 0,
+            ],
+            'externalurl' => (string)$row->externalurl,
+            'display_mode' => $disp['mode'],
+            'popup_width' => $disp['popupwidth'],
+            'popup_height' => $disp['popupheight'],
+            'aspect_ratio' => '16:9',
+            'showdescription' => (int)$row->showdescription,
+            'visible' => (int)$row->visible,
+            'visibleoncoursepage' => (int)$row->visibleoncoursepage,
+            'cmidnumber' => $savedidnumber,
+            'availabilityconditionsjson' => $row->availability ?: '',
+            'completion' => (int)$row->completion,
+            'completionview' => (int)$row->completionview,
+            'completionexpected' => (int)$row->completionexpected,
+            'groupmode' => (int)$row->groupmode,
+            'groupingid' => (int)$row->groupingid,
+            'parameters_json' => $bindings,
+        ];
+
+        $created = add_moduleinfo($moduleinfo, $course);
+        $newcmid = (int)$created->coursemodule;
+        $newinstanceid = (int)$created->instance;
+
+        self::place_before_legacy((int)$row->section, $newcmid, $oldcmid);
+        self::copy_intro_files(\context_module::instance($oldcmid), \context_module::instance($newcmid));
+
+        // Replay student completion records through official Moodle API so completion events fire cleanly.
+        $completioninfo = new \completion_info($course);
+        $newcm = get_fast_modinfo($course)->get_cm($newcmid);
+        $completions = $DB->get_records('course_modules_completion', ['coursemoduleid' => $oldcmid]);
+        foreach ($completions as $comp) {
+            $targetstate = (int)$comp->completionstate > 0 ? COMPLETION_COMPLETE : COMPLETION_INCOMPLETE;
+            $completioninfo->update_state($newcm, $targetstate, (int)$comp->userid, true);
+            if (!empty($comp->timemodified)) {
+                $DB->set_field('course_modules_completion', 'timemodified', (int)$comp->timemodified, [
+                    'coursemoduleid' => $newcmid,
+                    'userid' => (int)$comp->userid,
+                ]);
+            }
+        }
+
+        $rewired = self::rewire_completion_dependencies((int)$course->id, $oldcmid, $newcmid);
+
+        course_module_actions::delete((int)$course->id, $oldcmid);
+
+        return [[
+            'oldcmid' => $oldcmid,
+            'newcmid' => $newcmid,
+            'smarturlid' => $newinstanceid,
+            'courseid' => (int)$course->id,
+            'completions' => count($completions),
+        ], $rewired];
     }
 
     /**
@@ -308,35 +364,25 @@ final class url_migrator {
      * Converts serialized mod_url parameters into Smart URL JSON parameter bindings.
      *
      * @param string $raw Serialized mod_url.parameters string.
-     * @return string|null JSON bindings string or null.
+     * @return array{0: string|null, 1: array<int, array{parameter: string, variable: string}>} The JSON bindings, or null
+     *     when there are none, and the parameters whose variable has no equivalent.
      */
-    private static function convert_legacy_parameters(string $raw): ?string {
-        if (trim($raw) === '') {
-            return null;
-        }
-        $legacy = unserialize_array($raw);
-        if (!is_array($legacy) || empty($legacy)) {
-            return null;
-        }
-        $map = [
-            'courseid' => 'course_id',
-            'courseshortname' => 'course_shortname',
-            'courseidnumber' => 'course_idnumber',
-            'userid' => 'user_id',
-            'userusername' => 'user_username',
-            'useremail' => 'user_email',
-            'useridnumber' => 'user_idnumber',
-            'lang' => 'user_lang',
-            'sitename' => 'site_url',
-        ];
+    private static function convert_legacy_parameters(string $raw): array {
+        $legacy = trim($raw) === '' ? [] : unserialize_array($raw);
         $bindings = [];
-        foreach ($legacy as $param => $var) {
-            $norm = $map[strtolower((string)$var)] ?? '';
-            if ($norm !== '') {
-                $bindings[] = ['param' => (string)$param, 'mode' => 'def', 'var' => $norm, 'value' => ''];
+        $unmapped = [];
+        foreach (is_array($legacy) ? $legacy : [] as $param => $var) {
+            if ((string)$var === '') {
+                continue;
             }
+            $equivalent = self::VARIABLES[(string)$var] ?? null;
+            if ($equivalent === null) {
+                $unmapped[] = ['parameter' => (string)$param, 'variable' => (string)$var];
+                continue;
+            }
+            $bindings[] = ['param' => (string)$param, 'mode' => 'def', 'var' => $equivalent, 'value' => ''];
         }
-        return empty($bindings) ? null : json_encode($bindings, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+        return [$bindings ? json_encode($bindings, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) : null, $unmapped];
     }
 
     /**
