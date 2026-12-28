@@ -21,6 +21,7 @@ use mod_smarturl\local\metadata\category_manager;
 use mod_smarturl\local\metadata\metadata_repository;
 use mod_smarturl\local\metadata\metadata_type_manager;
 use mod_smarturl\local\presentation;
+use mod_smarturl\local\preview_draft;
 use mod_smarturl\local\url\resource_target;
 use mod_smarturl\local\url\url_resolver;
 use mod_smarturl\local\viewer_data;
@@ -39,6 +40,7 @@ use mod_smarturl\local\viewer_data;
 #[\PHPUnit\Framework\Attributes\CoversClass(\mod_smarturl\local\metadata\category_manager::class)]
 #[\PHPUnit\Framework\Attributes\CoversClass(\mod_smarturl\external\save_instances::class)]
 #[\PHPUnit\Framework\Attributes\CoversClass(\mod_smarturl\external\get_editor_context::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\mod_smarturl\local\preview_draft::class)]
 final class resource_experience_test extends \advanced_testcase {
     /**
      * Checks the resource formats and the canonical player URL.
@@ -277,5 +279,29 @@ final class resource_experience_test extends \advanced_testcase {
     public function test_image_sends_the_site_that_shows_it(): void {
         $image = viewer_data::render_target(['kind' => 'image', 'url' => 'https://cdn.example.org/cover.jpg'], 'Cover');
         $this->assertStringContainsString('referrerpolicy="strict-origin-when-cross-origin"', $image);
+    }
+
+    /**
+     * The preview draft keeps a link with a variable, and what is not a web address is still refused.
+     */
+    public function test_preview_draft_keeps_links_with_variables(): void {
+        $this->resetAfterTest();
+        $_POST['externalurl'] = ' https://example.org/{{course_shortname}}/reading ';
+        $draft = preview_draft::from_request();
+        $this->assertSame('https://example.org/{{course_shortname}}/reading', $draft->externalurl);
+        $this->assertSame(
+            'https://example.org/sample-value/reading',
+            resource_target::describe(url_resolver::preview_sample($draft->externalurl, []))['url']
+        );
+
+        foreach (['javascript:alert(1)', 'https://user:secret@example.org/', 'https://example.org/a b'] as $link) {
+            $_POST['externalurl'] = $link;
+            try {
+                resource_target::describe(url_resolver::preview_sample(preview_draft::from_request()->externalurl, []));
+                $this->fail('The link should be refused: ' . $link);
+            } catch (\invalid_parameter_exception) {
+                $this->addToAssertionCount(1);
+            }
+        }
     }
 }

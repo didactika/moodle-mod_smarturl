@@ -334,8 +334,11 @@ class mod_smarturl_mod_form extends moodleform_mod {
 
         $output = $PAGE->get_renderer('mod_smarturl');
         $urlfrozen = $mform->elementExists('externalurl') && $mform->isElementFrozen('externalurl');
+        $metalocked = !field_access::can_edit('metadata', $ctx, $uid);
+        $this->keep_submitted_rows($this->paramsbuilder, 'parameters_json', $urlfrozen);
+        $this->keep_submitted_rows($this->metabuilder, 'metadata_json', $metalocked);
         $this->draw_builder($output, $this->paramsholder, $this->paramsbuilder, $urlfrozen);
-        $this->draw_builder($output, $this->metaholder, $this->metabuilder, !field_access::can_edit('metadata', $ctx, $uid));
+        $this->draw_builder($output, $this->metaholder, $this->metabuilder, $metalocked);
     }
 
     /**
@@ -366,6 +369,22 @@ class mod_smarturl_mod_form extends moodleform_mod {
     }
 
     /**
+     * Gives an editable builder the rows that were submitted, so a form shown again keeps what was typed.
+     *
+     * @param array $builder Its kind, rows, definitions and strings.
+     * @param string $element The element that submits its rows.
+     * @param bool $locked Whether it shows read-only.
+     */
+    private function keep_submitted_rows(array &$builder, string $element, bool $locked): void {
+        $submitted = $this->_form->getSubmitValue($element);
+        if ($locked || $builder === [] || !is_string($submitted)) {
+            return;
+        }
+        $rows = json_decode($submitted, true);
+        $builder[1] = is_array($rows) ? array_values(array_filter($rows, 'is_array')) : [];
+    }
+
+    /**
      * Draws a row builder in its place.
      *
      * @param \renderer_base $output The renderer of the plugin.
@@ -384,7 +403,7 @@ class mod_smarturl_mod_form extends moodleform_mod {
     }
 
     /**
-     * Validates URL allowing {{token}} placeholders and standard schemes.
+     * Validates URL allowing {{token}} placeholders and standard schemes, and the metadata values by their field types.
      *
      * @param array $data Submitted data.
      * @param array $files Uploaded files.
@@ -397,6 +416,16 @@ class mod_smarturl_mod_form extends moodleform_mod {
                 resource_target::normalise($data['externalurl'], true);
             } catch (\invalid_parameter_exception) {
                 $errors['externalurl'] = get_string('invalidurl', 'smarturl');
+            }
+        }
+        if (field_access::can_edit('metadata', $this->form_context(), $this->userid())) {
+            try {
+                metadata_repository::validate_for_instance(
+                    (int)($this->current->id ?? 0),
+                    smarturl_extract_metadata_entries((object)$data),
+                );
+            } catch (\invalid_parameter_exception $error) {
+                $errors['metadatainfo'] = $error->debuginfo ?: $error->getMessage();
             }
         }
         return $errors;

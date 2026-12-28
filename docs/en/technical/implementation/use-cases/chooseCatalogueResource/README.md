@@ -17,7 +17,7 @@ Design: [README](../../../design/use-cases/chooseCatalogueResource/README.md)
 
 | Element | Kind | Location | Verified |
 | --- | --- | --- | --- |
-| `mod_form::add_catalogue_picker` | method | `mod_form.php:348` | yes |
+| `mod_form::add_catalogue_picker` | method | `mod_form.php:351` | yes |
 | `external\get_catalogue_resources` | web service | `classes/external/get_catalogue_resources.php:55` | yes |
 | `catalogue::resources` | method | `classes/local/catalogue/catalogue.php:54` | yes |
 | `local\catalogue\source` | interface | `classes/local/catalogue/source.php:26` | yes |

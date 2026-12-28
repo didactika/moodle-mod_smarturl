@@ -17,7 +17,7 @@ Design: [README](../../../design/use-cases/showResourceInCourse/README.md)
 
 | Element | Kind | Location | Verified |
 | --- | --- | --- | --- |
-| `smarturl_cm_info_view` | function | `lib.php:413` | yes |
+| `smarturl_cm_info_view` | function | `lib.php:417` | yes |
 | `viewer_data::target` | method | `classes/local/viewer_data.php:41` | yes |
 | `viewer_data::player_markup` | method | `classes/local/viewer_data.php:197` | yes |
 | `external\track_view` | web service | `classes/external/track_view.php:56` | yes |

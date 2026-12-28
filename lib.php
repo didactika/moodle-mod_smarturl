@@ -112,6 +112,8 @@ function smarturl_add_instance(\stdClass $data, $mform = null): int {
     ) {
         throw new \moodle_exception('protectedmissing', 'smarturl');
     }
+    $entries = smarturl_extract_metadata_entries($data);
+    metadata_repository::validate_for_instance(0, $entries);
     $id = $DB->insert_record('smarturl', $record);
 
     if (!empty($data->coursemodule)) {
@@ -140,7 +142,7 @@ function smarturl_add_instance(\stdClass $data, $mform = null): int {
         }
     }
 
-    metadata_repository::replace_for_instance($id, smarturl_extract_metadata_entries($data));
+    metadata_repository::replace_for_instance($id, $entries);
 
     return $id;
 }
@@ -162,6 +164,11 @@ function smarturl_update_instance(\stdClass $data, $mform = null): bool {
 
     $can = static fn(string $field): bool => !empty($data->_skipfieldaccess)
         || field_access::can_edit($field, $context, (int)$USER->id);
+
+    $entries = $can('metadata') ? smarturl_extract_metadata_entries($data, true) : null;
+    if ($entries !== null) {
+        metadata_repository::validate_for_instance($id, $entries);
+    }
 
     $record = clone $existing;
     $record->timemodified = time();
@@ -246,11 +253,8 @@ function smarturl_update_instance(\stdClass $data, $mform = null): bool {
         );
     }
 
-    if ($can('metadata')) {
-        $entries = smarturl_extract_metadata_entries($data, true);
-        if ($entries !== null) {
-            metadata_repository::replace_for_instance($id, $entries);
-        }
+    if ($entries !== null) {
+        metadata_repository::replace_for_instance($id, $entries);
     }
 
     return true;
@@ -734,6 +738,8 @@ function smarturl_extract_metadata_entries(\stdClass $data, bool $nullwhenabsent
 /**
  * Collects custom completion rule settings from installed providers.
  *
+ * A form whose completion is unlocked and enables no rule clears them; otherwise the fallback stays.
+ *
  * @param \stdClass $data Form data.
  * @param mixed $mform Optional form instance.
  * @param string|null $fallback Existing JSON when called programmatically.
@@ -754,5 +760,5 @@ function smarturl_extract_custom_completion_json(\stdClass $data, $mform = null,
     if (!empty($rules)) {
         return json_encode($rules, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
     }
-    return $fallback;
+    return $mform && !empty($data->completionunlocked) ? null : $fallback;
 }

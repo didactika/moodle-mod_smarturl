@@ -18,6 +18,7 @@ Análisis: [README](../../../analysis/use-cases/previewSmartUrl/README.md)
 | Elemento de diseño | Tipo | Código |
 | --- | --- | --- |
 | `preview.php` | página | `preview.php:43` |
+| `preview_draft::from_request` | método | `classes/local/preview_draft.php:47` |
 | `url_resolver::preview_sample` | método | `classes/local/url/url_resolver.php:122` |
 | `resource_target::describe` | método | `classes/local/url/resource_target.php:64` |
 | `AppearancePreview` | componente React | `js/esm/src/AppearancePreview.tsx:116` |

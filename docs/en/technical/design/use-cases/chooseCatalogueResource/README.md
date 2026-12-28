@@ -17,7 +17,7 @@ Analysis: [README](../../../analysis/use-cases/chooseCatalogueResource/README.md
 
 | Design element | Kind | Code target |
 | --- | --- | --- |
-| `mod_form::add_catalogue_picker` | method | `mod_form.php:348` |
+| `mod_form::add_catalogue_picker` | method | `mod_form.php:351` |
 | `external\get_catalogue_resources` | web service | `classes/external/get_catalogue_resources.php:55` |
 | `catalogue::resources` | method | `classes/local/catalogue/catalogue.php:54` |
 | `local\catalogue\source` | interface | `classes/local/catalogue/source.php:26` |

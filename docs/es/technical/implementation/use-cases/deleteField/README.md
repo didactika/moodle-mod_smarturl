@@ -27,5 +27,5 @@ Diseño: [README](../../../design/use-cases/deleteField/README.md)
 | Prueba | Cubre | Ubicación | Resultado |
 | --- | --- | --- | --- |
 | Many details and the life of a field¦Muchos datos y la vida de un campo | flujo principal | `tests/metadata_manager_test.php:36` | pasa |
-| Disabled category and archived field¦Categoría desactivada y campo archivado | RN-012 | `tests/resource_experience_test.php:93` | pasa |
+| Disabled category and archived field¦Categoría desactivada y campo archivado | RN-012 | `tests/resource_experience_test.php:95` | pasa |
 | Sin prueba automática | A1, A2 |  | sin ejecutar |

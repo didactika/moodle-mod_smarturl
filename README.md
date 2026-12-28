@@ -62,7 +62,7 @@ A release is named after the delivery and the lowest Moodle version of the line,
 ### Add a Smart URL to a course (teachers)
 
 1. Turn editing on, choose **Add an activity or resource** and pick **Smart URL**.
-2. Enter the **Title** and the **Link**, or press **Choose a resource...** under the link when a catalogue extension is installed (for example one with the URL activities of the course): a dialog lists its resources, and choosing one copies its link, and its title when the title is empty. The Smart URL keeps its own copy and is not linked to the resource. Insert variables in the link or add URL parameters below it (see [URL variables](#url-variables)); the **Link preview** shows the address with each parameter and variable name in place, and **Preview appearance** shows the URL parameters with sample values (a link with a variable written inside the address shows as invalid there).
+2. Enter the **Title** and the **Link**, or press **Choose a resource...** under the link when a catalogue extension is installed (for example one with the URL activities of the course): a dialog lists its resources, and choosing one copies its link, and its title when the title is empty. The Smart URL keeps its own copy and is not linked to the resource. Insert variables in the link or add URL parameters below it (see [URL variables](#url-variables)); the **Link preview** shows the address with each parameter and variable name in place, and **Preview appearance** shows the address with sample values in place of the variables and URL parameters.
 3. Under **Appearance**, set the **Course layout**, where the resource **Opens in**, the **Viewer layout** and the **Cover source**. The defaults come from the site settings.
 4. Fill in the **Resource details** and choose which of them show on the course page and in the viewer.
 5. Open **Preview appearance** to see the draft before saving, then save.
@@ -144,9 +144,6 @@ Editing is split by area, so a role, or an integration that manages an activity,
 | `mod/smarturl:editmetadata` | Activity | Editing teacher, manager | Resource details |
 | `mod/smarturl:editcompletion` | Activity | Editing teacher, manager | Completion conditions |
 | `mod/smarturl:editavailability` | Activity | Editing teacher, manager | Access restrictions |
-| `mod/smarturl:delete` | Activity | Editing teacher, manager | Declared only: deleting follows Moodle's course permissions |
-| `mod/smarturl:reorder` | Course | Editing teacher, manager | Declared only: reordering follows Moodle's course permissions |
-| `mod/smarturl:movesection` | Course | Editing teacher, manager | Declared only: moving follows Moodle's course permissions |
 | `mod/smarturl:manageschema` | System | Manager | Managing resource fields and URL variables through the web services; the **Configuration** page is for site administrators |
 | `mod/smarturl:manageexternal` | System | Manager | Managing Smart URLs through the web services |
 
@@ -179,7 +176,7 @@ The plugin installs an external service, **Smart URL External API** (`mod_smartu
 | `mod_smarturl_get_instances` | read | Reads Smart URLs, optionally with a lightweight projection of their metadata. |
 | `mod_smarturl_save_instances` | write | Creates or updates a batch of complete resources, with a result for each item. |
 | `mod_smarturl_create_instances` | write | Creates Smart URLs with their availability, parameters, metadata, presentation and translations. An idnumber that already exists returns its activity instead of creating another one. |
-| `mod_smarturl_update_instances` | write | Updates Smart URLs. |
+| `mod_smarturl_update_instances` | write | Updates Smart URLs. A `displaymode` sent without `presentationjson` also sets where the resource opens and its viewer layout. |
 | `mod_smarturl_delete_instances` | write | Deletes Smart URLs by course module id. |
 
 The service also carries functions for metadata, the catalogues of fields and variables, resource catalogues, link preview and view tracking. Every function checks the capabilities of whoever calls it.
@@ -215,7 +212,7 @@ curl -X POST "https://yourmoodle.example.com/webservice/rest/server.php" \
 
 ## Migrating from URL
 
-`cli/migrate_from_url.php` replaces activities of the standard URL module with Smart URLs. Each new activity keeps its course, section, position, idnumber, availability and completion settings, the learners' completions are replayed, the completion conditions of other activities that pointed at the URL are rewired, and the URL is deleted. Everything goes through the core APIs, so every observer of Moodle events sees each change.
+`cli/migrate_from_url.php` replaces activities of the standard URL module with Smart URLs. Each new activity keeps its course, section, position, idnumber, availability and completion settings, the learners' completions are replayed, the completion conditions of other activities that pointed at the URL are rewired, and the URL is deleted. A URL with a parameter whose variable has no equivalent in Smart URL, such as the full name of the site, is left as it is and reported as skipped, with the parameter and the reason. A URL that fails to migrate is left as it was and reported as failed, and the others are migrated. Everything goes through the core APIs, so every observer of Moodle events sees each change.
 
 ```bash
 # See what would change, without writing anything
