@@ -13,8 +13,7 @@ state "createSmartUrl" as createSmartUrl {
   [*] -down[bold]-> S0
   S0 -down[bold]-> S1 : Profesorado: Añade una actividad\nde tipo Smart URL.
   S1 -down[bold]-> S2 : Profesorado: Rellena título y\nenlace, y lo que quiera, y guarda.
-  S1 -[dashed]-> S1 : error: [enlace no válido] A1
-  S1 -right[dashed]-> [*] : error: [dato no válido] A2
+  S1 -[dashed]-> S1 : error: [enlace no válido] A1\nerror: [dato no válido] A2
   S2 -down[bold]-> [*]
 }
 

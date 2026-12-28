@@ -69,7 +69,7 @@ Una Smart URL es un recurso de un curso que está en una dirección web. El domi
 | RN-022 | La copia de seguridad lleva los datos por clave de campo; el catálogo del sitio no va en ella. |
 | RN-023 | Al eliminar una categoría sus campos pasan a otra o quedan desactivados. |
 | RN-024 | La clave de un tipo de campo tiene de 2 a 24 mayúsculas, dígitos o guiones bajos y no puede sustituir a un tipo propio. |
-| RN-025 | La regla de finalización de una extensión se ofrece en la sección de finalización y se guarda con la actividad. |
+| RN-025 | La regla de finalización de una extensión se ofrece en la sección de finalización y se guarda con la actividad; guardar con la finalización desbloqueada y sin ninguna regla activada quita las guardadas. |
 
 ## Ciclos de vida
 

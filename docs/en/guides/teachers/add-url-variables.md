@@ -14,4 +14,4 @@ This page is for teachers. See [URL variables](page:concepts/url-variables) for 
 
 ![The link with a variable (1), the variable of a row (2), its parameter name (3), the add button (4) and the link preview (5)](asset:en/url-variables.png)
 
-To see URL parameters with sample values, use [Preview appearance](page:guides/teachers/preview); it cannot show a link with a variable written inside the address.
+To see the link with sample values, use [Preview appearance](page:guides/teachers/preview).

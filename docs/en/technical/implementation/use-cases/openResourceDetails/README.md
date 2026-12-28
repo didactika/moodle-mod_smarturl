@@ -17,8 +17,8 @@ Design: [README](../../../design/use-cases/openResourceDetails/README.md)
 
 | Element | Kind | Location | Verified |
 | --- | --- | --- | --- |
-| `smarturl_cm_info_view` | function | `lib.php:413` | yes |
-| `metadata_repository::for_instance` | method | `classes/local/metadata/metadata_repository.php:103` | yes |
+| `smarturl_cm_info_view` | function | `lib.php:417` | yes |
+| `metadata_repository::for_instance` | method | `classes/local/metadata/metadata_repository.php:131` | yes |
 | `mod_smarturl/resource_tools` | AMD module | `amd/src/resource_tools.js:15` | yes |
 
 ## Tests

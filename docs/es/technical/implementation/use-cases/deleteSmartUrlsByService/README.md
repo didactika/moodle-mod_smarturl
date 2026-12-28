@@ -24,5 +24,5 @@ Diseño: [README](../../../design/use-cases/deleteSmartUrlsByService/README.md)
 
 | Prueba | Cubre | Ubicación | Resultado |
 | --- | --- | --- | --- |
-| Create, read, update and delete through the web services¦Crear, leer, actualizar y eliminar por los servicios web | flujo principal | `tests/external_services_test.php:46` | pasa |
+| Create, read, update and delete through the web services¦Crear, leer, actualizar y eliminar por los servicios web | flujo principal | `tests/external_services_test.php:47` | pasa |
 | Sin prueba automática | A1 |  | sin ejecutar |

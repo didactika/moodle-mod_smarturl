@@ -15,7 +15,7 @@ Esta página es para el profesorado. Los campos [los define el sitio](page:guide
 
 ![La sección Detalles del recurso con un campo (1), un valor (2), el botón de añadir (3) y el de quitar (4)](asset:es/details-form.png)
 
-Un valor que no encaje con su tipo detiene el guardado con la página de error **Detectado valor de parámetro no válido**.
+Un valor que no encaje con su tipo se señala en **Detalles del recurso** al guardar. El formulario conserva lo escrito y no se guarda nada hasta corregirlo.
 
 ## Dónde se muestran
 

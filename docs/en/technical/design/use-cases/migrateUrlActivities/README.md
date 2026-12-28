@@ -18,7 +18,9 @@ Analysis: [README](../../../analysis/use-cases/migrateUrlActivities/README.md)
 | Design element | Kind | Code target |
 | --- | --- | --- |
 | `cli/migrate_from_url.php` | CLI script | `cli/migrate_from_url.php:67` |
-| `url_migrator::run` | method | `classes/local/migration/url_migrator.php:41` |
+| `url_migrator::run` | method | `classes/local/migration/url_migrator.php:59` |
+| `url_migrator::convert_legacy_parameters` | method | `classes/local/migration/url_migrator.php:370` |
+| `url_migrator::migrate` | method | `classes/local/migration/url_migrator.php:260` |
 | `course_module_actions::delete` | method | `classes/local/compat/course_module_actions.php:34` |
 
 ## Sequence
@@ -29,7 +31,7 @@ Analysis: [README](../../../analysis/use-cases/migrateUrlActivities/README.md)
 
 | Operation | Input | Output | Errors |
 | --- | --- | --- | --- |
-| `cli/migrate_from_url.php` | `--courseid`, `--categoryid`, `--cmids`, `--idnumber-prefix`, `--url-pattern`, `--all-urls`, `--dry-run` | JSON report | no selector |
+| `cli/migrate_from_url.php` | `--courseid`, `--categoryid`, `--cmids`, `--idnumber-prefix`, `--url-pattern`, `--all-urls`, `--dry-run` | JSON report with `items`, `skipped` and `failed` | no selector |
 
 ## Data touched
 

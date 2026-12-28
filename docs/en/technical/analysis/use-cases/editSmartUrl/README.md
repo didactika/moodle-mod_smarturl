@@ -30,6 +30,7 @@ Requirements: [README](../../../requirements/use-cases/editSmartUrl/README.md)
 | --- | --- |
 | A1 | The view keeps the form. |
 | A2 | `Presentation` clears `gateway` when `deferred` is set. |
+| A3 | `MetadataValueController` rejects the value before anything is written; the view shows the error and keeps the form. |
 
 ## Collaboration
 

@@ -18,12 +18,12 @@ Design: [README](../../../design/use-cases/saveSmartUrlBatch/README.md)
 | Element | Kind | Location | Verified |
 | --- | --- | --- | --- |
 | `external\save_instances` | web service | `classes/external/save_instances.php:53` | yes |
-| `external\create_instances` | web service | `classes/external/create_instances.php:96` | yes |
-| `external\update_instances` | web service | `classes/external/update_instances.php:91` | yes |
+| `external\create_instances` | web service | `classes/external/create_instances.php:97` | yes |
+| `external\update_instances` | web service | `classes/external/update_instances.php:92` | yes |
 
 ## Tests
 
 | Test | Covers | Location | Result |
 | --- | --- | --- | --- |
-| A batch reuses an ID number¦Un lote reutiliza un número ID | main flow | `tests/resource_experience_test.php:135` | passing |
+| A batch reuses an ID number¦Un lote reutiliza un número ID | main flow | `tests/resource_experience_test.php:137` | passing |
 | No automated test | A1, A2 |  | not run |

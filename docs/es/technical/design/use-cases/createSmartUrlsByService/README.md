@@ -17,7 +17,8 @@ Análisis: [README](../../../analysis/use-cases/createSmartUrlsByService/README.
 
 | Elemento de diseño | Tipo | Código |
 | --- | --- | --- |
-| `external\create_instances` | servicio web | `classes/external/create_instances.php:96` |
+| `external\create_instances` | servicio web | `classes/external/create_instances.php:97` |
+| `metadata_repository::validate_for_instance` | método | `classes/local/metadata/metadata_repository.php:57` |
 | `smarturl_add_instance` | función | `lib.php:78` |
 
 ## Secuencia

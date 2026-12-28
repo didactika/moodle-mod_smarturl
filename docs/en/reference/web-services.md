@@ -11,7 +11,7 @@ The service **Smart URL External API** (`mod_smarturl`) holds these functions an
 | Function | Parameters | Returns | Needs |
 |---|---|---|---|
 | `mod_smarturl_create_instances` | `instances[]`: `courseid`, `section`, `name`, `externalurl`, and optionally `idnumber`, `intro`, `showdescription`, `visible`, `displaymode`, `popupwidth`, `popupheight`, `aspectratio`, `thumbnailurl`, `durationseconds`, `completion`, `completionview`, `completionexpected`, `availability`, `presentationjson`, `translationsjson`, `parametersjson`, `metadata[]` (`key`, `value`) | `cmid`, `smarturlid`, `idnumber`, `created`; an existing ID number returns `created=false` | `manageexternal`, `addinstance` |
-| `mod_smarturl_update_instances` | `instances[]`: `cmid` and any of the fields above; only the ones sent change, and `metadata` replaces the details | Result per item | `manageexternal` |
+| `mod_smarturl_update_instances` | `instances[]`: `cmid` and any of the fields above; only the ones sent change, and `metadata` replaces the details; `displaymode` without `presentationjson` also sets where the resource opens and its viewer layout | Result per item | `manageexternal` |
 | `mod_smarturl_delete_instances` | `cmids[]` | `cmid`, `deleted` | `manageexternal` |
 | `mod_smarturl_get_instances` | `courseids[]`, `page`, `perpage` (1 to 200, default 50), `includedetails` | Activities | `manageexternal` |
 | `mod_smarturl_save_instances` | `items[]` (up to 100): `reference`, `data` (JSON of one create or update item); an item whose ID number exists in the course updates it | `reference`, `cmid`, `saved`, `error` per item | `manageexternal` |

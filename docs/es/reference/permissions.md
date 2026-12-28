@@ -17,6 +17,6 @@ order: 20
 | `mod/smarturl:manageexternal` | Sistema | Gestor | Usar los servicios web que gestionan actividades |
 | `mod/smarturl:manageschema` | Sistema | Gestor | Gestionar campos y variables mediante servicios web |
 
-`mod/smarturl:delete`, `mod/smarturl:reorder` y `mod/smarturl:movesection` están declaradas, pero eliminar y mover Smart URL se rige por los permisos de curso de Moodle.
+Eliminar y mover Smart URL se rige por los permisos de curso de Moodle.
 
 Las páginas **Configuración** y **Extensiones** de la administración están disponibles para los administradores del sitio.

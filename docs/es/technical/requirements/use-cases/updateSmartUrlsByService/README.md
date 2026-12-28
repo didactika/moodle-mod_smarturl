@@ -34,7 +34,7 @@ interface: api
 
 ## Contexto
 
-No se vuelven a pedir las capacidades de cada grupo: `manageexternal` las cubre. Un `displaymode` enviado no cambia una presentación guardada. Cómo se hace: [Gestionar recursos mediante servicios web](page:guides/developers/manage-resources-through-web-services).
+No se vuelven a pedir las capacidades de cada grupo: `manageexternal` las cubre. Un `displaymode` enviado sin `presentationjson` cambia también dónde se abre el recurso y la vista del visor en una presentación guardada; el resto se conserva. Cómo se hace: [Gestionar recursos mediante servicios web](page:guides/developers/manage-resources-through-web-services).
 
 ## Precondiciones
 

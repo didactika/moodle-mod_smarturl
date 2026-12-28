@@ -18,6 +18,7 @@ Analysis: [README](../../../analysis/use-cases/previewSmartUrl/README.md)
 | Design element | Kind | Code target |
 | --- | --- | --- |
 | `preview.php` | page | `preview.php:43` |
+| `preview_draft::from_request` | method | `classes/local/preview_draft.php:47` |
 | `url_resolver::preview_sample` | method | `classes/local/url/url_resolver.php:122` |
 | `resource_target::describe` | method | `classes/local/url/resource_target.php:64` |
 | `mod_smarturl/appearance_preview` | AMD module | `amd/src/appearance_preview.js:19` |

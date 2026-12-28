@@ -43,7 +43,7 @@ El formulario de actividad de Moodle, con secciones para apariencia, variables d
 ## Postcondiciones
 
 - Éxito: La actividad está en el curso con su enlace, presentación, variables, datos y traducciones.
-- Fallo: Un enlace no válido no crea nada. Un dato rechazado detiene el guardado a medias (A2).
+- Fallo: Un enlace no válido (A1) o un dato rechazado (A2) no crean nada.
 
 ## Flujo principal
 
@@ -57,7 +57,7 @@ El formulario de actividad de Moodle, con secciones para apariencia, variables d
 | ID | Empieza en el paso | Condición | Comportamiento | Termina |
 | --- | --- | --- | --- | --- |
 | A1 | Paso 2 | El enlace no es una dirección web válida. | Muestra el error en el campo. | Paso 2 |
-| A2 | Paso 2 | Un dato no encaja con el tipo de su campo. | El guardado se detiene con el error de valor no válido, cuando el registro de la actividad ya está escrito. | Fin |
+| A2 | Paso 2 | Un dato no encaja con el tipo de su campo. | Muestra el error en **Detalles del recurso**, conserva lo escrito y no guarda nada. | Paso 2 |
 
 ## Reglas de negocio
 

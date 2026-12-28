@@ -24,5 +24,5 @@ Diseño: [README](../../../design/use-cases/restoreSmartUrl/README.md)
 
 | Prueba | Cubre | Ubicación | Resultado |
 | --- | --- | --- | --- |
-| A duplicate keeps the content of the resource¦Un duplicado conserva el contenido del recurso | flujo principal | `tests/resource_experience_test.php:157` | pasa |
+| A duplicate keeps the content of the resource¦Un duplicado conserva el contenido del recurso | flujo principal | `tests/resource_experience_test.php:159` | pasa |
 | Sin prueba automática | A1 |  | sin ejecutar |

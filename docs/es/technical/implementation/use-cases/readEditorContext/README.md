@@ -23,5 +23,5 @@ Diseño: [README](../../../design/use-cases/readEditorContext/README.md)
 
 | Prueba | Cubre | Ubicación | Resultado |
 | --- | --- | --- | --- |
-| Who reads the editor catalogue¦Quién lee el catálogo del editor | flujo principal | `tests/resource_experience_test.php:119` | pasa |
+| Who reads the editor catalogue¦Quién lee el catálogo del editor | flujo principal | `tests/resource_experience_test.php:121` | pasa |
 | Sin prueba automática | A1 |  | sin ejecutar |

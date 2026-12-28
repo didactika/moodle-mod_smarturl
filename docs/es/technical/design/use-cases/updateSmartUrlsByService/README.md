@@ -17,8 +17,9 @@ Análisis: [README](../../../analysis/use-cases/updateSmartUrlsByService/README.
 
 | Elemento de diseño | Tipo | Código |
 | --- | --- | --- |
-| `external\update_instances` | servicio web | `classes/external/update_instances.php:91` |
-| `smarturl_update_instance` | función | `lib.php:155` |
+| `external\update_instances` | servicio web | `classes/external/update_instances.php:92` |
+| `smarturl_update_instance` | función | `lib.php:157` |
+| `presentation::legacy` | método | `classes/local/presentation.php:70` |
 
 ## Secuencia
 

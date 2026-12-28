@@ -49,7 +49,7 @@ Subplugin type `smarturlcomp`, or the two completion hooks from any plugin. No s
 
 | Step | Actor | System |
 | --- | --- | --- |
-| 1 | Registers a rule provider. | Adds its fields to the completion section of the form. |
+| 1 | Registers a rule provider. | Adds its fields, with the values stored for the activity, to the completion section of the form. |
 | 2 | Answers the state of a person. | Moodle records it. |
 
 ## Alternative flows
@@ -63,7 +63,7 @@ Subplugin type `smarturlcomp`, or the two completion hooks from any plugin. No s
 | ID | Rule |
 | --- | --- |
 | RN-019 | A disabled extension is not used. |
-| RN-025 | A completion rule of an extension is offered in the completion section and saved with the activity. |
+| RN-025 | A completion rule of an extension is offered in the completion section and saved with the activity; saving with completion unlocked and no rule enabled removes the stored ones. |
 
 ## Specification
 

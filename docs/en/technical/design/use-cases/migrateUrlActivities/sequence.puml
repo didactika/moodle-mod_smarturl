@@ -13,15 +13,26 @@ participant "course_module_actions" as p_course_module_actions
 
 A -> p_cli : options
 p_cli -> p_url_migrator : run()
-p_url_migrator -> p_modlib : add_moduleinfo()
-p_url_migrator -> p_completion : update_state()
-p_url_migrator -> p_course_module_actions : delete()
+loop each URL
+  p_url_migrator -> p_url_migrator : convert_legacy_\nparameters()
+  opt A3 no equivalent
+    p_url_migrator -> p_url_migrator : skipped
+  else
+    p_url_migrator -> p_url_migrator : migrate(),\nin its transaction
+    p_url_migrator -> p_modlib : add_moduleinfo()
+    p_url_migrator -> p_completion : update_state()
+    p_url_migrator -> p_course_module_actions : delete()
+    opt A4 failure
+      p_url_migrator -> p_url_migrator : rollback,\nfailed
+    end
+  end
+end
 p_cli --> A : JSON
 opt A1 no selector
   p_cli --> A : Stops with an error.
 end
 opt A2 dry run
-  p_cli --> A : Reports what would be\nmigrated and changes\nnothing.
+  p_cli --> A : Reports what would be\nmigrated and skipped, without\ncalling migrate().
 end
 
 @enduml

@@ -17,8 +17,8 @@ Análisis: [README](../../../analysis/use-cases/openResourceDetails/README.md)
 
 | Elemento de diseño | Tipo | Código |
 | --- | --- | --- |
-| `smarturl_cm_info_view` | función | `lib.php:413` |
-| `metadata_repository::for_instance` | método | `classes/local/metadata/metadata_repository.php:103` |
+| `smarturl_cm_info_view` | función | `lib.php:417` |
+| `metadata_repository::for_instance` | método | `classes/local/metadata/metadata_repository.php:131` |
 | `mod_smarturl/resource_tools` | módulo AMD | `amd/src/resource_tools.js:15` |
 
 ## Secuencia

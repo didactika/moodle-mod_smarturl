@@ -7,11 +7,13 @@ skinparam sequenceMessageAlign left
 actor "External system" as A
 participant "create_instances" as p_create_instances
 participant "availability_tree" as p_availability_tree
+participant "metadata_repository" as p_metadata_repository
 participant "modlib" as p_modlib
 participant "lib" as p_lib
 
 A -> p_create_instances : instances[]
 p_create_instances -> p_availability_tree : normalise()
+p_create_instances -> p_metadata_repository : validate_for_instance()
 p_create_instances -> p_modlib : add_moduleinfo()
 p_modlib -> p_lib : smarturl_add_instance()
 p_create_instances --> A : cmid, smarturlid,\ncreated

@@ -23,7 +23,7 @@ Análisis: [README](../../../analysis/use-cases/openResource/README.md)
 | `viewer_data::prepare` | método | `classes/local/viewer_data.php:62` |
 | `url_resolver::resolve` | método | `classes/local/url/url_resolver.php:37` |
 | `resource_target::describe` | método | `classes/local/url/resource_target.php:64` |
-| `smarturl_view` | función | `lib.php:620` |
+| `smarturl_view` | función | `lib.php:624` |
 | `output\resource_page` | clase | `classes/output/resource_page.php:30` |
 | `external\track_view` | servicio web | `classes/external/track_view.php:56` |
 | `mod_smarturl/resource_view` | módulo AMD | `amd/src/resource_view.js:33` |

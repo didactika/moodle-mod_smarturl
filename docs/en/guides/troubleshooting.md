@@ -7,7 +7,7 @@ order: 90
 | Problem | Cause and solution |
 |---|---|
 | An embedded page is blank | The site refuses to be framed. Use **Automatic** or **External link** as viewer layout |
-| Saving shows **Invalid parameter value detected** | A resource detail does not fit its field type. Go back and correct it |
+| Saving shows an error under **Resource details** | A detail does not fit its field type. Correct it and save again |
 | "Please enter a valid web address" | The link has spaces, a user and password, or a protocol other than HTTP or HTTPS |
 | A variable arrives empty | It was deleted, or the course or user has no value for it |
 | A pop-up window does not open | The browser blocked it. Allow pop-ups, or use a tab option |

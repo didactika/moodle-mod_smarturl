@@ -49,14 +49,14 @@ Un diálogo del formulario muestra el borrador en el curso, en la actividad o en
 
 | Paso | Actor | Sistema |
 | --- | --- | --- |
-| 1 | Selecciona el botón de vista previa. | Abre un diálogo y dibuja el borrador con valores de ejemplo. |
+| 1 | Selecciona el botón de vista previa. | Abre un diálogo y dibuja el borrador con valores de ejemplo, también en lugar de cada \{\{clave\}\} del enlace. |
 | 2 | Cambia el lugar o el idioma. | Vuelve a dibujarlo. |
 
 ## Flujos alternativos
 
 | ID | Empieza en el paso | Condición | Comportamiento | Termina |
 | --- | --- | --- | --- | --- |
-| A1 | Paso 1 | El enlace del borrador no se puede leer como dirección web. | Muestra el aviso de dirección no válida. Un enlace con \{\{clave\}\} en la dirección es uno de esos casos. | Paso 2 |
+| A1 | Paso 1 | El enlace del borrador no se puede leer como dirección web. | Muestra el aviso de dirección no válida. | Paso 2 |
 
 ## Reglas de negocio
 

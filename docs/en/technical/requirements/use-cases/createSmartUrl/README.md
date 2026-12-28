@@ -43,7 +43,7 @@ The activity form of Moodle, with sections for appearance, URL variables, resour
 ## Postconditions
 
 - Success: The activity is in the course with its link, presentation, variables, details and translations.
-- Failure: An invalid link creates nothing. A rejected detail stops the save part way (A2).
+- Failure: An invalid link (A1) or a rejected detail (A2) creates nothing.
 
 ## Main flow
 
@@ -57,7 +57,7 @@ The activity form of Moodle, with sections for appearance, URL variables, resour
 | ID | Starts at step | Condition | Behaviour | Ends |
 | --- | --- | --- | --- | --- |
 | A1 | Step 2 | The link is not a valid web address. | Shows the error on the field. | Step 2 |
-| A2 | Step 2 | A detail does not fit the type of its field. | Saving stops with the error of an invalid value, after the activity record is already written. | End |
+| A2 | Step 2 | A detail does not fit the type of its field. | Shows the error in **Resource details**, keeps what was typed and saves nothing. | Step 2 |
 
 ## Business rules
 

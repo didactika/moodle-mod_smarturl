@@ -17,7 +17,7 @@ Análisis: [README](../../../analysis/use-cases/deleteSmartUrl/README.md)
 
 | Elemento de diseño | Tipo | Código |
 | --- | --- | --- |
-| `smarturl_delete_instance` | función | `lib.php:265` |
+| `smarturl_delete_instance` | función | `lib.php:269` |
 
 ## Secuencia
 

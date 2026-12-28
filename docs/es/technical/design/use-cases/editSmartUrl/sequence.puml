@@ -15,9 +15,12 @@ A -> p_mod_form : ajustes
 p_mod_form -> p_field_access : can_edit()
 p_mod_form --> A : formulario
 A -> p_mod_form : cambios
+p_mod_form -> p_mod_form : validation()
+p_mod_form -> p_metadata_repository : validate_for_instance()
 p_mod_form -> p_lib : smarturl_update_instance()
 p_lib -> p_field_access : can_edit()
 p_lib -> p_presentation : from_submission()
+p_lib -> p_metadata_repository : validate_for_instance()
 p_lib -> p_metadata_repository : replace_for_instance()
 p_lib --> A : página del curso
 opt A1 enlace no válido
@@ -25,6 +28,9 @@ opt A1 enlace no válido
 end
 opt A2 retirado
   p_mod_form --> A : El formulario avisa; al\nguardar se publica con carga\na petición.
+end
+opt A3 dato no válido
+  p_mod_form --> A : Muestra el formulario con el\nerror en Detalles del recurso.\nNo se guarda nada.
 end
 
 @enduml

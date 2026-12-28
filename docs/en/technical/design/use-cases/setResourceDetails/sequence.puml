@@ -11,6 +11,7 @@ participant "field_types" as p_field_types
 
 A -> p_set_metadata : cmid, entries[],\nmode
 p_set_metadata -> p_metadata_repository : replace_for_instance()
+p_metadata_repository -> p_metadata_repository : prepare()
 p_metadata_repository -> p_field_types : normalise()
 p_set_metadata --> A : cmid, count
 opt A1 invalid value

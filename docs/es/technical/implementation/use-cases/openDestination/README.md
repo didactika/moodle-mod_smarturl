@@ -20,7 +20,7 @@ Diseño: [README](../../../design/use-cases/openDestination/README.md)
 | `go.php` | página | `go.php:45` | sí |
 | `viewer_data::target` | método | `classes/local/viewer_data.php:41` | sí |
 | `url_resolver::resolve` | método | `classes/local/url/url_resolver.php:37` | sí |
-| `smarturl_view` | función | `lib.php:620` | sí |
+| `smarturl_view` | función | `lib.php:624` | sí |
 
 ## Pruebas
 

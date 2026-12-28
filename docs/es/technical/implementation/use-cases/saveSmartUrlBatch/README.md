@@ -18,12 +18,12 @@ Diseño: [README](../../../design/use-cases/saveSmartUrlBatch/README.md)
 | Elemento | Tipo | Ubicación | Verificado |
 | --- | --- | --- | --- |
 | `external\save_instances` | servicio web | `classes/external/save_instances.php:53` | sí |
-| `external\create_instances` | servicio web | `classes/external/create_instances.php:96` | sí |
-| `external\update_instances` | servicio web | `classes/external/update_instances.php:91` | sí |
+| `external\create_instances` | servicio web | `classes/external/create_instances.php:97` | sí |
+| `external\update_instances` | servicio web | `classes/external/update_instances.php:92` | sí |
 
 ## Pruebas
 
 | Prueba | Cubre | Ubicación | Resultado |
 | --- | --- | --- | --- |
-| A batch reuses an ID number¦Un lote reutiliza un número ID | flujo principal | `tests/resource_experience_test.php:135` | pasa |
+| A batch reuses an ID number¦Un lote reutiliza un número ID | flujo principal | `tests/resource_experience_test.php:137` | pasa |
 | Sin prueba automática | A1, A2 |  | sin ejecutar |

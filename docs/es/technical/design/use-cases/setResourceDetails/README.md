@@ -19,6 +19,7 @@ Análisis: [README](../../../analysis/use-cases/setResourceDetails/README.md)
 | --- | --- | --- |
 | `external\set_metadata` | servicio web | `classes/external/set_metadata.php:59` |
 | `metadata_repository::replace_for_instance` | método | `classes/local/metadata/metadata_repository.php:34` |
+| `metadata_repository::prepare` | método | `classes/local/metadata/metadata_repository.php:69` |
 
 ## Secuencia
 

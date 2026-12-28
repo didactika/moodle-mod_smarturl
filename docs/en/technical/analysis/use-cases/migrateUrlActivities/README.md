@@ -28,6 +28,8 @@ Requirements: [README](../../../requirements/use-cases/migrateUrlActivities/READ
 | --- | --- |
 | A1 | `SmartUrlController` raises an exception. |
 | A2 | `SmartUrlController` only counts. |
+| A3 | `ParameterBinding` finds no equivalent for a variable; `SmartUrlController` reports the URL as skipped. |
+| A4 | `SmartUrlController` undoes the changes of that URL and reports it as failed. |
 
 ## Collaboration
 

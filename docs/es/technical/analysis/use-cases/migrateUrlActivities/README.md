@@ -28,6 +28,8 @@ Requisitos: [README](../../../requirements/use-cases/migrateUrlActivities/README
 | --- | --- |
 | A1 | `SmartUrlController` lanza una excepción. |
 | A2 | `SmartUrlController` solo cuenta. |
+| A3 | `ParameterBinding` no encuentra equivalente a una variable; `SmartUrlController` informa de la URL como omitida. |
+| A4 | `SmartUrlController` deshace los cambios de esa URL e informa de ella como fallida. |
 
 ## Colaboración
 
