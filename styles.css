@@ -210,6 +210,16 @@
     --dd-c-ink: color-mix(in srgb, var(--dd-c) 18%, var(--dd-ink));
 }
 
+.mod-smarturl [class*=-warning],
+#page-admin-mod-smarturl-admin .modal [class*=-warning],
+#page-admin-mod-smarturl-plugins .modal [class*=-warning],
+.modal:has(.mod-smarturl[data-region=dialog-content]) [class*=-warning],
+#page-mod-smarturl-mod .mform [class*=-warning],
+#page-admin-setting-modsettingsmarturl #adminsettings [class*=-warning],
+[id^=page-admin-setting-modsmarturl_] #adminsettings [class*=-warning] {
+    --dd-c-ink: color-mix(in srgb, var(--dd-c) 40%, var(--dd-ink));
+}
+
 .mod-smarturl {
     min-width: 0;
 }
