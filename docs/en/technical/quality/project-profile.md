@@ -12,7 +12,7 @@ sourceOfTruth: code
 | Project | mod_smarturl |
 | Documentation language | English and Spanish |
 | Direction | code -> documentation |
-| Release | 1.0.2-m503 (`version.php:32`) |
+| Release | 1.0.3-m503 (`version.php:32`) |
 
 ## Project objective
 

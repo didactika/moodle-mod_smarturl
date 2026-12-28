@@ -15,14 +15,14 @@ Los requisitos se leyeron en el código. Su prioridad es una propuesta hasta que
 | --- | --- | --- | --- | --- | --- |
 | RF-001 | Abrir un recurso y leer sus datos, incrustado, cargado a petición o en su sitio. | Debe | `view.php:60` | Q-004 | UC-001 |
 | RF-002 | Llegar al sitio de un recurso con una dirección compuesta para la persona y el curso. | Debe | `go.php:45` | Q-004 | UC-002 |
-| RF-003 | Usar un recurso sin salir de la página del curso. | Debe | `lib.php:413` | Q-004 | UC-003 |
-| RF-004 | Ver en la página del curso qué es un recurso, con algunos datos y un diálogo con todos. | Debe | `lib.php:413` | Q-004 | UC-004 |
+| RF-003 | Usar un recurso sin salir de la página del curso. | Debe | `lib.php:417` | Q-004 | UC-003 |
+| RF-004 | Ver en la página del curso qué es un recurso, con algunos datos y un diálogo con todos. | Debe | `lib.php:417` | Q-004 | UC-004 |
 | RF-005 | Listar las Smart URL de un curso. | Debe | `index.php:34` | Q-004 | UC-005 |
 | RF-006 | Añadir una Smart URL con su enlace, aspecto, variables, datos y traducciones. | Debe | `mod_form.php:63` | Q-004 | UC-006 |
 | RF-007 | Cambiar cada grupo de ajustes solo con su capacidad. | Debe | `mod_form.php:273` | Q-004 | UC-007 |
-| RF-008 | Eliminar una Smart URL con sus datos. | Debe | `lib.php:265` | Q-004 | UC-008 |
+| RF-008 | Eliminar una Smart URL con sus datos. | Debe | `lib.php:269` | Q-004 | UC-008 |
 | RF-009 | Ver un borrador antes de guardarlo, sin registrar nada. | Debe | `preview.php:43` | Q-004 | UC-009 |
-| RF-010 | Rellenar un enlace desde un catálogo de recursos. | Debe | `mod_form.php:348` | Q-004 | UC-010 |
+| RF-010 | Rellenar un enlace desde un catálogo de recursos. | Debe | `mod_form.php:351` | Q-004 | UC-010 |
 | RF-011 | Duplicar, copiar y restaurar una Smart URL con sus archivos y datos. | Debe | `backup/moodle2/backup_smarturl_stepslib.php:31`, `backup/moodle2/restore_smarturl_stepslib.php:78` | Q-004 | UC-011, UC-012 |
 | RF-012 | Consultar las categorías, campos y variables del sitio. | Debe | `admin.php:29` | Q-004 | UC-013 |
 | RF-013 | Añadir, cambiar y eliminar categorías. | Debe | `classes/form/schema_item.php:238` | Q-004 | UC-014, UC-015, UC-016 |
@@ -32,7 +32,7 @@ Los requisitos se leyeron en el código. Su prioridad es una propuesta hasta que
 | RF-017 | Activar y desactivar las extensiones instaladas. | Debe | `plugins.php:45` | Q-004 | UC-024 |
 | RF-018 | Sustituir actividades URL por Smart URL, conservando finalización y restricciones. | Debe | `cli/migrate_from_url.php:67` | Q-004 | UC-025 |
 | RF-019 | Dar a otro sistema lo que necesita para editar recursos y probar un enlace. | Debe | `classes/external/get_editor_context.php:56`, `classes/external/preview_url.php:66` | Q-004 | UC-026, UC-027 |
-| RF-020 | Crear, actualizar y eliminar Smart URL desde otro sistema. | Debe | `classes/external/create_instances.php:96`, `classes/external/save_instances.php:53`, `classes/external/update_instances.php:91` | Q-004 | UC-028, UC-029, UC-031, UC-032 |
+| RF-020 | Crear, actualizar y eliminar Smart URL desde otro sistema. | Debe | `classes/external/create_instances.php:97`, `classes/external/save_instances.php:53`, `classes/external/update_instances.php:92` | Q-004 | UC-028, UC-029, UC-031, UC-032 |
 | RF-021 | Listar las Smart URL de cursos desde otro sistema. | Debe | `classes/external/get_instances.php:58` | Q-004 | UC-030 |
 | RF-022 | Escribir y buscar los datos de un recurso por servicio web. | Debe | `classes/external/set_metadata.php:59`, `classes/external/get_metadata.php:60` | Q-004 | UC-033, UC-034 |
 | RF-023 | Permitir que subplugins añadan reproductores, tipos de campo y catálogos. | Debe | `classes/local/url/player.php:26`, `classes/local/metadata/field_type.php:26`, `classes/local/catalogue/source.php:26` | Q-004 | UC-035, UC-036, UC-037 |
@@ -46,8 +46,8 @@ Los requisitos se leyeron en el código. Su prioridad es una propuesta hasta que
 | RNF-001 | Compatibilidad | El plugin funciona en Moodle 5.3, con PostgreSQL y MariaDB. | 4 trabajos de pruebas automáticas, con PHP 8.3, 8.4 (`version.php:33`). | Debe |
 | RNF-002 | Accesibilidad | La página de catálogo, una página de curso y el visor pasan las comprobaciones WCAG 2.0 A y AA. | 3 escenarios de Behat con `@accessibility`. El nivel de conformidad está abierto: Q-003. | Debe |
 | RNF-003 | Privacidad | El plugin no guarda datos personales y declara lo que un enlace puede enviar a otro sitio. | 8 datos declarados (`classes/privacy/provider.php:48`). | Debe |
-| RNF-004 | Idiomas | La interfaz está en inglés, español, francés, italiano y portugués. | 5 idiomas con 261 textos cada uno. | Debe |
-| RNF-005 | Rendimiento | La página del curso lee los recursos y sus datos una vez por curso. | Una lectura por curso (`lib.php:413`). El límite de tiempo está abierto: Q-002. | Debería |
+| RNF-004 | Idiomas | La interfaz está en inglés, español, francés, italiano y portugués. | 5 idiomas con 255 textos cada uno. | Debe |
+| RNF-005 | Rendimiento | La página del curso lee los recursos y sus datos una vez por curso. | Una lectura por curso (`lib.php:417`). El límite de tiempo está abierto: Q-002. | Debería |
 
 ## Reglas de negocio
 
@@ -61,14 +61,14 @@ Los requisitos se leyeron en el código. Su prioridad es una propuesta hasta que
 | RN-006 | Una presentación guardada prevalece sobre el modo de visualización antiguo. | `classes/local/presentation.php:57` |
 | RN-007 | La apertura automática va al sitio externo cuando el destino es un enlace simple. | `view.php:58` |
 | RN-008 | Una dirección se incrusta cuando un reproductor o la detección propia la reconocen como medio o documento; si no, es un enlace. | `classes/local/url/resource_target.php:64` |
-| RN-009 | En la página del curso la descripción sigue la opción de Moodle de mostrarla allí. | `lib.php:413` |
+| RN-009 | En la página del curso la descripción sigue la opción de Moodle de mostrarla allí. | `lib.php:417` |
 | RN-010 | Un dato se comprueba y normaliza según el tipo de su campo al guardarlo. Los valores ya guardados no se vuelven a comprobar. | `classes/local/metadata/field_types.php:57` |
 | RN-011 | Los valores de un campo o una categoría desactivados, y los archivados, se conservan y no se muestran. | `classes/local/metadata/metadata_repository.php:34` |
 | RN-012 | Al eliminar un campo sus valores quedan como datos propios con su clave; si el campo estaba desactivado, era oculto o de una categoría desactivada, se archivan. | `classes/local/metadata/metadata_type_manager.php:121` |
-| RN-013 | Una copia privada la sirve Moodle y solo a quien puede ver la actividad. | `lib.php:582` |
+| RN-013 | Una copia privada la sirve Moodle y solo a quien puede ver la actividad. | `lib.php:586` |
 | RN-014 | La entrega desde el servidor, retirada, no se muestra; al guardar la actividad pasa a cargarse a petición. | `classes/local/viewer_data.php:43` |
-| RN-015 | Crear con un número ID que ya tiene una Smart URL del curso devuelve esa actividad. | `classes/external/create_instances.php:96` |
-| RN-016 | La migración elimina cada actividad URL que sustituye. | `classes/local/migration/url_migrator.php:41` |
+| RN-015 | Crear con un número ID que ya tiene una Smart URL del curso devuelve esa actividad. | `classes/external/create_instances.php:97` |
+| RN-016 | La migración elimina cada actividad URL que sustituye. | `classes/local/migration/url_migrator.php:59` |
 | RN-017 | El título y la descripción siguen la traducción del idioma de la persona, cuando la hay. | `classes/local/activity_content.php:132` |
 | RN-018 | Las claves de campos y variables y los nombres de categorías son únicos; el nombre de una categoría tiene como máximo 64 caracteres. | `classes/local/metadata/category_manager.php:81` |
 | RN-019 | Una extensión desactivada no se usa. | `classes/plugininfo/smarturlplayer.php:45` |
@@ -77,4 +77,4 @@ Los requisitos se leyeron en el código. Su prioridad es una propuesta hasta que
 | RN-022 | La copia de seguridad lleva los datos por clave de campo; el catálogo del sitio no va en ella. | `backup/moodle2/backup_smarturl_stepslib.php:31` |
 | RN-023 | Al eliminar una categoría sus campos pasan a otra o quedan desactivados. | `classes/local/metadata/category_manager.php:112` |
 | RN-024 | La clave de un tipo de campo tiene de 2 a 24 mayúsculas, dígitos o guiones bajos y no puede sustituir a un tipo propio. | `classes/local/metadata/field_types.php:35` |
-| RN-025 | La regla de finalización de una extensión se ofrece en la sección de finalización y se guarda con la actividad. | `classes/completion/rule_registry.php:33` |
+| RN-025 | La regla de finalización de una extensión se ofrece en la sección de finalización y se guarda con la actividad; guardar con la finalización desbloqueada y sin ninguna regla activada quita las guardadas. | `classes/completion/rule_registry.php:33` |

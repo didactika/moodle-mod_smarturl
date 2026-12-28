@@ -18,6 +18,7 @@ Design: [README](../../../design/use-cases/previewSmartUrl/README.md)
 | Element | Kind | Location | Verified |
 | --- | --- | --- | --- |
 | `preview.php` | page | `preview.php:43` | yes |
+| `preview_draft::from_request` | method | `classes/local/preview_draft.php:47` | yes |
 | `url_resolver::preview_sample` | method | `classes/local/url/url_resolver.php:122` | yes |
 | `resource_target::describe` | method | `classes/local/url/resource_target.php:64` | yes |
 | `AppearancePreview` | React component | `js/esm/src/AppearancePreview.tsx:116` | yes |
@@ -26,4 +27,4 @@ Design: [README](../../../design/use-cases/previewSmartUrl/README.md)
 
 | Test | Covers | Location | Result |
 | --- | --- | --- | --- |
-| No automated test | main flow, A1 |  | not run |
+| The preview draft keeps links with variables¦El borrador de la vista previa conserva los enlaces con variables | main flow, A1 | `tests/resource_experience_test.php:287` | passing |

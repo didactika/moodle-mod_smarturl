@@ -27,5 +27,5 @@ Design: [README](../../../design/use-cases/editField/README.md)
 | Test | Covers | Location | Result |
 | --- | --- | --- | --- |
 | Many details and the life of a field¦Muchos datos y la vida de un campo | main flow | `tests/metadata_manager_test.php:36` | passing |
-| Disabled category and archived field¦Categoría desactivada y campo archivado | RN-011 | `tests/resource_experience_test.php:93` | passing |
+| Disabled category and archived field¦Categoría desactivada y campo archivado | RN-011 | `tests/resource_experience_test.php:95` | passing |
 | No automated test | A1, A2 |  | not run |

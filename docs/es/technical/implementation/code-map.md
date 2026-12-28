@@ -15,32 +15,37 @@ sourceOfTruth: code
 | `viewer_data::prepare` | método | `classes/local/viewer_data.php:62` | sí |
 | `url_resolver::resolve` | método | `classes/local/url/url_resolver.php:37` | sí |
 | `resource_target::describe` | método | `classes/local/url/resource_target.php:64` | sí |
-| `smarturl_view` | función | `lib.php:620` | sí |
+| `smarturl_view` | función | `lib.php:624` | sí |
 | `output\resource_page` | clase | `classes/output/resource_page.php:30` | sí |
 | `external\track_view` | servicio web | `classes/external/track_view.php:56` | sí |
 | `ResourceView` | componente React | `js/esm/src/ResourceView.tsx:45` | sí |
 | `go.php` | página | `go.php:45` | sí |
-| `smarturl_cm_info_view` | función | `lib.php:413` | sí |
+| `smarturl_cm_info_view` | función | `lib.php:417` | sí |
 | `viewer_data::player_markup` | método | `classes/local/viewer_data.php:197` | sí |
 | `CoursePreview` | componente React | `js/esm/src/CoursePreview.tsx:41` | sí |
-| `metadata_repository::for_instance` | método | `classes/local/metadata/metadata_repository.php:103` | sí |
+| `metadata_repository::for_instance` | método | `classes/local/metadata/metadata_repository.php:131` | sí |
 | `ResourceTools` | componente React | `js/esm/src/ResourceTools.tsx:57` | sí |
 | `index.php` | página | `index.php:34` | sí |
 | `mod_form::definition` | método | `mod_form.php:63` | sí |
-| `mod_form::validation` | método | `mod_form.php:393` | sí |
+| `mod_form::validation` | método | `mod_form.php:412` | sí |
+| `mod_form::keep_submitted_rows` | método | `mod_form.php:378` | sí |
 | `smarturl_add_instance` | función | `lib.php:78` | sí |
 | `presentation::from_submission` | método | `classes/local/presentation.php:155` | sí |
 | `activity_content::from_submission` | método | `classes/local/activity_content.php:75` | sí |
 | `metadata_repository::replace_for_instance` | método | `classes/local/metadata/metadata_repository.php:34` | sí |
+| `metadata_repository::prepare` | método | `classes/local/metadata/metadata_repository.php:69` | sí |
+| `metadata_repository::validate_for_instance` | método | `classes/local/metadata/metadata_repository.php:57` | sí |
 | `FormBuilder` | componente React | `js/esm/src/FormBuilder.tsx:340` | sí |
 | `mod_form::definition_after_data` | método | `mod_form.php:273` | sí |
-| `smarturl_update_instance` | función | `lib.php:155` | sí |
+| `smarturl_update_instance` | función | `lib.php:157` | sí |
+| `presentation::legacy` | método | `classes/local/presentation.php:70` | sí |
 | `field_access::can_edit` | método | `classes/local/field_access.php:46` | sí |
-| `smarturl_delete_instance` | función | `lib.php:265` | sí |
+| `smarturl_delete_instance` | función | `lib.php:269` | sí |
 | `preview.php` | página | `preview.php:43` | sí |
+| `preview_draft::from_request` | método | `classes/local/preview_draft.php:47` | sí |
 | `url_resolver::preview_sample` | método | `classes/local/url/url_resolver.php:122` | sí |
 | `AppearancePreview` | componente React | `js/esm/src/AppearancePreview.tsx:116` | sí |
-| `mod_form::add_catalogue_picker` | método | `mod_form.php:348` | sí |
+| `mod_form::add_catalogue_picker` | método | `mod_form.php:351` | sí |
 | `external\get_catalogue_resources` | servicio web | `classes/external/get_catalogue_resources.php:55` | sí |
 | `catalogue::resources` | método | `classes/local/catalogue/catalogue.php:54` | sí |
 | `local\catalogue\source` | interfaz | `classes/local/catalogue/source.php:26` | sí |
@@ -67,14 +72,16 @@ sourceOfTruth: code
 | `plugins.php` | página | `plugins.php:45` | sí |
 | `subplugins::register_settings` | método | `classes/local/subplugins.php:56` | sí |
 | `cli/migrate_from_url.php` | script de consola | `cli/migrate_from_url.php:67` | sí |
-| `url_migrator::run` | método | `classes/local/migration/url_migrator.php:41` | sí |
+| `url_migrator::run` | método | `classes/local/migration/url_migrator.php:59` | sí |
+| `url_migrator::convert_legacy_parameters` | método | `classes/local/migration/url_migrator.php:370` | sí |
+| `url_migrator::migrate` | método | `classes/local/migration/url_migrator.php:260` | sí |
 | `course_module_actions::delete` | método | `classes/local/compat/course_module_actions.php:34` | sí |
 | `external\get_editor_context` | servicio web | `classes/external/get_editor_context.php:56` | sí |
 | `external\preview_url` | servicio web | `classes/external/preview_url.php:66` | sí |
 | `url_resolver::preview` | método | `classes/local/url/url_resolver.php:52` | sí |
-| `external\create_instances` | servicio web | `classes/external/create_instances.php:96` | sí |
+| `external\create_instances` | servicio web | `classes/external/create_instances.php:97` | sí |
 | `external\save_instances` | servicio web | `classes/external/save_instances.php:53` | sí |
-| `external\update_instances` | servicio web | `classes/external/update_instances.php:91` | sí |
+| `external\update_instances` | servicio web | `classes/external/update_instances.php:92` | sí |
 | `external\get_instances` | servicio web | `classes/external/get_instances.php:58` | sí |
 | `external\delete_instances` | servicio web | `classes/external/delete_instances.php:52` | sí |
 | `external\set_metadata` | servicio web | `classes/external/set_metadata.php:59` | sí |
@@ -88,4 +95,5 @@ sourceOfTruth: code
 | `hook\evaluate_completion_rule` | hook | `classes/hook/evaluate_completion_rule.php:28` | sí |
 | `custom_completion::get_state` | método | `classes/completion/custom_completion.php:38` | sí |
 | `mod_form::add_completion_rules` | método | `mod_form.php:215` | sí |
+| `smarturl_extract_custom_completion_json` | función | `lib.php:748` | sí |
 | `local\appearance_fields` | clase | `classes/local/appearance_fields.php:35` | sí |
