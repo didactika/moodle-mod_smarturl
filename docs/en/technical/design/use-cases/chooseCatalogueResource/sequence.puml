@@ -1,0 +1,26 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+skinparam sequenceMessageAlign left
+
+actor "Teacher" as A
+participant "CataloguePicker" as p_CataloguePicker
+participant "get_catalogue_resources" as p_get_catalogue_resources
+participant "catalogue" as p_catalogue
+participant "source" as p_source
+
+A -> p_CataloguePicker : choose
+p_CataloguePicker -> p_get_catalogue_resources : courseid, cmid,\ncatalogue
+p_get_catalogue_resources -> p_catalogue : resources()
+p_catalogue -> p_source : resources(context)
+p_get_catalogue_resources --> p_CataloguePicker : resources
+p_CataloguePicker --> A : link and title
+opt A1 load error
+  p_CataloguePicker --> A : Says so in the dialog.
+end
+opt A2 no match
+  p_CataloguePicker --> A : Says that nothing matches.
+end
+
+@enduml

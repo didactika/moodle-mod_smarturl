@@ -1,0 +1,24 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+skinparam sequenceMessageAlign left
+
+actor "Administrator" as A
+participant "AdminConfig" as p_AdminConfig
+participant "schema_item" as p_schema_item
+participant "metadata_type_manager" as p_metadata_type_manager
+
+A -> p_AdminConfig : dialog
+p_AdminConfig -> p_schema_item : section, id,\nremove
+p_schema_item -> p_schema_item : validation()
+p_schema_item -> p_metadata_type_manager : delete()
+p_schema_item --> p_AdminConfig : rows
+opt A1 archived
+  p_AdminConfig --> A : Its values are archived and\nstay out of sight.
+end
+opt A2 cancel
+  p_AdminConfig --> A : Nothing changes.
+end
+
+@enduml

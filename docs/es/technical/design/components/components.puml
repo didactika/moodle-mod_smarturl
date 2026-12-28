@@ -1,0 +1,35 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 20
+skinparam ranksep 45
+top to bottom direction
+
+component "Componentes React\njs/esm/src" as front
+component "Cursos y módulos\nMoodle" as core
+package "mod_smarturl" {
+  component "Páginas\ny formularios" as pages
+  component "Servicios web\nclasses/external" as ws
+  component "lib.php\nbackup, privacy" as moodleapi
+  component "Consulta y enlaces\nclasses/local" as viewing
+  component "Catálogo y datos\nclasses/local/metadata" as meta
+  component "Puntos de extensión\nsubplugins, hooks" as ext
+}
+database "Base de datos y archivos" as db
+component "Subplugins" as subs
+
+front -down-> pages
+front -down-> ws
+core -down-> moodleapi
+pages -down-> viewing
+ws -down-> viewing
+ws -down-> meta
+pages -down-> meta
+moodleapi -down-> meta
+moodleapi -down-> viewing
+viewing -down-> ext
+meta -down-> ext
+viewing -down-> db
+meta -down-> db
+ext <-down- subs
+@enduml

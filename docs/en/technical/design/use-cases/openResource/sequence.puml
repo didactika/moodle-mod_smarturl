@@ -1,0 +1,30 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+skinparam sequenceMessageAlign left
+
+actor "Participant" as A
+participant "view.php" as p_view_php
+participant "viewer_data" as p_viewer_data
+participant "lib" as p_lib
+participant "ResourceView" as p_ResourceView
+participant "track_view" as p_track_view
+
+A -> p_view_php : id
+p_view_php -> p_viewer_data : target()
+p_view_php -> p_lib : smarturl_view()
+p_view_php --> A : resource page
+A -> p_ResourceView : launches
+p_ResourceView -> p_track_view : cmid, fromviewer
+opt A1 no access
+  p_view_php --> A : Moodle refuses the page.
+end
+opt A2 external
+  p_view_php --> A : Sends the person to the\nredirect page, which\ncontinues at the site.
+end
+opt A3 retired
+  p_view_php --> A : Shows the error that the\nmode is retired.
+end
+
+@enduml

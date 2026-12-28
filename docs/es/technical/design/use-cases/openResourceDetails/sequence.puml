@@ -1,0 +1,24 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+skinparam sequenceMessageAlign left
+
+actor "Participante" as A
+participant "course" as p_course
+participant "lib" as p_lib
+participant "metadata_repository" as p_metadata_repository
+participant "renderer" as p_renderer
+participant "ResourceTools" as p_ResourceTools
+
+p_course -> p_lib : smarturl_cm_info_view()
+p_lib -> p_metadata_repository : for_instances()
+p_lib -> p_renderer : resource_tools()
+p_lib --> A : página del curso
+A -> p_ResourceTools : show-details
+p_ResourceTools --> A : diálogo
+opt A1 nada
+  p_course --> A : No se dibuja ningún botón.
+end
+
+@enduml

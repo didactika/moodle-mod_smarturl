@@ -1,0 +1,24 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+skinparam sequenceMessageAlign left
+
+actor "Administrador" as A
+participant "AdminConfig" as p_AdminConfig
+participant "schema_item" as p_schema_item
+participant "param_def_manager" as p_param_def_manager
+
+A -> p_AdminConfig : diálogo
+p_AdminConfig -> p_schema_item : section, id,\nremove
+p_schema_item -> p_schema_item : validation()
+p_schema_item -> p_param_def_manager : save()
+p_schema_item --> p_AdminConfig : rows
+opt A1 repetido
+  p_AdminConfig --> A : Muestra el error en el\ndiálogo.
+end
+opt A2 cancelar
+  p_AdminConfig --> A : No cambia nada.
+end
+
+@enduml

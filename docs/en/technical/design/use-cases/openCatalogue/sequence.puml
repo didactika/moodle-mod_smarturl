@@ -1,0 +1,23 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+skinparam sequenceMessageAlign left
+
+actor "Administrator" as A
+participant "admin.php" as p_admin_php
+participant "schema_catalogue" as p_schema_catalogue
+participant "AdminConfig" as p_AdminConfig
+
+A -> p_admin_php : tab
+p_admin_php -> p_schema_catalogue : props()
+p_admin_php --> A : page with every\nrow
+A -> p_AdminConfig : search, filter,\npage
+opt A1 no access
+  p_admin_php --> A : The request is refused.
+end
+opt A2 no match
+  p_admin_php --> A : Shows an empty state that\noffers to clear the filters.
+end
+
+@enduml
