@@ -1,0 +1,29 @@
+{
+  "name": "details-dialog",
+  "session": {
+    "username": "sustudent",
+    "passwordEnv": "DOCS_PASSWORD"
+  },
+  "path": "/course/view.php?name=SU-FILM&lang={lang}",
+  "actions": [
+    {
+      "action": "waitForIdle"
+    },
+    {
+      "action": "click",
+      "selector": "#section-1 button[data-action=show-details]:not(.badge) >> nth=0"
+    },
+    {
+      "action": "waitFor",
+      "selector": ".modal.show"
+    },
+    {
+      "action": "waitForIdle"
+    }
+  ],
+  "padding": 0,
+  "crop": ".modal.show .modal-content",
+  "hide": [
+    "[data-region=footer-container-popover]"
+  ]
+}

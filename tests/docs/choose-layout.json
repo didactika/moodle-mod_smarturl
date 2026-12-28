@@ -1,0 +1,75 @@
+{
+  "name": "choose-layout",
+  "path": "/course/view.php?name=SU-FILM&lang={lang}",
+  "actions": [
+    {
+      "action": "waitForIdle"
+    },
+    {
+      "action": "click",
+      "selector": "input[name=setmode]"
+    },
+    {
+      "action": "waitFor",
+      "selector": "body.editing"
+    },
+    {
+      "action": "waitForIdle"
+    },
+    {
+      "action": "click",
+      "selector": "#section-1 [data-action=open-chooser] >> visible=true >> nth=-1"
+    },
+    {
+      "action": "click",
+      "selector": ".modal.show [data-internal=smarturl] a[data-action=add-chooser-option] >> visible=true"
+    },
+    {
+      "action": "waitFor",
+      "selector": "#id_externalurl"
+    },
+    {
+      "action": "dismissTours"
+    },
+    {
+      "action": "waitForIdle"
+    },
+    {
+      "action": "fill",
+      "selector": "#id_name",
+      "value": "Big Buck Bunny"
+    },
+    {
+      "action": "fill",
+      "selector": "#id_externalurl",
+      "value": "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
+    },
+    {
+      "action": "click",
+      "selector": "a[href=\"#id_appearancehdrcontainer\"][aria-expanded=false]",
+      "optional": true
+    },
+    {
+      "action": "select",
+      "selector": "#id_smu_course",
+      "value": "CARD"
+    },
+    {
+      "action": "waitForIdle"
+    }
+  ],
+  "crop": [
+    "#id_appearancehdr h3 >> nth=0",
+    "#fitem_id_smu_course",
+    "#fitem_id_smu_launch"
+  ],
+  "callouts": [
+    {
+      "selector": "#id_smu_course",
+      "side": "left"
+    }
+  ],
+  "hide": [
+    "[data-region=footer-container-popover]"
+  ]
+}

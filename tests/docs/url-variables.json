@@ -1,0 +1,93 @@
+{
+  "name": "url-variables",
+  "path": "/course/view.php?name=SU-FILM&lang={lang}",
+  "actions": [
+    {
+      "action": "waitForIdle"
+    },
+    {
+      "action": "click",
+      "selector": "input[name=setmode]"
+    },
+    {
+      "action": "waitFor",
+      "selector": "body.editing"
+    },
+    {
+      "action": "waitForIdle"
+    },
+    {
+      "action": "click",
+      "selector": "#section-1 [data-action=open-chooser] >> visible=true >> nth=-1"
+    },
+    {
+      "action": "click",
+      "selector": ".modal.show [data-internal=smarturl] a[data-action=add-chooser-option] >> visible=true"
+    },
+    {
+      "action": "waitFor",
+      "selector": "#id_externalurl"
+    },
+    {
+      "action": "dismissTours"
+    },
+    {
+      "action": "waitForIdle"
+    },
+    {
+      "action": "fill",
+      "selector": "#id_externalurl",
+      "value": "https://library.example.org/course/{{course_shortname}}/films"
+    },
+    {
+      "action": "click",
+      "selector": "a[href=\"#id_dynamicparamshdrcontainer\"][aria-expanded=false]",
+      "optional": true
+    },
+    {
+      "action": "waitFor",
+      "selector": "#id_dynamicparamshdr select[data-field=varName]"
+    },
+    {
+      "action": "select",
+      "selector": "#id_dynamicparamshdr select[data-field=varName]",
+      "value": "user_lang"
+    },
+    {
+      "action": "waitForIdle"
+    }
+  ],
+  "crop": [
+    "#fitem_id_externalurl",
+    "#id_dynamicparamshdr"
+  ],
+  "padding": {
+    "top": 6,
+    "bottom": 0
+  },
+  "hide": [
+    "[data-region=footer-container-popover]",
+    "#fitem_id_name"
+  ],
+  "callouts": [
+    {
+      "selector": "#id_externalurl",
+      "side": "left"
+    },
+    {
+      "selector": "#id_dynamicparamshdr select[data-field=varName]",
+      "side": "bottom"
+    },
+    {
+      "selector": "#id_dynamicparamshdr input[data-field=key]",
+      "side": "left"
+    },
+    {
+      "selector": "#id_dynamicparamshdr [data-add]"
+    },
+    {
+      "selector": "#id_dynamicparamshdr [data-region=preview]",
+      "side": "left"
+    }
+  ]
+}

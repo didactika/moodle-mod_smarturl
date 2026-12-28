@@ -1,0 +1,20 @@
+{
+  "name": "course-page",
+  "path": "/course/view.php?name=SU-FILM&lang={lang}",
+  "actions": [
+    {
+      "action": "waitForIdle"
+    },
+    {
+      "action": "waitFor",
+      "selector": "#section-1 img[data-region=cover-image]"
+    },
+    {
+      "action": "waitForIdle"
+    }
+  ],
+  "crop": "#section-1",
+  "hide": [
+    "[data-region=footer-container-popover]"
+  ]
+}

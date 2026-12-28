@@ -1,0 +1,86 @@
+{
+  "name": "new-variable",
+  "session": {
+    "username": "suadmin",
+    "passwordEnv": "DOCS_PASSWORD"
+  },
+  "path": "/mod/smarturl/admin.php?tab=variables&lang={lang}",
+  "actions": [
+    {
+      "action": "waitForIdle"
+    },
+    {
+      "action": "waitForStable",
+      "selector": "[data-region=tablewrap] tbody tr"
+    },
+    {
+      "action": "click",
+      "selector": "[data-action=add]"
+    },
+    {
+      "action": "waitFor",
+      "selector": ".modal.show [name=name]"
+    },
+    {
+      "action": "waitForIdle"
+    },
+    {
+      "action": "fill",
+      "selector": ".modal.show [name=name]",
+      "value": "Course language"
+    },
+    {
+      "action": "fill",
+      "selector": ".modal.show [name=shortname]",
+      "value": "course_language"
+    },
+    {
+      "action": "select",
+      "selector": ".modal.show [name=source_builtin]",
+      "value": "course.lang"
+    },
+    {
+      "action": "fill",
+      "selector": ".modal.show [name=default_query_param]",
+      "value": "courselang"
+    },
+    {
+      "action": "waitForIdle"
+    }
+  ],
+  "padding": 0,
+  "crop": ".modal.show .modal-content",
+  "viewport": {
+    "width": 1280,
+    "height": 1100
+  },
+  "callouts": [
+    {
+      "selector": ".modal.show [name=name]",
+      "side": "left"
+    },
+    {
+      "selector": ".modal.show [name=shortname]",
+      "side": "left"
+    },
+    {
+      "selector": ".modal.show [name=source_type]",
+      "side": "left"
+    },
+    {
+      "selector": ".modal.show [name=source_builtin]",
+      "side": "left"
+    },
+    {
+      "selector": ".modal.show [name=default_query_param]",
+      "side": "left"
+    },
+    {
+      "selector": ".modal.show .modal-footer [data-action=save]",
+      "side": "left"
+    }
+  ],
+  "hide": [
+    "[data-region=footer-container-popover]"
+  ]
+}

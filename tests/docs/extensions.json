@@ -1,0 +1,28 @@
+{
+  "name": "extensions",
+  "session": {
+    "username": "suadmin",
+    "passwordEnv": "DOCS_PASSWORD"
+  },
+  "path": "/mod/smarturl/plugins.php?lang={lang}",
+  "crop": [
+    "#page-header",
+    "#region-main"
+  ],
+  "viewport": {
+    "width": 1280,
+    "height": 1100
+  },
+  "callouts": [
+    {
+      "selector": "#smu-extension-smarturlplayer_youtube"
+    },
+    {
+      "selector": "#region-main a[href*=\"smarturlplayer_youtube\"]",
+      "side": "right"
+    }
+  ],
+  "hide": [
+    "[data-region=footer-container-popover]"
+  ]
+}

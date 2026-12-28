@@ -1,21 +1,23 @@
 ---
 title: Solución de problemas
-summary: Los problemas habituales y lo que los causa.
+summary: Problemas habituales y sus causas.
 order: 90
 ---
 
-| Problema | Posible causa |
+| Problema | Causa y solución |
 |---|---|
-| Una página web incrustada aparece en blanco | El sitio no permite que lo incrusten. Use **Automático** o **Enlace externo** como vista del visor, o abra el recurso en el sitio externo |
-| Una variable llega vacía al sitio | La variable está desactivada o se ha eliminado, o el curso o el usuario no tienen ese dato (por ejemplo, un número de identificación o un campo del perfil vacío) |
-| No se abre la ventana del visor o la ventana externa | El navegador ha bloqueado la ventana emergente. Permita las ventanas emergentes del sitio o elija **Pestaña del visor** o **Pestaña externa** |
-| No se puede editar el enlace o los detalles | Las capacidades `mod/smarturl:editurl` o `mod/smarturl:editmetadata` están prohibidas en la actividad, o una integración ha bloqueado `externalurl` |
-| Un vídeo de YouTube o Vimeo no tiene portada | El origen de la portada no es **Automática** ni **Imagen del proveedor**, o el proveedor no ofrece miniatura para ese vídeo |
-| No aparece **Elegir un recurso...** debajo del enlace | No hay ningún catálogo de recursos activado, o usted no tiene permiso para editar el enlace |
-| Falta un tipo en **Tipo de campo** | La extensión de tipo de metadatos que lo añade está desactivada |
-| Una extensión no tiene botón de ajustes | La extensión no tiene ajustes propios |
-| Un campo no aparece en la página del curso | Su prioridad de visualización no es **Destacado**, el campo o su categoría están desactivados, o la actividad usa su propia selección de campos |
-| No se muestra el título traducido | No hay traducción para el idioma de esa persona, o el título traducido está vacío |
-| El servicio web devuelve acceso denegado | El usuario necesita la capacidad `mod/smarturl:manageexternal` y debe estar autorizado en el servicio **Smart URL External API** |
+| Una página incrustada sale en blanco | El sitio no permite mostrarse en un marco. Use **Automático** o **Enlace externo** como vista del visor |
+| Al guardar aparece **Detectado valor de parámetro no válido** | Un dato del recurso no encaja con el tipo de su campo. Vuelva atrás y corríjalo |
+| El enlace se rechaza como dirección no válida | Tiene espacios, usuario y contraseña, o un protocolo distinto de HTTP o HTTPS |
+| Una variable llega vacía | Está desactivada o eliminada, o el curso o el usuario no tienen ese valor |
+| No se abre la ventana emergente | El navegador la ha bloqueado. Permita las ventanas emergentes o use una opción de pestaña |
+| Parte del formulario es de solo lectura | A su rol le falta una [capacidad](page:reference/permissions), o una integración gestiona el enlace |
+| Una tarjeta no tiene portada | El origen es **Sin imagen**, no se ha dado imagen o el proveedor no tiene miniatura (Vimeo no la ofrece) |
+| No aparece **Elegir un recurso...** | No hay ningún catálogo activado o usted no puede editar el enlace |
+| No se ofrece un tipo de campo | Su extensión está desactivada |
+| Un campo no se ve en la página del curso | No es **Destacado**, él o su categoría están desactivados o la actividad elige sus propios campos |
+| No se ve el título traducido | El idioma no tiene traducción |
+| **Configuración** no está en el menú | Solo la ven los administradores del sitio |
+| Se deniega un servicio web | Revise las [capacidades](page:reference/permissions), los usuarios autorizados del servicio y que los servicios web estén habilitados |
 
-Para informar de un error o proponer una mejora, abra una [incidencia](https://github.com/didactika/moodle-mod_smarturl/issues). Indique sus versiones de Moodle y PHP, la configuración de la actividad y lo que esperaba que ocurriera.
+Comunique los problemas en el [gestor de incidencias](https://github.com/didactika/moodle-mod_smarturl/issues) indicando sus versiones de Moodle y PHP.

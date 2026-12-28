@@ -1,0 +1,22 @@
+{
+  "name": "service",
+  "session": {
+    "username": "suadmin",
+    "passwordEnv": "DOCS_PASSWORD"
+  },
+  "path": "/admin/settings.php?section=externalservices&lang={lang}",
+  "actions": [
+    {
+      "action": "waitForIdle"
+    }
+  ],
+  "crop": "table:has(a[href*=\"service_users.php\"])",
+  "callouts": [
+    {
+      "selector": "tr:has-text(\"Smart URL External API\") a[href*=\"service_users.php\"]"
+    }
+  ],
+  "hide": [
+    "[data-region=footer-container-popover]"
+  ]
+}

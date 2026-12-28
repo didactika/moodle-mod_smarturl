@@ -1,0 +1,67 @@
+{
+  "name": "details-form",
+  "path": "/course/view.php?name=SU-FILM&lang={lang}",
+  "actions": [
+    {
+      "action": "waitForIdle"
+    },
+    {
+      "action": "click",
+      "selector": "#section-1 a:has-text(\"Big Buck Bunny\") >> visible=true >> nth=0"
+    },
+    {
+      "action": "waitFor",
+      "selector": "[data-region=viewer]"
+    },
+    {
+      "action": "click",
+      "selector": ".secondary-navigation a[href*=\"modedit.php\"]"
+    },
+    {
+      "action": "waitFor",
+      "selector": "#id_externalurl"
+    },
+    {
+      "action": "dismissTours"
+    },
+    {
+      "action": "waitForIdle"
+    },
+    {
+      "action": "click",
+      "selector": "a[href=\"#id_metadatahdrcontainer\"][aria-expanded=false]",
+      "optional": true
+    },
+    {
+      "action": "waitFor",
+      "selector": "#id_metadatahdr select[data-field=key]"
+    },
+    {
+      "action": "waitForIdle"
+    }
+  ],
+  "crop": "#id_metadatahdr",
+  "padding": {
+    "bottom": 0
+  },
+  "callouts": [
+    {
+      "selector": "#id_metadatahdr select[data-field=key] >> nth=0",
+      "side": "left"
+    },
+    {
+      "selector": "#id_metadatahdr input[data-field=value] >> nth=-1",
+      "side": "bottom"
+    },
+    {
+      "selector": "#id_metadatahdr [data-add] >> nth=-1"
+    },
+    {
+      "selector": "#id_metadatahdr [data-del] >> nth=0",
+      "side": "top"
+    }
+  ],
+  "hide": [
+    "[data-region=footer-container-popover]"
+  ]
+}
