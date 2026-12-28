@@ -1,0 +1,18 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+skinparam sequenceMessageAlign left
+
+actor "Participante" as A
+participant "index.php" as p_index_php
+participant "presentation" as p_presentation
+
+A -> p_index_php : id
+p_index_php -> p_presentation : for_instance()
+p_index_php --> A : tabla
+opt A1 vacío
+  p_index_php --> A : Lo dice y enlaza al curso.
+end
+
+@enduml

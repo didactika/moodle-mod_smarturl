@@ -1,0 +1,30 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 40
+skinparam ranksep 50
+top to bottom direction
+
+actor "Participante" as a
+package "Consulta" as pkg {
+  rectangle "Vista" <<viewLayer>> {
+    boundary "OpenDestinationView" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control SmartUrlController
+  }
+  rectangle "Modelo" <<modelLayer>> {
+    entity SmartUrl
+    entity ParameterBinding
+    entity UrlVariable
+  }
+}
+
+a -down-> view : 1: sigue el enlace
+view -down-> SmartUrlController : 2: destination(instance, user)
+SmartUrlController -down-> SmartUrl : 3: resolveLink(course, user)
+SmartUrl -down-> ParameterBinding : 4: values()
+ParameterBinding -down-> UrlVariable : 5: compute(user)
+SmartUrlController -down-> SmartUrl : 6: recordView(user)
+
+@enduml

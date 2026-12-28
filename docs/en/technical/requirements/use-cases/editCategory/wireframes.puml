@@ -1,0 +1,10 @@
+@startsalt
+{+
+  <b>Edit category
+  ..
+  Name | "            "
+  [X] Enabled
+  Order | "0 "
+  [Save] | [Cancel]
+}
+@endsalt

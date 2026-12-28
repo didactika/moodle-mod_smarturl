@@ -1,0 +1,8 @@
+@startsalt
+{+
+  <b>Delete activity?
+  ..
+  Activity title
+  [Delete] | [Cancel]
+}
+@endsalt

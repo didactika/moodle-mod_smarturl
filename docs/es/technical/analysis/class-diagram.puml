@@ -1,0 +1,52 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 12
+skinparam ranksep 60
+left to right direction
+
+package "Smart URL" {
+  rectangle "Control" <<controlLayer>> {
+    control SmartUrlController
+    control MetadataValueController
+    control CategoryController
+    control ResourceFieldController
+    control UrlVariableController
+    control ExtensionController
+    control SiteDefaultsController
+  }
+  rectangle "Modelo" <<modelLayer>> {
+    entity SmartUrl
+    entity Presentation
+    entity ParameterBinding
+    entity MetadataValue
+    entity Translation
+    entity UrlVariable
+    entity ResourceField
+    entity Category
+    entity Extension
+    entity SiteDefaults
+  }
+}
+
+SmartUrlController --> SmartUrl
+SmartUrlController --> Presentation
+SmartUrlController --> MetadataValue
+SmartUrlController --> Translation
+SmartUrlController --> MetadataValueController
+MetadataValueController --> MetadataValue
+ExtensionController --> Extension
+CategoryController --> Category
+ResourceFieldController --> ResourceField
+UrlVariableController --> UrlVariable
+CategoryController --> ResourceField
+ResourceFieldController --> MetadataValue
+SiteDefaultsController --> SiteDefaults
+SmartUrlController --> ParameterBinding
+SmartUrlController --> UrlVariable
+MetadataValueController --> ResourceField
+ExtensionController --> SmartUrl
+ExtensionController --> ResourceField
+ExtensionController --> MetadataValue
+ExtensionController --> Presentation
+@enduml

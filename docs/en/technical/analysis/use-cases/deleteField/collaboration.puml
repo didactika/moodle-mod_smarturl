@@ -1,0 +1,27 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 40
+skinparam ranksep 50
+top to bottom direction
+
+actor "Administrator" as a
+package "Catalogue" as pkg {
+  rectangle "View" <<viewLayer>> {
+    boundary "DeleteFieldView" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control ResourceFieldController
+  }
+  rectangle "Model" <<modelLayer>> {
+    entity ResourceField
+    entity MetadataValue
+  }
+}
+
+a -down-> view : 1: confirms
+view -down-> ResourceFieldController : 2: deleteField(id)
+ResourceFieldController -down-> ResourceField : 3: delete()
+ResourceFieldController -down-> MetadataValue : 4: detach()
+
+@enduml

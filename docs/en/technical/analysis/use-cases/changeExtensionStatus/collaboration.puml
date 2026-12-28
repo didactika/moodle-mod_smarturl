@@ -1,0 +1,25 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 40
+skinparam ranksep 50
+top to bottom direction
+
+actor "Administrator" as a
+package "Site" as pkg {
+  rectangle "View" <<viewLayer>> {
+    boundary "ChangeExtensionStatusView" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control ExtensionController
+  }
+  rectangle "Model" <<modelLayer>> {
+    entity Extension
+  }
+}
+
+a -down-> view : 1: changes a switch
+view -down-> ExtensionController : 2: setEnabled(component, enabled)
+ExtensionController -down-> Extension : 3: enable_plugin(name, enabled)
+
+@enduml

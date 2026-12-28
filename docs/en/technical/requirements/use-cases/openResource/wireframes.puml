@@ -1,0 +1,18 @@
+@startsalt
+{+
+  <b>Activity title
+  ..
+  Description
+  {+
+    Player or cover
+    [Preview resource]
+  }
+  [Open in another tab]
+  ..
+  Resource details
+  {#
+    Field | Value
+    Author | ...
+  }
+}
+@endsalt

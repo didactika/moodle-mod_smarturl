@@ -29,4 +29,4 @@ Un valor que no encaje con su tipo detiene el guardado con la página de error *
 
 ## Elegir los datos de una actividad
 
-En **Apariencia**, **Detalles en el curso** y **Detalles en el visor** ofrecen **Usar valores por defecto**, **Ocultar detalles** y **Elegir campos**. Con **Elegir campos**, escriba las claves en **Campos en orden de aparición**, separadas por comas.
+En **Apariencia**, **Detalles en el curso** y **Detalles en el visor** ofrecen **Usar valores por defecto**, **Ocultar detalles** y **Elegir campos**. Con **Elegir campos**, seleccione los campos en **Campos en orden de aparición**.

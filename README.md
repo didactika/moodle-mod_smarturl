@@ -26,7 +26,7 @@ Smart URL (**mod_smarturl**) is a Moodle activity for websites, documents, image
 - **Resource details**: fields defined by the site, grouped by category, with types such as text, tags, badges, dates, durations and web addresses. Each activity chooses which details show on the course page and which in the viewer; the course page shows up to three as badges and opens the rest in a dialog.
 - **URL variables**: insert `{{course_shortname}}` or `{{user_lang}}` in a link, or add them as query parameters, and each learner opens the address built for them.
 - **Translations**: a translated title and description for each installed language. An empty field falls back to the original text.
-- **Preview before saving**: the activity form shows the draft on the course page, in the activity, in the auxiliary viewer and on a mobile screen, in any language, with sample values for the variables and without recording any activity.
+- **Preview before saving**: the activity form shows the draft on the course page, in the activity, in the auxiliary viewer and on a mobile screen, in any language, with sample values for the URL parameters and without recording any activity.
 - **Extensions**: players, metadata types, resource catalogues and completion rules are Moodle subplugins that can be enabled, disabled and configured from one page.
 - **Integration**: a web service creates, reads, updates and deletes Smart URLs in batches, with their presentation, availability, metadata and translations, and a CLI migrates existing URL activities with their completions.
 
@@ -60,7 +60,7 @@ A release is named after the delivery and the lowest Moodle version of the line,
 ### Add a Smart URL to a course (teachers)
 
 1. Turn editing on, choose **Add an activity or resource** and pick **Smart URL**.
-2. Enter the **Title** and the **Link**, or press **Choose a resource...** under the link when a catalogue extension is installed (for example one with the URL activities of the course): a dialog lists its resources, and choosing one copies its link, and its title when the title is empty. The Smart URL keeps its own copy and is not linked to the resource. Insert variables in the link or add URL parameters below it (see [URL variables](#url-variables)); the **Link preview** shows the address with each parameter and variable name in place, and **Preview appearance** shows it with sample values.
+2. Enter the **Title** and the **Link**, or press **Choose a resource...** under the link when a catalogue extension is installed (for example one with the URL activities of the course): a dialog lists its resources, and choosing one copies its link, and its title when the title is empty. The Smart URL keeps its own copy and is not linked to the resource. Insert variables in the link or add URL parameters below it (see [URL variables](#url-variables)); the **Link preview** shows the address with each parameter and variable name in place, and **Preview appearance** shows the URL parameters with sample values (a link with a variable written inside the address shows as invalid there).
 3. Under **Appearance**, set the **Course layout**, where the resource **Opens in**, the **Viewer layout** and the **Cover source**. The defaults come from the site settings.
 4. Fill in the **Resource details** and choose which of them show on the course page and in the viewer.
 5. Open **Preview appearance** to see the draft before saving, then save.
@@ -87,7 +87,7 @@ Open **Site administration → Plugins → Activity modules → Smart URL → Co
 - **Resource fields** describe each resource. A field has a key, a type (text, long text, number, date, duration, yes or no, web address, tags, badge, or a type added by an extension), a category, a display priority (*Highlighted*, *Standard* or *Hidden*) and whether it is searchable and filterable.
 - **URL variables** are the values a link can take.
 
-A disabled field is hidden and its stored values are kept. Deleting a field removes it from the catalogue, and the values already stored remain as custom details. A disabled or deleted variable reaches the site empty. Each list filters as you type and pages its rows.
+A disabled field is hidden and its stored values are kept. Deleting a field removes it from the catalogue, and the values already stored remain as custom details; those of a disabled or hidden field, or of a disabled category, are archived and stay hidden. A deleted variable reaches the site empty; a disabled one is no longer offered in the form, but links that already use it still take its value. Each list filters as you type and pages its rows.
 
 ## URL variables
 
@@ -262,7 +262,7 @@ Pull requests to `main` and `MOODLE_*_STABLE` run `moodle-plugin-ci` against eve
 | Problem | Check |
 |---|---|
 | An embedded web page is blank | The site refuses to be framed. Use **Automatic** or **External link** as the viewer layout, or open it on the external site. |
-| A variable reaches the site empty | The variable is disabled or was deleted, or the course or the user has no value for it (an empty idnumber or profile field). |
+| A variable reaches the site empty | The variable was deleted, or the course or the user has no value for it (an empty idnumber or profile field). |
 | The viewer window does not open | The browser blocked the pop-up. Allow pop-ups for the site or choose **Viewer tab**. |
 | The link or the details cannot be edited | `mod/smarturl:editurl` or `mod/smarturl:editmetadata` is prohibited on the activity, or an integration froze `externalurl`. |
 | A YouTube resource has no cover | The cover source is **No image**, no image was given, or the provider has no thumbnail for it (Vimeo resources have none). |

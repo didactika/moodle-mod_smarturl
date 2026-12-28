@@ -1,0 +1,27 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 40
+skinparam ranksep 50
+top to bottom direction
+
+actor "Teacher" as a
+package "Authoring" as pkg {
+  rectangle "View" <<viewLayer>> {
+    boundary "DeleteSmartUrlView" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control SmartUrlController
+  }
+  rectangle "Model" <<modelLayer>> {
+    entity MetadataValue
+    entity SmartUrl
+  }
+}
+
+a -down-> view : 1: confirms
+view -down-> SmartUrlController : 2: delete(instance)
+SmartUrlController -down-> MetadataValue : 3: delete()
+SmartUrlController -down-> SmartUrl : 4: delete()
+
+@enduml

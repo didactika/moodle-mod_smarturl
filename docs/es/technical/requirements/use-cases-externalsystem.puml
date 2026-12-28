@@ -1,0 +1,53 @@
+@startuml
+' generated (index); edit the use-case cards, not this file
+!theme plain
+skinparam linetype polyline
+left to right direction
+
+actor "Sistema externo" as A_ExternalSystem
+
+rectangle "mod_smarturl" {
+  package "Catálogo" {
+    usecase "Consultar el catálogo del sitio" as UC_openCatalogue
+    usecase "Añadir un campo de recurso" as UC_createField
+    usecase "Cambiar un campo de recurso" as UC_editField
+    usecase "Eliminar un campo de recurso" as UC_deleteField
+    usecase "Añadir una variable de URL" as UC_createVariable
+    usecase "Cambiar una variable de URL" as UC_editVariable
+    usecase "Eliminar una variable de URL" as UC_deleteVariable
+  }
+  package "Integración" {
+    usecase "Leer lo que necesita un editor de recursos" as UC_readEditorContext
+    usecase "Comprobar cómo se compone un enlace" as UC_resolveLink
+    usecase "Crear Smart URL por servicio web" as UC_createSmartUrlsByService
+    usecase "Guardar un lote de Smart URL" as UC_saveSmartUrlBatch
+    usecase "Listar las Smart URL de cursos" as UC_listSmartUrlsByService
+    usecase "Actualizar Smart URL por servicio web" as UC_updateSmartUrlsByService
+    usecase "Eliminar Smart URL por servicio web" as UC_deleteSmartUrlsByService
+    usecase "Fijar los datos de un recurso" as UC_setResourceDetails
+    usecase "Buscar en los datos de un recurso" as UC_searchResourceDetails
+  }
+}
+
+A_ExternalSystem --> UC_openCatalogue
+A_ExternalSystem --> UC_createField
+A_ExternalSystem --> UC_editField
+A_ExternalSystem --> UC_deleteField
+A_ExternalSystem --> UC_createVariable
+A_ExternalSystem --> UC_editVariable
+A_ExternalSystem --> UC_deleteVariable
+A_ExternalSystem --> UC_readEditorContext
+A_ExternalSystem --> UC_resolveLink
+A_ExternalSystem --> UC_createSmartUrlsByService
+A_ExternalSystem --> UC_saveSmartUrlBatch
+A_ExternalSystem --> UC_listSmartUrlsByService
+A_ExternalSystem --> UC_updateSmartUrlsByService
+A_ExternalSystem --> UC_deleteSmartUrlsByService
+A_ExternalSystem --> UC_setResourceDetails
+A_ExternalSystem --> UC_searchResourceDetails
+
+legend
+  No dibujados: 23 casos de uso de otros actores
+end legend
+
+@enduml

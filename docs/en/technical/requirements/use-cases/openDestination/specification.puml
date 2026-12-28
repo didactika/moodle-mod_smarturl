@@ -1,0 +1,21 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 50
+skinparam ranksep 50
+top to bottom direction
+
+state "openDestination" as openDestination {
+  state "Link to the resource" as S0
+  state "External site" as S1
+  [*] -down[bold]-> S0
+  S0 -down[bold]-> S1 : Participant: Selects the link.
+  S0 -right[dashed]-> [*] : error: [no access] A1
+  state "From viewer" as VA2
+  S0 -down-> VA2 : A2
+  VA2 -down-> S1
+  S1 -down[bold]-> [*]
+}
+
+@enduml

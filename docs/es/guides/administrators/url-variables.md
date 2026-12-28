@@ -15,4 +15,4 @@ Esta página es para administradores del sitio. En **Administración del sitio >
 
 ![El diálogo Añadir variable con nombre (1), clave (2), origen (3), clave de origen (4), parámetro (5) y Guardar cambios (6)](asset:es/new-variable.png)
 
-Un enlace que use una variable desactivada o eliminada la recibe vacía. Consulte [Variables de URL](page:concepts/url-variables).
+Desactivar una variable solo deja de ofrecerla en el formulario: los enlaces que ya la usan siguen recibiendo su valor. Un enlace que use una variable eliminada la recibe vacía. Consulte [Variables de URL](page:concepts/url-variables).

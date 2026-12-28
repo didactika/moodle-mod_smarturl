@@ -1,0 +1,29 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 40
+skinparam ranksep 50
+top to bottom direction
+
+actor "External system" as a
+package "Integration" as pkg {
+  rectangle "View" <<viewLayer>> {
+    boundary "CreateSmartUrlsByServiceApi" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control SmartUrlController
+    control MetadataValueController
+  }
+  rectangle "Model" <<modelLayer>> {
+    entity SmartUrl
+    entity MetadataValue
+  }
+}
+
+a -down-> view : 1: instances[]
+view -down-> SmartUrlController : 2: create(data)
+SmartUrlController -down-> SmartUrl : 3: save()
+SmartUrlController -down-> MetadataValueController : 4: replace(entries)
+MetadataValueController -down-> MetadataValue : 5: normalise()
+
+@enduml

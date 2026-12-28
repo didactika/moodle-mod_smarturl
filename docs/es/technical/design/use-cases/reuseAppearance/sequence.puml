@@ -1,0 +1,19 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+skinparam sequenceMessageAlign left
+
+actor "Extensión" as A
+participant "appearance_fields" as p_appearance_fields
+participant "presentation" as p_presentation
+
+A -> p_appearance_fields : add()
+p_appearance_fields -> p_presentation : for_instance()
+A -> p_appearance_fields : field_names()
+A -> p_appearance_fields : save_poster()
+opt A1 nueva
+  p_appearance_fields --> A : Se usan los valores del\nsitio.
+end
+
+@enduml

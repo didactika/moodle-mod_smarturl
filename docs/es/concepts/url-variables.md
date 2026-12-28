@@ -44,7 +44,7 @@ Los valores de **Datos de Moodle** y las variables que se instalan con ellos:
 
 `course.fullname`, `course.category`, `course.format`, `course.lang`, `user.firstname`, `user.lastname` y `site.shortname` no tienen variable instalada; un administrador puede [añadirla](page:guides/administrators/url-variables). `course.lang` es el idioma forzado en el curso, o el idioma actual. `user.roles` son los nombres cortos de los roles del usuario en la actividad, separados por comas.
 
-Una variable desactivada o eliminada, o un valor vacío, llega vacío al sitio.
+Una variable desactivada deja de ofrecerse en el formulario, pero los enlaces que ya la usan siguen recibiendo su valor. Una variable eliminada, o un valor vacío, llega vacío al sitio.
 
 > [!WARNING]
 > Una variable tomada del usuario, como el correo o un campo del perfil, se envía al sitio externo en la dirección. Úsela solo con sitios que deban recibirla.

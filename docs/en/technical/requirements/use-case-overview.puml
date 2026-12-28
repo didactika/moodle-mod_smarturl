@@ -1,0 +1,30 @@
+@startuml
+' generated (index); edit the use-case cards, not this file
+!theme plain
+skinparam linetype polyline
+left to right direction
+
+actor "Administrator" as A_Administrator
+actor "Extension" as A_Extension
+actor "External system" as A_ExternalSystem
+actor "Participant" as A_Participant
+actor "Teacher" as A_Teacher
+
+rectangle "mod_smarturl" {
+  rectangle "Viewing\n5 use cases" as P_Viewing
+  rectangle "Authoring\n7 use cases" as P_Authoring
+  rectangle "Catalogue\n10 use cases" as P_Catalogue
+  rectangle "Site\n3 use cases" as P_Site
+  rectangle "Integration\n9 use cases" as P_Integration
+  rectangle "Extending\n5 use cases" as P_Extending
+}
+
+A_Participant --> P_Viewing
+A_Teacher --> P_Authoring
+A_Administrator --> P_Catalogue
+A_ExternalSystem --> P_Catalogue
+A_Administrator --> P_Site
+A_ExternalSystem --> P_Integration
+A_Extension --> P_Extending
+
+@enduml

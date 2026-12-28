@@ -1,0 +1,47 @@
+@startuml
+' generated (index); edit the use-case cards, not this file
+!theme plain
+skinparam linetype polyline
+left to right direction
+
+actor "Administrator" as A_Administrator
+actor "External system" as A_ExternalSystem
+
+rectangle "mod_smarturl" {
+  package "Catalogue" {
+    usecase "Look through the catalogue of the site" as UC_openCatalogue
+    usecase "Add a category" as UC_createCategory
+    usecase "Change a category" as UC_editCategory
+    usecase "Delete a category" as UC_deleteCategory
+    usecase "Add a resource field" as UC_createField
+    usecase "Change a resource field" as UC_editField
+    usecase "Delete a resource field" as UC_deleteField
+    usecase "Add a URL variable" as UC_createVariable
+    usecase "Change a URL variable" as UC_editVariable
+    usecase "Delete a URL variable" as UC_deleteVariable
+  }
+}
+
+A_Administrator --> UC_openCatalogue
+A_ExternalSystem --> UC_openCatalogue
+A_Administrator --> UC_createCategory
+A_Administrator --> UC_editCategory
+A_Administrator --> UC_deleteCategory
+A_Administrator --> UC_createField
+A_ExternalSystem --> UC_createField
+A_Administrator --> UC_editField
+A_ExternalSystem --> UC_editField
+A_Administrator --> UC_deleteField
+A_ExternalSystem --> UC_deleteField
+A_Administrator --> UC_createVariable
+A_ExternalSystem --> UC_createVariable
+A_Administrator --> UC_editVariable
+A_ExternalSystem --> UC_editVariable
+A_Administrator --> UC_deleteVariable
+A_ExternalSystem --> UC_deleteVariable
+
+legend
+  Not drawn: 29 use cases of other packages
+end legend
+
+@enduml

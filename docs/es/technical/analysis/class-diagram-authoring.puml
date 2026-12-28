@@ -1,0 +1,38 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 12
+skinparam ranksep 40
+left to right direction
+
+boundary CreateSmartUrlView
+boundary EditSmartUrlView
+boundary DeleteSmartUrlView
+boundary PreviewSmartUrlView
+boundary ChooseCatalogueResourceView
+boundary DuplicateSmartUrlView
+boundary RestoreSmartUrlView
+control SmartUrlController
+control MetadataValueController
+control ExtensionController
+entity SmartUrl
+entity Presentation
+entity MetadataValue
+entity Translation
+entity Extension
+
+CreateSmartUrlView --> SmartUrlController
+SmartUrlController --> SmartUrl
+SmartUrlController --> Presentation
+SmartUrlController --> MetadataValueController
+MetadataValueController --> MetadataValue
+EditSmartUrlView --> SmartUrlController
+DeleteSmartUrlView --> SmartUrlController
+SmartUrlController --> MetadataValue
+PreviewSmartUrlView --> SmartUrlController
+SmartUrlController --> Translation
+ChooseCatalogueResourceView --> ExtensionController
+ExtensionController --> Extension
+DuplicateSmartUrlView --> SmartUrlController
+RestoreSmartUrlView --> SmartUrlController
+@enduml

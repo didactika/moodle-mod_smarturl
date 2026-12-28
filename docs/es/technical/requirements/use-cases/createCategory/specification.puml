@@ -1,0 +1,21 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 50
+skinparam ranksep 50
+top to bottom direction
+
+state "createCategory" as createCategory {
+  state "Pestaña del catálogo" as S0
+  state "Diálogo" as S1
+  state "Listas actualizadas" as S2
+  [*] -down[bold]-> S0
+  S0 -down[bold]-> S1 : Administrador: Selecciona el botón\nde añadir.
+  S1 -down[bold]-> S2 : Administrador: Rellena el nombre,\nel estado y el orden, y guarda.
+  S1 -[dashed]-> S1 : error: [repetido] A1
+  S1 -right[dotted]-> [*] : [cancelar] A2
+  S2 -down[bold]-> [*]
+}
+
+@enduml

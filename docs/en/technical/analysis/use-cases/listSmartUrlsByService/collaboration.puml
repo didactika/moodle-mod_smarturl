@@ -1,0 +1,27 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 40
+skinparam ranksep 50
+top to bottom direction
+
+actor "External system" as a
+package "Integration" as pkg {
+  rectangle "View" <<viewLayer>> {
+    boundary "ListSmartUrlsByServiceApi" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control SmartUrlController
+    control MetadataValueController
+  }
+  rectangle "Model" <<modelLayer>> {
+    entity SmartUrl
+  }
+}
+
+a -down-> view : 1: courseids[], page, perpage
+view -down-> SmartUrlController : 2: list(courses, page)
+SmartUrlController -down-> SmartUrl : 3: find()
+SmartUrlController -down-> MetadataValueController : 4: read(entries)
+
+@enduml

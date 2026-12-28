@@ -1,0 +1,29 @@
+@startuml
+' generated (index); edit the use-case cards, not this file
+!theme plain
+skinparam linetype polyline
+left to right direction
+
+actor "Extensión" as A_Extension
+
+rectangle "mod_smarturl" {
+  package "Extensión" {
+    usecase "Añadir un reproductor para un tipo de medio" as UC_addPlayer
+    usecase "Añadir un tipo de campo" as UC_addFieldType
+    usecase "Añadir un catálogo de recursos" as UC_addCatalogue
+    usecase "Añadir una condición de finalización" as UC_addCompletionRule
+    usecase "Ofrecer los campos de apariencia en otro formulario" as UC_reuseAppearance
+  }
+}
+
+A_Extension --> UC_addPlayer
+A_Extension --> UC_addFieldType
+A_Extension --> UC_addCatalogue
+A_Extension --> UC_addCompletionRule
+A_Extension --> UC_reuseAppearance
+
+legend
+  No dibujados: 34 casos de uso de otros actores
+end legend
+
+@enduml

@@ -1,0 +1,20 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+skinparam sequenceMessageAlign left
+
+actor "Extensión" as A
+participant "viewer_data" as p_viewer_data
+participant "resource_target" as p_resource_target
+participant "smarturlplayer" as p_smarturlplayer
+
+p_viewer_data -> p_resource_target : describe(url)
+p_resource_target -> p_smarturlplayer : get_enabled_plugins()
+p_resource_target -> A : describe(url)
+A --> p_resource_target : destino / null
+opt A1 no es suya
+  p_viewer_data --> A : Decide el siguiente\nreproductor o la detección\npropia.
+end
+
+@enduml

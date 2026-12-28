@@ -1,0 +1,24 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+skinparam sequenceMessageAlign left
+
+actor "Administrador" as A
+participant "admin_config" as p_admin_config
+participant "schema_item" as p_schema_item
+participant "category_manager" as p_category_manager
+
+A -> p_admin_config : diálogo
+p_admin_config -> p_schema_item : section, id,\nremove
+p_schema_item -> p_schema_item : validation()
+p_schema_item -> p_category_manager : delete()
+p_schema_item --> p_admin_config : rows
+opt A1 inactivos
+  p_admin_config --> A : Los campos quedan\ndesactivados y sin\ncategoría.
+end
+opt A2 cancelar
+  p_admin_config --> A : No cambia nada.
+end
+
+@enduml

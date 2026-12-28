@@ -1,0 +1,12 @@
+@startsalt
+{+
+  <b>Editar variable
+  ..
+  Clave | "            "
+  Nombre | "            "
+  Origen | ^Valor de Moodle^
+  Valor | ^ID de usuario^
+  [X] Activado
+  [Guardar] | [Cancelar]
+}
+@endsalt

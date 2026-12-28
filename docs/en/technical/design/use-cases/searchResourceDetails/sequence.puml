@@ -1,0 +1,18 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+skinparam sequenceMessageAlign left
+
+actor "External system" as A
+participant "get_metadata" as p_get_metadata
+participant "metadata_repository" as p_metadata_repository
+
+A -> p_get_metadata : cmid, query,\ngroup, page
+p_get_metadata -> p_metadata_repository : for_instance()
+p_get_metadata --> A : items, groups,\ntotal
+opt A1 no access
+  p_get_metadata --> A : The call is refused.
+end
+
+@enduml

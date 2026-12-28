@@ -15,4 +15,4 @@ This page is for site administrators. In **Site administration > Plugins > Activ
 
 ![The Add variable dialog with name (1), key (2), source (3), source key (4), suggested parameter (5) and Save changes (6)](asset:en/new-variable.png)
 
-A link that uses a disabled or deleted variable gets it empty. See [URL variables](page:concepts/url-variables).
+Disabling a variable only stops offering it in the form: links that already use it still take its value. A link that uses a deleted variable gets it empty. See [URL variables](page:concepts/url-variables).

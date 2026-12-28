@@ -1,0 +1,23 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+skinparam sequenceMessageAlign left
+
+actor "External system" as A
+participant "set_metadata" as p_set_metadata
+participant "metadata_repository" as p_metadata_repository
+participant "field_types" as p_field_types
+
+A -> p_set_metadata : cmid, entries[],\nmode
+p_set_metadata -> p_metadata_repository : replace_for_instance()
+p_metadata_repository -> p_field_types : normalise()
+p_set_metadata --> A : cmid, count
+opt A1 invalid value
+  p_set_metadata --> A : The call fails and nothing\nchanges.
+end
+opt A2 merge
+  p_set_metadata --> A : Sent keys replace theirs;\nthe others stay.
+end
+
+@enduml

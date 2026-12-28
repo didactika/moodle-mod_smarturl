@@ -1,0 +1,12 @@
+@startsalt
+{+
+  <b>Configuración de Smart URL
+  ..
+  {/ <b>Categorías | Campos del recurso | Variables de URL }
+  "Buscar          " | ^Todos^ | [Añadir]
+  {#
+    Nombre | Estado | Editar | Eliminar
+    ... | ... | [Editar] | [Eliminar]
+  }
+}
+@endsalt

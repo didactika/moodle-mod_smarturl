@@ -1,0 +1,24 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+top to bottom direction
+
+node "Navegador de la persona" as browser {
+  component "Módulos AMD\namd/src" as front
+}
+node "Servidor web con PHP" as server {
+  component "Moodle 4.5 - 5.2" as m
+  component "mod_smarturl" as plugin
+}
+database "Base de datos de Moodle" as db
+storage "Almacén de archivos de Moodle" as files
+node "Sitio del recurso" as site
+component "Sistema externo" as other
+
+front -down-> plugin : HTTPS
+front -right-> site : marco, pestaña
+other -down-> plugin : servicios web
+m -right-> plugin : carga
+plugin -down-> db
+plugin -down-> files
+@enduml

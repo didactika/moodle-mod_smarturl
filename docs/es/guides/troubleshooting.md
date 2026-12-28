@@ -9,7 +9,7 @@ order: 90
 | Una página incrustada sale en blanco | El sitio no permite mostrarse en un marco. Use **Automático** o **Enlace externo** como vista del visor |
 | Al guardar aparece **Detectado valor de parámetro no válido** | Un dato del recurso no encaja con el tipo de su campo. Vuelva atrás y corríjalo |
 | El enlace se rechaza como dirección no válida | Tiene espacios, usuario y contraseña, o un protocolo distinto de HTTP o HTTPS |
-| Una variable llega vacía | Está desactivada o eliminada, o el curso o el usuario no tienen ese valor |
+| Una variable llega vacía | Se eliminó, o el curso o el usuario no tienen ese valor |
 | No se abre la ventana emergente | El navegador la ha bloqueado. Permita las ventanas emergentes o use una opción de pestaña |
 | Parte del formulario es de solo lectura | A su rol le falta una [capacidad](page:reference/permissions), o una integración gestiona el enlace |
 | Una tarjeta no tiene portada | El origen es **Sin imagen**, no se ha dado imagen o el proveedor no tiene miniatura (Vimeo no la ofrece) |

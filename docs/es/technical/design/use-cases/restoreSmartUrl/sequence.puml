@@ -1,0 +1,22 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+skinparam sequenceMessageAlign left
+
+actor "Profesorado" as A
+participant "course" as p_course
+participant "restore" as p_restore
+database "Base de datos" as p_database
+participant "metadata_repository" as p_metadata_repository
+
+A -> p_course : restaurar
+p_course -> p_restore : process_smarturl()
+p_restore -> p_database : insertar smarturl
+p_course -> p_restore : after_execute()
+p_restore -> p_metadata_repository : replace_for_instance()
+opt A1 campo desconocido
+  p_course --> A : El valor se guarda como dato\npropio, con su clave.
+end
+
+@enduml

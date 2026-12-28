@@ -1,0 +1,38 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty members
+hide circle
+skinparam nodesep 30
+skinparam ranksep 50
+top to bottom direction
+
+package "Nivel 1 - Núcleo" <<level1>> {
+  class SmartUrl
+}
+package "Nivel 2 - Estructura" <<level2>> {
+  class Presentation
+  class ParameterBinding
+  class MetadataValue
+}
+package "Nivel 3 - Detalle" <<level3>> {
+  class Translation
+  class UrlVariable
+  class ResourceField
+  class Category
+}
+package "Nivel 4 - Apoyo" <<level4>> {
+  class Extension
+  class SiteDefaults
+}
+
+SmartUrl "1" *-down- "1" Presentation
+SmartUrl "1" *-down- "0..*" ParameterBinding
+SmartUrl "1" *-down- "0..*" MetadataValue
+SmartUrl "1" *-down- "0..*" Translation
+ParameterBinding "0..*" -down-> "0..1" UrlVariable
+MetadataValue "0..*" -down-> "0..1" ResourceField
+ResourceField "0..*" -down-> "0..1" Category
+Presentation .down.> SiteDefaults
+SmartUrl .down.> Extension
+@enduml

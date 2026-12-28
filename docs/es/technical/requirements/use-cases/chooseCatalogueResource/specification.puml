@@ -1,0 +1,21 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 50
+skinparam ranksep 50
+top to bottom direction
+
+state "chooseCatalogueResource" as chooseCatalogueResource {
+  state "Formulario de actividad" as S0
+  state "Diálogo de catálogos" as S1
+  state "Enlace relleno" as S2
+  [*] -down[bold]-> S0
+  S0 -down[bold]-> S1 : Profesorado: Selecciona el botón\nde elegir.
+  S1 -down[bold]-> S2 : Profesorado: Busca y selecciona un\nrecurso.
+  S0 -[dashed]-> S0 : error: [error de carga] A1
+  S1 -[dashed]-> S1 : error: [sin coincidencias] A2
+  S2 -down[bold]-> [*]
+}
+
+@enduml

@@ -1,0 +1,18 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 50
+skinparam ranksep 50
+top to bottom direction
+
+state "showResourceInCourse" as showResourceInCourse {
+  state "Página del curso" as S0
+  state "Recurso en el curso" as S1
+  [*] -down[bold]-> S0
+  S0 -down[bold]-> S1 : Participante: Abre el control de\ndebajo de la actividad.
+  S0 -right[dashed]-> [*] : error: [sin destino] A1
+  S1 -down[bold]-> [*]
+}
+
+@enduml

@@ -1,0 +1,26 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 40
+skinparam ranksep 40
+top to bottom direction
+title Contexto - Profesorado
+
+state "FORMULARIO_ABIERTO" as FORM_OPEN
+state "ENLACE_ELEGIDO" as LINK_CHOSEN
+state "BORRADOR_A_LA_VISTA" as DRAFT_SHOWN
+state "SMARTURL_GUARDADA" as SMARTURL_SAVED
+state "SMARTURL_COPIADA" as SMARTURL_COPIED
+state "SMARTURL_ELIMINADA" as SMARTURL_GONE
+
+[*] -down-> FORM_OPEN
+FORM_OPEN -down-> LINK_CHOSEN : chooseCatalogueResource
+LINK_CHOSEN -down-> DRAFT_SHOWN : previewSmartUrl
+DRAFT_SHOWN -down-> SMARTURL_SAVED : createSmartUrl
+SMARTURL_SAVED -right-> SMARTURL_SAVED : editSmartUrl
+SMARTURL_SAVED -down-> SMARTURL_COPIED : duplicateSmartUrl
+SMARTURL_SAVED -down-> SMARTURL_GONE : deleteSmartUrl
+SMARTURL_GONE -up-> SMARTURL_SAVED : restoreSmartUrl
+SMARTURL_COPIED -down-> [*]
+@enduml

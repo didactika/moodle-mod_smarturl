@@ -1,0 +1,36 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 40
+skinparam ranksep 40
+top to bottom direction
+title Contexto - Administrador
+
+state "CATALOGO_A_LA_VISTA" as CATALOGUE_SHOWN
+state "CATEGORIA_CREADA" as CATEGORY_ADDED
+state "CATEGORIA_CAMBIADA" as CATEGORY_CHANGED
+state "CAMPO_CREADO" as FIELD_ADDED
+state "CAMPO_CAMBIADO" as FIELD_CHANGED
+state "VARIABLE_CREADA" as VARIABLE_ADDED
+state "VARIABLE_CAMBIADA" as VARIABLE_CHANGED
+state "CATALOGO_RECORTADO" as CATALOGUE_TRIMMED
+state "VALORES_FIJADOS" as DEFAULTS_SET
+state "EXTENSIONES_AJUSTADAS" as EXTENSIONS_SET
+state "URL_MIGRADAS" as URLS_MIGRATED
+
+[*] -down-> CATALOGUE_SHOWN : openCatalogue
+CATALOGUE_SHOWN -down-> CATEGORY_ADDED : createCategory
+CATEGORY_ADDED -down-> CATEGORY_CHANGED : editCategory
+CATEGORY_CHANGED -down-> CATALOGUE_TRIMMED : deleteCategory
+CATALOGUE_SHOWN -down-> FIELD_ADDED : createField
+FIELD_ADDED -down-> FIELD_CHANGED : editField
+FIELD_CHANGED -down-> CATALOGUE_TRIMMED : deleteField
+CATALOGUE_SHOWN -down-> VARIABLE_ADDED : createVariable
+VARIABLE_ADDED -down-> VARIABLE_CHANGED : editVariable
+VARIABLE_CHANGED -down-> CATALOGUE_TRIMMED : deleteVariable
+CATALOGUE_TRIMMED -down-> DEFAULTS_SET : setDisplayDefaults
+DEFAULTS_SET -down-> EXTENSIONS_SET : changeExtensionStatus
+EXTENSIONS_SET -down-> URLS_MIGRATED : migrateUrlActivities
+URLS_MIGRATED -down-> [*]
+@enduml

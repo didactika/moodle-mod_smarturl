@@ -1,0 +1,10 @@
+@startsalt
+{+
+  <b>Extensions
+  ..
+  {#
+    Extension | Enabled | Settings
+    ... | [X] | [Settings]
+  }
+}
+@endsalt

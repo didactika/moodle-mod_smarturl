@@ -1,0 +1,43 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 12
+skinparam ranksep 40
+left to right direction
+
+boundary OpenCatalogueView
+boundary CreateCategoryView
+boundary EditCategoryView
+boundary DeleteCategoryView
+boundary CreateFieldView
+boundary EditFieldView
+boundary DeleteFieldView
+boundary CreateVariableView
+boundary EditVariableView
+boundary DeleteVariableView
+control CategoryController
+control ResourceFieldController
+control UrlVariableController
+entity Category
+entity ResourceField
+entity UrlVariable
+entity MetadataValue
+
+OpenCatalogueView --> CategoryController
+CategoryController --> Category
+OpenCatalogueView --> ResourceFieldController
+ResourceFieldController --> ResourceField
+OpenCatalogueView --> UrlVariableController
+UrlVariableController --> UrlVariable
+CreateCategoryView --> CategoryController
+EditCategoryView --> CategoryController
+CategoryController --> ResourceField
+DeleteCategoryView --> CategoryController
+CreateFieldView --> ResourceFieldController
+EditFieldView --> ResourceFieldController
+DeleteFieldView --> ResourceFieldController
+ResourceFieldController --> MetadataValue
+CreateVariableView --> UrlVariableController
+EditVariableView --> UrlVariableController
+DeleteVariableView --> UrlVariableController
+@enduml

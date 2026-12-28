@@ -1,0 +1,53 @@
+@startuml
+' generated (index); edit the use-case cards, not this file
+!theme plain
+skinparam linetype polyline
+left to right direction
+
+actor "External system" as A_ExternalSystem
+
+rectangle "mod_smarturl" {
+  package "Catalogue" {
+    usecase "Look through the catalogue of the site" as UC_openCatalogue
+    usecase "Add a resource field" as UC_createField
+    usecase "Change a resource field" as UC_editField
+    usecase "Delete a resource field" as UC_deleteField
+    usecase "Add a URL variable" as UC_createVariable
+    usecase "Change a URL variable" as UC_editVariable
+    usecase "Delete a URL variable" as UC_deleteVariable
+  }
+  package "Integration" {
+    usecase "Read what an editor of resources needs" as UC_readEditorContext
+    usecase "Check how a link is built" as UC_resolveLink
+    usecase "Create Smart URLs by web service" as UC_createSmartUrlsByService
+    usecase "Save a batch of Smart URLs" as UC_saveSmartUrlBatch
+    usecase "List the Smart URLs of courses" as UC_listSmartUrlsByService
+    usecase "Update Smart URLs by web service" as UC_updateSmartUrlsByService
+    usecase "Delete Smart URLs by web service" as UC_deleteSmartUrlsByService
+    usecase "Set the details of a resource" as UC_setResourceDetails
+    usecase "Search the details of a resource" as UC_searchResourceDetails
+  }
+}
+
+A_ExternalSystem --> UC_openCatalogue
+A_ExternalSystem --> UC_createField
+A_ExternalSystem --> UC_editField
+A_ExternalSystem --> UC_deleteField
+A_ExternalSystem --> UC_createVariable
+A_ExternalSystem --> UC_editVariable
+A_ExternalSystem --> UC_deleteVariable
+A_ExternalSystem --> UC_readEditorContext
+A_ExternalSystem --> UC_resolveLink
+A_ExternalSystem --> UC_createSmartUrlsByService
+A_ExternalSystem --> UC_saveSmartUrlBatch
+A_ExternalSystem --> UC_listSmartUrlsByService
+A_ExternalSystem --> UC_updateSmartUrlsByService
+A_ExternalSystem --> UC_deleteSmartUrlsByService
+A_ExternalSystem --> UC_setResourceDetails
+A_ExternalSystem --> UC_searchResourceDetails
+
+legend
+  Not drawn: 23 use cases of other actors
+end legend
+
+@enduml

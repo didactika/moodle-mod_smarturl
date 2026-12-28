@@ -1,0 +1,19 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+skinparam sequenceMessageAlign left
+
+actor "Administrador" as A
+participant "settings.php" as p_settings_php
+participant "config" as p_config
+participant "presentation" as p_presentation
+
+A -> p_settings_php : valores
+p_settings_php -> p_config : set_config()
+p_config -> p_presentation : refresh_course_cache()
+opt A1 iconos
+  p_settings_php --> A : Se reconstruye la caché de\nlos cursos.
+end
+
+@enduml

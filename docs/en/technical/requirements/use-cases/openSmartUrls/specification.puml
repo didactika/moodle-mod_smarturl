@@ -1,0 +1,18 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 50
+skinparam ranksep 50
+top to bottom direction
+
+state "openSmartUrls" as openSmartUrls {
+  state "Course" as S0
+  state "List of Smart URLs" as S1
+  [*] -down[bold]-> S0
+  S0 -down[bold]-> S1 : Participant: Opens the list of\nSmart URLs.
+  S0 -right[dashed]-> [*] : error: [empty] A1
+  S1 -down[bold]-> [*]
+}
+
+@enduml

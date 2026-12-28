@@ -1,0 +1,18 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 50
+skinparam ranksep 50
+top to bottom direction
+
+state "openResourceDetails" as openResourceDetails {
+  state "Página del curso" as S0
+  state "Datos a la vista" as S1
+  [*] -down[bold]-> S0
+  S0 -down[bold]-> S1 : Participante: Selecciona el botón\nde información o la insignia con\nel número.
+  S0 -right[dashed]-> [*] : error: [nada] A1
+  S1 -down[bold]-> [*]
+}
+
+@enduml

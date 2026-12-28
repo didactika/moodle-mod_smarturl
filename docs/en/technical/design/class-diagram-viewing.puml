@@ -1,0 +1,32 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty members
+skinparam nodesep 14
+skinparam ranksep 50
+left to right direction
+
+class viewer_data {
+  +target()
+  +prepare()
+  +player_markup()
+}
+class url_resolver {
+  +resolve()
+  +preview_sample()
+}
+class resource_target {
+  +normalise()
+  +describe()
+}
+class presentation {
+  +for_instance()
+}
+class resource_page
+class renderer
+resource_page --> viewer_data
+renderer --> resource_page
+viewer_data --> url_resolver
+viewer_data --> resource_target
+viewer_data --> presentation
+@enduml

@@ -1,0 +1,14 @@
+@startsalt
+{+
+  <b>Activity title
+  ..
+  Description
+  ..
+  Category
+  {#
+    Field | Value
+    ... | ...
+  }
+  [Close]
+}
+@endsalt

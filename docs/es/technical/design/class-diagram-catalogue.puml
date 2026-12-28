@@ -1,0 +1,27 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty members
+skinparam nodesep 14
+skinparam ranksep 50
+left to right direction
+
+class schema_item
+class external
+class category_manager
+class metadata_type_manager
+class param_def_manager
+class schema_catalogue
+class field_types
+class metadata_repository
+class installer
+schema_item --> category_manager
+schema_item --> metadata_type_manager
+schema_item --> param_def_manager
+schema_item --> schema_catalogue
+external --> metadata_type_manager
+external --> param_def_manager
+metadata_type_manager --> field_types
+metadata_repository --> field_types
+installer --> category_manager
+@enduml

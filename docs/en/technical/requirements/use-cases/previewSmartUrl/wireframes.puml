@@ -1,0 +1,11 @@
+@startsalt
+{+
+  <b>Preview appearance
+  ..
+  ^On the course page^ | ^Current language^
+  [] Mobile view
+  {+
+    Draft of the resource
+  }
+}
+@endsalt

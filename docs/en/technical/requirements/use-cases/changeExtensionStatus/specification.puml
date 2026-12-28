@@ -1,0 +1,20 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 50
+skinparam ranksep 50
+top to bottom direction
+
+state "changeExtensionStatus" as changeExtensionStatus {
+  state "Administration" as S0
+  state "Extensions listed" as S1
+  state "State saved" as S2
+  [*] -down[bold]-> S0
+  S0 -down[bold]-> S1 : Administrator: Opens the\nextensions page.
+  S1 -down[bold]-> S2 : Administrator: Changes a switch.
+  S1 -right[dashed]-> [*] : error: [unknown component] A1
+  S2 -down[bold]-> [*]
+}
+
+@enduml

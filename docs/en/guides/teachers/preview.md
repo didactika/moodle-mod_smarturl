@@ -12,4 +12,4 @@ This page is for teachers. **Preview appearance**, at the top of **Appearance**,
 
 ![The preview dialog with the place (1), the language (2) and the mobile view switch (3)](asset:en/preview.png)
 
-The preview fills URL variables with sample values and records no view, completion or log.
+The preview fills URL variables with sample values and records no view, completion or log. This applies to the URL parameters; a **Link** with a variable written inside the address, such as `https://example.org/{{course.id}}`, shows **Please enter a valid web address** in the preview instead.

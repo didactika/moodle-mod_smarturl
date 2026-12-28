@@ -1,0 +1,25 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 40
+skinparam ranksep 50
+top to bottom direction
+
+actor "Administrator" as a
+package "Site" as pkg {
+  rectangle "View" <<viewLayer>> {
+    boundary "SetDisplayDefaultsView" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control SiteDefaultsController
+  }
+  rectangle "Model" <<modelLayer>> {
+    entity SiteDefaults
+  }
+}
+
+a -down-> view : 1: saves the settings
+view -down-> SiteDefaultsController : 2: save(values)
+SiteDefaultsController -down-> SiteDefaults : 3: store()
+
+@enduml

@@ -1,0 +1,37 @@
+@startuml
+' generated (index); edit the use-case cards, not this file
+!theme plain
+skinparam linetype polyline
+left to right direction
+
+actor "External system" as A_ExternalSystem
+
+rectangle "mod_smarturl" {
+  package "Integration" {
+    usecase "Read what an editor of resources needs" as UC_readEditorContext
+    usecase "Check how a link is built" as UC_resolveLink
+    usecase "Create Smart URLs by web service" as UC_createSmartUrlsByService
+    usecase "Save a batch of Smart URLs" as UC_saveSmartUrlBatch
+    usecase "List the Smart URLs of courses" as UC_listSmartUrlsByService
+    usecase "Update Smart URLs by web service" as UC_updateSmartUrlsByService
+    usecase "Delete Smart URLs by web service" as UC_deleteSmartUrlsByService
+    usecase "Set the details of a resource" as UC_setResourceDetails
+    usecase "Search the details of a resource" as UC_searchResourceDetails
+  }
+}
+
+A_ExternalSystem --> UC_readEditorContext
+A_ExternalSystem --> UC_resolveLink
+A_ExternalSystem --> UC_createSmartUrlsByService
+A_ExternalSystem --> UC_saveSmartUrlBatch
+A_ExternalSystem --> UC_listSmartUrlsByService
+A_ExternalSystem --> UC_updateSmartUrlsByService
+A_ExternalSystem --> UC_deleteSmartUrlsByService
+A_ExternalSystem --> UC_setResourceDetails
+A_ExternalSystem --> UC_searchResourceDetails
+
+legend
+  Not drawn: 30 use cases of other packages
+end legend
+
+@enduml

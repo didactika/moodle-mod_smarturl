@@ -1,0 +1,15 @@
+@startsalt
+{+
+  <b>Adding a new Smart URL
+  ..
+  Name | "                  "
+  Link | "https://           "
+  [Choose from a catalogue] | [Preview appearance]
+  ..
+  > Appearance
+  > URL variables
+  > Resource details
+  > Translations
+  [Save and return to course] | [Cancel]
+}
+@endsalt

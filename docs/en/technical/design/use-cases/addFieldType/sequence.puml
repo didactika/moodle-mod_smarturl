@@ -1,0 +1,24 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+skinparam sequenceMessageAlign left
+
+actor "Extension" as A
+participant "field_types" as p_field_types
+participant "smarturlmeta" as p_smarturlmeta
+participant "metadata_repository" as p_metadata_repository
+
+p_field_types -> p_smarturlmeta : get_enabled_plugins()
+p_field_types -> A : key(), label()
+p_metadata_repository -> p_field_types : normalise()
+p_field_types -> A : normalise(value)
+A --> p_field_types : value
+opt A1 bad key
+  p_field_types --> A : The type is ignored.
+end
+opt A2 rejected
+  p_field_types --> A : The save fails.
+end
+
+@enduml

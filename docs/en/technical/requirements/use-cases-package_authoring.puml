@@ -1,0 +1,33 @@
+@startuml
+' generated (index); edit the use-case cards, not this file
+!theme plain
+skinparam linetype polyline
+left to right direction
+
+actor "Teacher" as A_Teacher
+
+rectangle "mod_smarturl" {
+  package "Authoring" {
+    usecase "Add a Smart URL" as UC_createSmartUrl
+    usecase "Change a Smart URL" as UC_editSmartUrl
+    usecase "Delete a Smart URL" as UC_deleteSmartUrl
+    usecase "Preview a Smart URL before saving" as UC_previewSmartUrl
+    usecase "Choose the link from a catalogue" as UC_chooseCatalogueResource
+    usecase "Duplicate a Smart URL" as UC_duplicateSmartUrl
+    usecase "Restore a Smart URL from a backup" as UC_restoreSmartUrl
+  }
+}
+
+A_Teacher --> UC_createSmartUrl
+A_Teacher --> UC_editSmartUrl
+A_Teacher --> UC_deleteSmartUrl
+A_Teacher --> UC_previewSmartUrl
+A_Teacher --> UC_chooseCatalogueResource
+A_Teacher --> UC_duplicateSmartUrl
+A_Teacher --> UC_restoreSmartUrl
+
+legend
+  Not drawn: 32 use cases of other packages
+end legend
+
+@enduml

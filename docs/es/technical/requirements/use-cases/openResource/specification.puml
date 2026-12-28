@@ -1,0 +1,24 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 50
+skinparam ranksep 50
+top to bottom direction
+
+state "openResource" as openResource {
+  state "Página del curso" as S0
+  state "Página del recurso" as S1
+  state "Recurso a la vista" as S2
+  [*] -down[bold]-> S0
+  S0 -down[bold]-> S1 : Participante: Selecciona la\nactividad.
+  S1 -down[bold]-> S2 : Participante: Lanza un recurso que\nno está incrustado.
+  S0 -right[dashed]-> [*] : error: [sin acceso] A1
+  state "Externo" as VA2
+  S0 -down-> VA2 : A2
+  VA2 -down-> [*]
+  S0 -right[dashed]-> [*] : error: [retirado] A3
+  S2 -down[bold]-> [*]
+}
+
+@enduml

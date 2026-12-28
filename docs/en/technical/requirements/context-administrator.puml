@@ -1,0 +1,36 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 40
+skinparam ranksep 40
+top to bottom direction
+title Context - Administrator
+
+state "CATALOGUE_SHOWN" as CATALOGUE_SHOWN
+state "CATEGORY_ADDED" as CATEGORY_ADDED
+state "CATEGORY_CHANGED" as CATEGORY_CHANGED
+state "FIELD_ADDED" as FIELD_ADDED
+state "FIELD_CHANGED" as FIELD_CHANGED
+state "VARIABLE_ADDED" as VARIABLE_ADDED
+state "VARIABLE_CHANGED" as VARIABLE_CHANGED
+state "CATALOGUE_TRIMMED" as CATALOGUE_TRIMMED
+state "DEFAULTS_SET" as DEFAULTS_SET
+state "EXTENSIONS_SET" as EXTENSIONS_SET
+state "URLS_MIGRATED" as URLS_MIGRATED
+
+[*] -down-> CATALOGUE_SHOWN : openCatalogue
+CATALOGUE_SHOWN -down-> CATEGORY_ADDED : createCategory
+CATEGORY_ADDED -down-> CATEGORY_CHANGED : editCategory
+CATEGORY_CHANGED -down-> CATALOGUE_TRIMMED : deleteCategory
+CATALOGUE_SHOWN -down-> FIELD_ADDED : createField
+FIELD_ADDED -down-> FIELD_CHANGED : editField
+FIELD_CHANGED -down-> CATALOGUE_TRIMMED : deleteField
+CATALOGUE_SHOWN -down-> VARIABLE_ADDED : createVariable
+VARIABLE_ADDED -down-> VARIABLE_CHANGED : editVariable
+VARIABLE_CHANGED -down-> CATALOGUE_TRIMMED : deleteVariable
+CATALOGUE_TRIMMED -down-> DEFAULTS_SET : setDisplayDefaults
+DEFAULTS_SET -down-> EXTENSIONS_SET : changeExtensionStatus
+EXTENSIONS_SET -down-> URLS_MIGRATED : migrateUrlActivities
+URLS_MIGRATED -down-> [*]
+@enduml

@@ -1,0 +1,21 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 50
+skinparam ranksep 50
+top to bottom direction
+
+state "createSmartUrlsByService" as createSmartUrlsByService {
+  state "Waiting" as S0
+  state "Result returned" as S1
+  [*] -down[bold]-> S0
+  S0 -down[bold]-> S1 : External system: Sends the\nresources.
+  state "Existing" as VA1
+  S0 -down-> VA1 : A1
+  VA1 -down-> S1
+  S0 -right[dashed]-> [*] : error: [bad tree] A2
+  S1 -down[bold]-> [*]
+}
+
+@enduml

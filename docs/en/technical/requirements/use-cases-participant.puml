@@ -1,0 +1,29 @@
+@startuml
+' generated (index); edit the use-case cards, not this file
+!theme plain
+skinparam linetype polyline
+left to right direction
+
+actor "Participant" as A_Participant
+
+rectangle "mod_smarturl" {
+  package "Viewing" {
+    usecase "Open a resource" as UC_openResource
+    usecase "Open a resource on its site" as UC_openDestination
+    usecase "Show a resource inside the course page" as UC_showResourceInCourse
+    usecase "Read the details of a resource on the course page" as UC_openResourceDetails
+    usecase "See the Smart URLs of a course" as UC_openSmartUrls
+  }
+}
+
+A_Participant --> UC_openResource
+A_Participant --> UC_openDestination
+A_Participant --> UC_showResourceInCourse
+A_Participant --> UC_openResourceDetails
+A_Participant --> UC_openSmartUrls
+
+legend
+  Not drawn: 34 use cases of other actors
+end legend
+
+@enduml

@@ -1,0 +1,8 @@
+@startsalt
+{+
+  <b>Delete category
+  ..
+  Its fields go to | ^Keep them inactive^
+  [Delete] | [Cancel]
+}
+@endsalt

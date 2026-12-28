@@ -1,0 +1,28 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 12
+skinparam ranksep 40
+left to right direction
+
+boundary OpenResourceView
+boundary OpenDestinationView
+boundary ShowResourceInCourseView
+boundary OpenResourceDetailsView
+boundary OpenSmartUrlsView
+control SmartUrlController
+entity SmartUrl
+entity Presentation
+entity MetadataValue
+entity Translation
+
+OpenResourceView --> SmartUrlController
+SmartUrlController --> SmartUrl
+SmartUrlController --> Presentation
+SmartUrlController --> MetadataValue
+SmartUrlController --> Translation
+OpenDestinationView --> SmartUrlController
+ShowResourceInCourseView --> SmartUrlController
+OpenResourceDetailsView --> SmartUrlController
+OpenSmartUrlsView --> SmartUrlController
+@enduml

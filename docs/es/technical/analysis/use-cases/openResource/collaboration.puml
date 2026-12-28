@@ -1,0 +1,31 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 40
+skinparam ranksep 50
+top to bottom direction
+
+actor "Participante" as a
+package "Consulta" as pkg {
+  rectangle "Vista" <<viewLayer>> {
+    boundary "OpenResourceView" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control SmartUrlController
+  }
+  rectangle "Modelo" <<modelLayer>> {
+    entity SmartUrl
+    entity Presentation
+    entity MetadataValue
+    entity Translation
+  }
+}
+
+a -down-> view : 1: abre la actividad
+view -down-> SmartUrlController : 2: prepare(instance, user)
+SmartUrlController -down-> SmartUrl : 3: resolveLink(course, user)
+SmartUrlController -down-> Presentation : 4: profile()
+SmartUrlController -down-> MetadataValue : 5: select(viewerfields)
+SmartUrlController -down-> Translation : 6: title(lang)
+
+@enduml

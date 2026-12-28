@@ -1,0 +1,26 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+skinparam sequenceMessageAlign left
+
+actor "Profesorado" as A
+participant "catalogue_picker" as p_catalogue_picker
+participant "get_catalogue_resources" as p_get_catalogue_resources
+participant "catalogue" as p_catalogue
+participant "source" as p_source
+
+A -> p_catalogue_picker : elegir
+p_catalogue_picker -> p_get_catalogue_resources : courseid, cmid,\ncatalogue
+p_get_catalogue_resources -> p_catalogue : resources()
+p_catalogue -> p_source : resources(context)
+p_get_catalogue_resources --> p_catalogue_picker : resources
+p_catalogue_picker --> A : enlace y título
+opt A1 error de carga
+  p_catalogue_picker --> A : Lo dice en el diálogo.
+end
+opt A2 sin coincidencias
+  p_catalogue_picker --> A : Dice que no hay\ncoincidencias.
+end
+
+@enduml

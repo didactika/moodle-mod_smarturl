@@ -1,0 +1,18 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 50
+skinparam ranksep 50
+top to bottom direction
+
+state "showResourceInCourse" as showResourceInCourse {
+  state "Course page" as S0
+  state "Resource in the course" as S1
+  [*] -down[bold]-> S0
+  S0 -down[bold]-> S1 : Participant: Opens the control\nunder the activity.
+  S0 -right[dashed]-> [*] : error: [no target] A1
+  S1 -down[bold]-> [*]
+}
+
+@enduml

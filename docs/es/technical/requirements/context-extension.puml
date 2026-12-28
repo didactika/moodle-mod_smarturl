@@ -1,0 +1,20 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 40
+skinparam ranksep 40
+top to bottom direction
+title Contexto - Extensión
+
+state "EXTENSION_INSTALADA" as EXTENSION_INSTALLED
+state "COMPORTAMIENTO_AÑADIDO" as BEHAVIOUR_ADDED
+
+[*] -down-> EXTENSION_INSTALLED
+EXTENSION_INSTALLED -down-> BEHAVIOUR_ADDED : addPlayer
+EXTENSION_INSTALLED -down-> BEHAVIOUR_ADDED : addFieldType
+EXTENSION_INSTALLED -down-> BEHAVIOUR_ADDED : addCatalogue
+EXTENSION_INSTALLED -down-> BEHAVIOUR_ADDED : addCompletionRule
+EXTENSION_INSTALLED -down-> BEHAVIOUR_ADDED : reuseAppearance
+BEHAVIOUR_ADDED -down-> [*]
+@enduml

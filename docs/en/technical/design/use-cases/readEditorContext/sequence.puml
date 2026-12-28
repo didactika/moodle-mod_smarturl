@@ -1,0 +1,20 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+skinparam sequenceMessageAlign left
+
+actor "External system" as A
+participant "get_editor_context" as p_get_editor_context
+participant "metadata_type_manager" as p_metadata_type_manager
+participant "param_def_manager" as p_param_def_manager
+
+A -> p_get_editor_context : courseid, cmid
+p_get_editor_context -> p_metadata_type_manager : list_all(true)
+p_get_editor_context -> p_param_def_manager : list_all(true)
+p_get_editor_context --> A : catalogue
+opt A1 no access
+  p_get_editor_context --> A : The call is refused.
+end
+
+@enduml

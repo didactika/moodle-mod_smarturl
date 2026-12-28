@@ -1,0 +1,12 @@
+@startsalt
+{+
+  <b>Elegir de un catálogo
+  ..
+  ^Catálogo^
+  "Buscar            "
+  {#
+    Nombre | Sitio
+    ... | ...
+  }
+}
+@endsalt
