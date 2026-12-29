@@ -9,4 +9,4 @@ Cómo está construido Smart URL, tal como se lee en su código. Para usar el pl
 | [Análisis](./analysis/README.md) | Cómo se reparten las responsabilidades. |
 | [Diseño](./design/README.md) | Clases, datos, componentes y puntos de extensión. |
 | [Implementación](./implementation/README.md) | Dónde está cada caso de uso en el código y qué lo prueba. |
-| [Calidad](./quality/README.md) | Decisiones, riesgos, preguntas abiertas y trazabilidad. |
+| [Calidad](./quality/README.md) | Decisiones, riesgos y trazabilidad. |

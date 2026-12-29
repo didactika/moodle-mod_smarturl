@@ -26,5 +26,4 @@ The module `mod_smarturl` and its extension points. Each subplugin documents its
 
 | ID | Assumption | Needs confirmation from |
 | --- | --- | --- |
-| S-001 | The priorities of the requirements. | the maintainer |
 | S-002 | The exposure of the risks. | the maintainer |
