@@ -42,8 +42,8 @@ sourceOfTruth: code
 | ID | Atributo de calidad | Requisito | Medida | Prioridad |
 | --- | --- | --- | --- | --- |
 | RNF-001 | Compatibilidad | El plugin funciona en Moodle 5.3, con PostgreSQL y MariaDB. | 4 trabajos de pruebas automáticas, con PHP 8.3, 8.4 (`version.php:33`). | Debe |
-| RNF-002 | Accesibilidad | La página de catálogo, una página de curso y el visor pasan las comprobaciones WCAG 2.0 A y AA. | 3 escenarios de Behat con `@accessibility`. | Debe |
-| RNF-003 | Privacidad | El plugin no guarda datos personales y declara lo que un enlace puede enviar a otro sitio. | 8 datos declarados (`classes/privacy/provider.php:48`). | Debe |
+| RNF-002 | Accesibilidad | El objetivo es WCAG 2.2 AA. La página de catálogo, una página de curso y el visor pasan las comprobaciones automáticas de WCAG 2.0 A y AA. | 3 escenarios de Behat con `@accessibility`. | Debe |
+| RNF-003 | Privacidad | El plugin no guarda datos personales y declara lo que un enlace puede enviar a otro sitio. Quien administra el sitio elige qué datos personales envían sus enlaces. | 8 datos declarados (`classes/privacy/provider.php:48`). | Debe |
 | RNF-004 | Idiomas | La interfaz está en inglés, español, francés, italiano y portugués. | 5 idiomas con 255 textos cada uno. | Debe |
 | RNF-005 | Rendimiento | La página del curso lee los recursos y sus datos una vez por curso. | Una lectura por curso (`lib.php:417`). | Debería |
 
