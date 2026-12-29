@@ -6,7 +6,7 @@ order: 50
 
 Esta página es para el profesorado. Cada persona ve la traducción del idioma en el que usa Moodle, o el texto original cuando no la hay.
 
-1. Abra **Traducciones** y elija un idioma en **Idioma que quieres editar** (1).
+1. Abra **Traducciones** y elija un idioma en **Idioma que quiere editar** (1).
 2. Escriba el **Título traducido** (2).
 3. Escriba la **Descripción traducida** (3).
 
