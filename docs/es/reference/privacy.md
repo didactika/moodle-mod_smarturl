@@ -8,6 +8,8 @@ Smart URL no guarda datos personales de los usuarios. Las vistas y la finalizaci
 
 ## Datos que salen del sitio
 
+Quien administra el sitio elige qué datos personales envían sus enlaces.
+
 Cuando un enlace usa variables del usuario, sus valores van al sitio externo en la dirección. La declaración de privacidad los enumera: ID de usuario, nombre de usuario, correo, número de ID, nombre completo, idioma, roles en el curso y los campos personalizados del perfil elegidos como variables.
 
 Los recursos incrustados los carga el navegador desde sus propios sitios, que pueden aplicar sus propias políticas.
