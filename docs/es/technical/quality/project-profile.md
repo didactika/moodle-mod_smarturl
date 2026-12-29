@@ -26,5 +26,4 @@ El módulo `mod_smarturl` y sus puntos de extensión. Cada subplugin se document
 
 | ID | Supuesto | Debe confirmarlo |
 | --- | --- | --- |
-| S-001 | Las prioridades de los requisitos. | quien mantiene el plugin |
 | S-002 | La exposición de los riesgos. | quien mantiene el plugin |
