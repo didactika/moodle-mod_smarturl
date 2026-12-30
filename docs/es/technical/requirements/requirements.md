@@ -7,47 +7,45 @@ sourceOfTruth: code
 
 # Catálogo de requisitos
 
-Los requisitos se leyeron en el código. Su prioridad es una propuesta hasta que alguien la confirme (Q-004).
-
 ## Funcionales
 
 | ID | Requisito | Prioridad | Origen | Confirmado por | Casos de uso |
 | --- | --- | --- | --- | --- | --- |
-| RF-001 | Abrir un recurso y leer sus datos, incrustado, cargado a petición o en su sitio. | Debe | `view.php:60` | Q-004 | UC-001 |
-| RF-002 | Llegar al sitio de un recurso con una dirección compuesta para la persona y el curso. | Debe | `go.php:45` | Q-004 | UC-002 |
-| RF-003 | Usar un recurso sin salir de la página del curso. | Debe | `lib.php:417` | Q-004 | UC-003 |
-| RF-004 | Ver en la página del curso qué es un recurso, con algunos datos y un diálogo con todos. | Debe | `lib.php:417` | Q-004 | UC-004 |
-| RF-005 | Listar las Smart URL de un curso. | Debe | `index.php:34` | Q-004 | UC-005 |
-| RF-006 | Añadir una Smart URL con su enlace, aspecto, variables, datos y traducciones. | Debe | `mod_form.php:63` | Q-004 | UC-006 |
-| RF-007 | Cambiar cada grupo de ajustes solo con su capacidad. | Debe | `mod_form.php:273` | Q-004 | UC-007 |
-| RF-008 | Eliminar una Smart URL con sus datos. | Debe | `lib.php:269` | Q-004 | UC-008 |
-| RF-009 | Ver un borrador antes de guardarlo, sin registrar nada. | Debe | `preview.php:43` | Q-004 | UC-009 |
-| RF-010 | Rellenar un enlace desde un catálogo de recursos. | Debe | `mod_form.php:351` | Q-004 | UC-010 |
-| RF-011 | Duplicar, copiar y restaurar una Smart URL con sus archivos y datos. | Debe | `backup/moodle2/backup_smarturl_stepslib.php:31`, `backup/moodle2/restore_smarturl_stepslib.php:78` | Q-004 | UC-011, UC-012 |
-| RF-012 | Consultar las categorías, campos y variables del sitio. | Debe | `admin.php:29` | Q-004 | UC-013 |
-| RF-013 | Añadir, cambiar y eliminar categorías. | Debe | `classes/form/schema_item.php:238` | Q-004 | UC-014, UC-015, UC-016 |
-| RF-014 | Añadir, cambiar y eliminar campos de recurso, conservando los valores guardados. | Debe | `classes/form/schema_item.php:238` | Q-004 | UC-017, UC-018, UC-019 |
-| RF-015 | Añadir, cambiar y eliminar variables de URL. | Debe | `classes/form/schema_item.php:238` | Q-004 | UC-020, UC-021, UC-022 |
-| RF-016 | Fijar con qué empiezan los recursos nuevos. | Debe | `settings.php:49` | Q-004 | UC-023 |
-| RF-017 | Activar y desactivar las extensiones instaladas. | Debe | `plugins.php:45` | Q-004 | UC-024 |
-| RF-018 | Sustituir actividades URL por Smart URL, conservando finalización y restricciones. | Debe | `cli/migrate_from_url.php:67` | Q-004 | UC-025 |
-| RF-019 | Dar a otro sistema lo que necesita para editar recursos y probar un enlace. | Debe | `classes/external/get_editor_context.php:56`, `classes/external/preview_url.php:66` | Q-004 | UC-026, UC-027 |
-| RF-020 | Crear, actualizar y eliminar Smart URL desde otro sistema. | Debe | `classes/external/create_instances.php:97`, `classes/external/save_instances.php:53`, `classes/external/update_instances.php:92` | Q-004 | UC-028, UC-029, UC-031, UC-032 |
-| RF-021 | Listar las Smart URL de cursos desde otro sistema. | Debe | `classes/external/get_instances.php:58` | Q-004 | UC-030 |
-| RF-022 | Escribir y buscar los datos de un recurso por servicio web. | Debe | `classes/external/set_metadata.php:59`, `classes/external/get_metadata.php:60` | Q-004 | UC-033, UC-034 |
-| RF-023 | Permitir que subplugins añadan reproductores, tipos de campo y catálogos. | Debe | `classes/local/url/player.php:26`, `classes/local/metadata/field_type.php:26`, `classes/local/catalogue/source.php:26` | Q-004 | UC-035, UC-036, UC-037 |
-| RF-024 | Permitir que plugins añadan condiciones de finalización. | Debe | `classes/completion/rule_provider.php:27` | Q-004 | UC-038 |
-| RF-025 | Permitir que otros plugins ofrezcan los campos de apariencia en sus formularios. | Debe | `classes/local/appearance_fields.php:35` | Q-004 | UC-039 |
+| RF-001 | Abrir un recurso y leer sus datos, incrustado, cargado a petición o en su sitio. | Debe | `view.php:60` | Responsable del producto | UC-001 |
+| RF-002 | Llegar al sitio de un recurso con una dirección compuesta para la persona y el curso. | Debe | `go.php:45` | Responsable del producto | UC-002 |
+| RF-003 | Usar un recurso sin salir de la página del curso. | Debe | `lib.php:417` | Responsable del producto | UC-003 |
+| RF-004 | Ver en la página del curso qué es un recurso, con algunos datos y un diálogo con todos. | Debe | `lib.php:417` | Responsable del producto | UC-004 |
+| RF-005 | Listar las Smart URL de un curso. | Debe | `index.php:34` | Responsable del producto | UC-005 |
+| RF-006 | Añadir una Smart URL con su enlace, aspecto, variables, datos y traducciones. | Debe | `mod_form.php:63` | Responsable del producto | UC-006 |
+| RF-007 | Cambiar cada grupo de ajustes solo con su capacidad. | Debe | `mod_form.php:273` | Responsable del producto | UC-007 |
+| RF-008 | Eliminar una Smart URL con sus datos. | Debe | `lib.php:269` | Responsable del producto | UC-008 |
+| RF-009 | Ver un borrador antes de guardarlo, sin registrar nada. | Debe | `preview.php:43` | Responsable del producto | UC-009 |
+| RF-010 | Rellenar un enlace desde un catálogo de recursos. | Debe | `mod_form.php:351` | Responsable del producto | UC-010 |
+| RF-011 | Duplicar, copiar y restaurar una Smart URL con sus archivos y datos. | Debe | `backup/moodle2/backup_smarturl_stepslib.php:31`, `backup/moodle2/restore_smarturl_stepslib.php:78` | Responsable del producto | UC-011, UC-012 |
+| RF-012 | Consultar las categorías, campos y variables del sitio. | Debe | `admin.php:29` | Responsable del producto | UC-013 |
+| RF-013 | Añadir, cambiar y eliminar categorías. | Debe | `classes/form/schema_item.php:238` | Responsable del producto | UC-014, UC-015, UC-016 |
+| RF-014 | Añadir, cambiar y eliminar campos de recurso, conservando los valores guardados. | Debe | `classes/form/schema_item.php:238` | Responsable del producto | UC-017, UC-018, UC-019 |
+| RF-015 | Añadir, cambiar y eliminar variables de URL. | Debe | `classes/form/schema_item.php:238` | Responsable del producto | UC-020, UC-021, UC-022 |
+| RF-016 | Fijar con qué empiezan los recursos nuevos. | Debe | `settings.php:49` | Responsable del producto | UC-023 |
+| RF-017 | Activar y desactivar las extensiones instaladas. | Debe | `plugins.php:45` | Responsable del producto | UC-024 |
+| RF-018 | Sustituir actividades URL por Smart URL, conservando finalización y restricciones. | Debe | `cli/migrate_from_url.php:67` | Responsable del producto | UC-025 |
+| RF-019 | Dar a otro sistema lo que necesita para editar recursos y probar un enlace. | Debe | `classes/external/get_editor_context.php:56`, `classes/external/preview_url.php:66` | Responsable del producto | UC-026, UC-027 |
+| RF-020 | Crear, actualizar y eliminar Smart URL desde otro sistema. | Debe | `classes/external/create_instances.php:97`, `classes/external/save_instances.php:53`, `classes/external/update_instances.php:92` | Responsable del producto | UC-028, UC-029, UC-031, UC-032 |
+| RF-021 | Listar las Smart URL de cursos desde otro sistema. | Debe | `classes/external/get_instances.php:58` | Responsable del producto | UC-030 |
+| RF-022 | Escribir y buscar los datos de un recurso por servicio web. | Debe | `classes/external/set_metadata.php:59`, `classes/external/get_metadata.php:60` | Responsable del producto | UC-033, UC-034 |
+| RF-023 | Permitir que subplugins añadan reproductores, tipos de campo y catálogos. | Debe | `classes/local/url/player.php:26`, `classes/local/metadata/field_type.php:26`, `classes/local/catalogue/source.php:26` | Responsable del producto | UC-035, UC-036, UC-037 |
+| RF-024 | Permitir que plugins añadan condiciones de finalización. | Debe | `classes/completion/rule_provider.php:27` | Responsable del producto | UC-038 |
+| RF-025 | Permitir que otros plugins ofrezcan los campos de apariencia en sus formularios. | Debe | `classes/local/appearance_fields.php:35` | Responsable del producto | UC-039 |
 
 ## No funcionales
 
 | ID | Atributo de calidad | Requisito | Medida | Prioridad |
 | --- | --- | --- | --- | --- |
 | RNF-001 | Compatibilidad | El plugin funciona en Moodle 5.3, con PostgreSQL y MariaDB. | 4 trabajos de pruebas automáticas, con PHP 8.3, 8.4 (`version.php:33`). | Debe |
-| RNF-002 | Accesibilidad | La página de catálogo, una página de curso y el visor pasan las comprobaciones WCAG 2.0 A y AA. | 3 escenarios de Behat con `@accessibility`. El nivel de conformidad está abierto: Q-003. | Debe |
-| RNF-003 | Privacidad | El plugin no guarda datos personales y declara lo que un enlace puede enviar a otro sitio. | 8 datos declarados (`classes/privacy/provider.php:48`). | Debe |
+| RNF-002 | Accesibilidad | El objetivo es WCAG 2.2 AA. La página de catálogo, una página de curso y el visor pasan las comprobaciones automáticas de WCAG 2.0 A y AA. | 3 escenarios de Behat con `@accessibility`. | Debe |
+| RNF-003 | Privacidad | El plugin no guarda datos personales y declara lo que un enlace puede enviar a otro sitio. Quien administra el sitio elige qué datos personales envían sus enlaces. | 8 datos declarados (`classes/privacy/provider.php:48`). | Debe |
 | RNF-004 | Idiomas | La interfaz está en inglés, español, francés, italiano y portugués. | 5 idiomas con 255 textos cada uno. | Debe |
-| RNF-005 | Rendimiento | La página del curso lee los recursos y sus datos una vez por curso. | Una lectura por curso (`lib.php:417`). El límite de tiempo está abierto: Q-002. | Debería |
+| RNF-005 | Rendimiento | La página del curso lee los recursos y sus datos una vez por curso. | Una lectura por curso (`lib.php:417`). | Debería |
 
 ## Reglas de negocio
 

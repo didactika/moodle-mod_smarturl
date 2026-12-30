@@ -151,7 +151,7 @@ Editing is split by area, so a role, or an integration that manages an activity,
 
 - **Completion:** a Smart URL is complete when it is viewed, and completion rule extensions add their own conditions.
 - **Backup and restore:** an activity's link, presentation, translations, cover and resource details are included in its backup, together with the data of its completion rule extensions.
-- **Privacy:** Smart URL stores no personal data. It implements the Privacy API and declares the user data that URL variables send to external sites.
+- **Privacy:** Smart URL stores no personal data. It implements the Privacy API and declares the user data that URL variables send to external sites. Whoever administers the site chooses which personal data its links send.
 
 ## Extensions
 
