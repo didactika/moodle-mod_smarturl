@@ -4,7 +4,10 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [1.0.4-m405] - 2026-12-28
+
 ### Fixed
+- The Spanish interface addresses the person as *usted* everywhere; some texts used *tú*.
 - The text of a warning reads on its yellow tint: its contrast reaches the 4.5:1 that WCAG 2 AA asks for.
 
 ## [1.0.3-m405] - 2026-12-28

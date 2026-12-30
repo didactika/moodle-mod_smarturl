@@ -9,4 +9,4 @@ How Smart URL is built, as read in its code. To use the plugin, start with the [
 | [Analysis](./analysis/README.md) | How the responsibilities are shared. |
 | [Design](./design/README.md) | Classes, data, components and extension points. |
 | [Implementation](./implementation/README.md) | Where each use case is in the code and what tests it. |
-| [Quality](./quality/README.md) | Decisions, risks, open questions and traceability. |
+| [Quality](./quality/README.md) | Decisions, risks and traceability. |

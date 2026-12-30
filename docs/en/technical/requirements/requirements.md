@@ -7,47 +7,45 @@ sourceOfTruth: code
 
 # Requirements catalogue
 
-The requirements were read in the code. Their priority is a proposal until someone confirms it (Q-004).
-
 ## Functional
 
 | ID | Requirement | Priority | Origin | Confirmed by | Use cases |
 | --- | --- | --- | --- | --- | --- |
-| RF-001 | Open a resource and read its details, embedded, loaded on request or at its site. | Must | `view.php:60` | Q-004 | UC-001 |
-| RF-002 | Reach the site of a resource with an address built for the person and the course. | Must | `go.php:45` | Q-004 | UC-002 |
-| RF-003 | Use a resource without leaving the course page. | Must | `lib.php:417` | Q-004 | UC-003 |
-| RF-004 | See on the course page what a resource is, with a few details and a dialog with all. | Must | `lib.php:417` | Q-004 | UC-004 |
-| RF-005 | List the Smart URLs of a course. | Must | `index.php:34` | Q-004 | UC-005 |
-| RF-006 | Add a Smart URL with its link, look, variables, details and translations. | Must | `mod_form.php:63` | Q-004 | UC-006 |
-| RF-007 | Change each group of settings only with its capability. | Must | `mod_form.php:273` | Q-004 | UC-007 |
-| RF-008 | Delete a Smart URL with its details. | Must | `lib.php:269` | Q-004 | UC-008 |
-| RF-009 | See a draft before saving it, without recording anything. | Must | `preview.php:43` | Q-004 | UC-009 |
-| RF-010 | Fill in a link from a catalogue of resources. | Must | `mod_form.php:351` | Q-004 | UC-010 |
-| RF-011 | Duplicate, back up and restore a Smart URL with its files and details. | Must | `backup/moodle2/backup_smarturl_stepslib.php:31`, `backup/moodle2/restore_smarturl_stepslib.php:78` | Q-004 | UC-011, UC-012 |
-| RF-012 | Look through the categories, fields and variables of the site. | Must | `admin.php:29` | Q-004 | UC-013 |
-| RF-013 | Add, change and delete categories. | Must | `classes/form/schema_item.php:238` | Q-004 | UC-014, UC-015, UC-016 |
-| RF-014 | Add, change and delete resource fields, keeping stored values. | Must | `classes/form/schema_item.php:238` | Q-004 | UC-017, UC-018, UC-019 |
-| RF-015 | Add, change and delete URL variables. | Must | `classes/form/schema_item.php:238` | Q-004 | UC-020, UC-021, UC-022 |
-| RF-016 | Set what new resources start with. | Must | `settings.php:49` | Q-004 | UC-023 |
-| RF-017 | Enable and disable the installed extensions. | Must | `plugins.php:45` | Q-004 | UC-024 |
-| RF-018 | Replace URL activities with Smart URLs, keeping completion and restrictions. | Must | `cli/migrate_from_url.php:67` | Q-004 | UC-025 |
-| RF-019 | Give another system what it needs to edit resources and to try a link. | Must | `classes/external/get_editor_context.php:56`, `classes/external/preview_url.php:66` | Q-004 | UC-026, UC-027 |
-| RF-020 | Create, update and delete Smart URLs from another system. | Must | `classes/external/create_instances.php:97`, `classes/external/save_instances.php:53`, `classes/external/update_instances.php:92` | Q-004 | UC-028, UC-029, UC-031, UC-032 |
-| RF-021 | List the Smart URLs of courses from another system. | Must | `classes/external/get_instances.php:58` | Q-004 | UC-030 |
-| RF-022 | Write and search the details of a resource by web service. | Must | `classes/external/set_metadata.php:59`, `classes/external/get_metadata.php:60` | Q-004 | UC-033, UC-034 |
-| RF-023 | Let subplugins add players, field types and catalogues. | Must | `classes/local/url/player.php:26`, `classes/local/metadata/field_type.php:26`, `classes/local/catalogue/source.php:26` | Q-004 | UC-035, UC-036, UC-037 |
-| RF-024 | Let plugins add completion conditions. | Must | `classes/completion/rule_provider.php:27` | Q-004 | UC-038 |
-| RF-025 | Let other plugins offer the appearance fields in their forms. | Must | `classes/local/appearance_fields.php:35` | Q-004 | UC-039 |
+| RF-001 | Open a resource and read its details, embedded, loaded on request or at its site. | Must | `view.php:60` | Product owner | UC-001 |
+| RF-002 | Reach the site of a resource with an address built for the person and the course. | Must | `go.php:45` | Product owner | UC-002 |
+| RF-003 | Use a resource without leaving the course page. | Must | `lib.php:417` | Product owner | UC-003 |
+| RF-004 | See on the course page what a resource is, with a few details and a dialog with all. | Must | `lib.php:417` | Product owner | UC-004 |
+| RF-005 | List the Smart URLs of a course. | Must | `index.php:34` | Product owner | UC-005 |
+| RF-006 | Add a Smart URL with its link, look, variables, details and translations. | Must | `mod_form.php:63` | Product owner | UC-006 |
+| RF-007 | Change each group of settings only with its capability. | Must | `mod_form.php:273` | Product owner | UC-007 |
+| RF-008 | Delete a Smart URL with its details. | Must | `lib.php:269` | Product owner | UC-008 |
+| RF-009 | See a draft before saving it, without recording anything. | Must | `preview.php:43` | Product owner | UC-009 |
+| RF-010 | Fill in a link from a catalogue of resources. | Must | `mod_form.php:351` | Product owner | UC-010 |
+| RF-011 | Duplicate, back up and restore a Smart URL with its files and details. | Must | `backup/moodle2/backup_smarturl_stepslib.php:31`, `backup/moodle2/restore_smarturl_stepslib.php:78` | Product owner | UC-011, UC-012 |
+| RF-012 | Look through the categories, fields and variables of the site. | Must | `admin.php:29` | Product owner | UC-013 |
+| RF-013 | Add, change and delete categories. | Must | `classes/form/schema_item.php:238` | Product owner | UC-014, UC-015, UC-016 |
+| RF-014 | Add, change and delete resource fields, keeping stored values. | Must | `classes/form/schema_item.php:238` | Product owner | UC-017, UC-018, UC-019 |
+| RF-015 | Add, change and delete URL variables. | Must | `classes/form/schema_item.php:238` | Product owner | UC-020, UC-021, UC-022 |
+| RF-016 | Set what new resources start with. | Must | `settings.php:49` | Product owner | UC-023 |
+| RF-017 | Enable and disable the installed extensions. | Must | `plugins.php:45` | Product owner | UC-024 |
+| RF-018 | Replace URL activities with Smart URLs, keeping completion and restrictions. | Must | `cli/migrate_from_url.php:67` | Product owner | UC-025 |
+| RF-019 | Give another system what it needs to edit resources and to try a link. | Must | `classes/external/get_editor_context.php:56`, `classes/external/preview_url.php:66` | Product owner | UC-026, UC-027 |
+| RF-020 | Create, update and delete Smart URLs from another system. | Must | `classes/external/create_instances.php:97`, `classes/external/save_instances.php:53`, `classes/external/update_instances.php:92` | Product owner | UC-028, UC-029, UC-031, UC-032 |
+| RF-021 | List the Smart URLs of courses from another system. | Must | `classes/external/get_instances.php:58` | Product owner | UC-030 |
+| RF-022 | Write and search the details of a resource by web service. | Must | `classes/external/set_metadata.php:59`, `classes/external/get_metadata.php:60` | Product owner | UC-033, UC-034 |
+| RF-023 | Let subplugins add players, field types and catalogues. | Must | `classes/local/url/player.php:26`, `classes/local/metadata/field_type.php:26`, `classes/local/catalogue/source.php:26` | Product owner | UC-035, UC-036, UC-037 |
+| RF-024 | Let plugins add completion conditions. | Must | `classes/completion/rule_provider.php:27` | Product owner | UC-038 |
+| RF-025 | Let other plugins offer the appearance fields in their forms. | Must | `classes/local/appearance_fields.php:35` | Product owner | UC-039 |
 
 ## Non-functional
 
 | ID | Quality attribute | Requirement | Measure | Priority |
 | --- | --- | --- | --- | --- |
 | RNF-001 | Compatibility | The plugin works on Moodle 4.5 - 5.2, on PostgreSQL and MariaDB. | 10 automated test jobs, with PHP 8.1 - 8.4 (`version.php:33`). | Must |
-| RNF-002 | Accessibility | The catalogue page, a course page and the viewer meet WCAG 2.0 A and AA checks. | 3 Behat scenarios tagged `@accessibility`. The level of conformance is open: Q-003. | Must |
-| RNF-003 | Privacy | The plugin stores no personal data and declares what a link may send to another site. | 8 data fields declared (`classes/privacy/provider.php:48`). | Must |
+| RNF-002 | Accessibility | The target is WCAG 2.2 AA. The catalogue page, a course page and the viewer pass the automated checks of WCAG 2.0 A and AA. | 3 Behat scenarios tagged `@accessibility`. | Must |
+| RNF-003 | Privacy | The plugin stores no personal data and declares what a link may send to another site. Whoever administers the site chooses which personal data its links send. | 8 data fields declared (`classes/privacy/provider.php:48`). | Must |
 | RNF-004 | Localisation | The interface is in English, Spanish, French, Italian and Portuguese. | 5 languages with 255 strings each. | Must |
-| RNF-005 | Performance | The course page reads the resources and their details once per course. | One read per course (`lib.php:417`). A time limit is open: Q-002. | Should |
+| RNF-005 | Performance | The course page reads the resources and their details once per course. | One read per course (`lib.php:417`). | Should |
 
 ## Business rules
 
